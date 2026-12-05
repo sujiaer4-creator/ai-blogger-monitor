@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X 中文圈 AI 博主动态监控台</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; transition: background-color 0.25s ease, color 0.25s ease; }
+
+    /* =====================================================================
+       THEME 1: 霓虹暗夜 (Black Base + Neon Multi-Color Accents — Default)
+       ===================================================================== */
+    #app[data-theme="neon-dark"] {
+      --bg: #07090f;
+      --surface: #0e121d;
+      --panel: #131826;
+      --line: #232b3e;
+      --ink: #f1f5f9;
+      --ink-muted: #94a3b8;
+      --ink-faint: #64748b;
+      --btn-ink-bg: #22d3ee;
+      --btn-ink-fg: #041016;
+      --tone-vip: #fbbf24;
+      --tone-burst: #22d3ee;
+      --tone-engine: #fb7185;
+      --tone-steady: #34d399;
+      --tone-grinder: #a78bfa;
+      --tone-accent: #22d3ee;
+      --wash-a: rgba(34, 211, 238, 0.14);
+      --wash-b: rgba(251, 113, 133, 0.13);
+      --wash-c: rgba(167, 139, 250, 0.12);
+      --card-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(34, 211, 238, 0.08);
+      --vip-glow: 0 0 24px -10px color-mix(in srgb, var(--card-tone) 55%, transparent);
+    }
+
+    /* =====================================================================
+       THEME 2: 纯白跳色 (Pure White Base + Crisp Pop-Color Accents)
+       ===================================================================== */
+    #app[data-theme="light-pop"] {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --panel: #ffffff;
+      --line: #e2e8f0;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-faint: #94a3b8;
+      --btn-ink-bg: #0f172a;
+      --btn-ink-fg: #ffffff;
+      --tone-vip: #f59e0b;
+      --tone-burst: #2563eb;
+      --tone-engine: #f97316;
+      --tone-steady: #10b981;
+      --tone-grinder: #ec4899;
+      --tone-accent: #2563eb;
+      --wash-a: rgba(37, 99, 235, 0.07);
+      --wash-b: rgba(249, 115, 22, 0.08);
+      --wash-c: rgba(236, 72, 153, 0.06);
+      --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 12px 28px -18px rgba(15, 23, 42, 0.12);
+      --vip-glow: 0 12px 28px -16px color-mix(in srgb, var(--card-tone) 32%, transparent);
+    }
+
+    /* =====================================================================
+       THEME 3: 赛博朋克 (Cyberpunk HUD: Void Black + Cyber Yellow / Pink / Cyan)
+       ===================================================================== */
+    #app[data-theme="cyberpunk"] {
+      --bg: #05030b;
+      --surface: #0c0717;
+      --panel: #120b22;
+      --line: #2d1b4e;
+      --ink: #f8f5ff;
+      --ink-muted: #b4a3d4;
+      --ink-faint: #756299;
+      --btn-ink-bg: #fcee0a;
+      --btn-ink-fg: #090510;
+      --tone-vip: #fcee0a;
+      --tone-burst: #00f0ff;
+      --tone-engine: #ff2a85;
+      --tone-steady: #39ff14;
+      --tone-grinder: #bf5af2;
+      --tone-accent: #ff2a85;
+      --wash-a: rgba(255, 42, 133, 0.18);
+      --wash-b: rgba(0, 240, 255, 0.15);
+      --wash-c: rgba(252, 238, 10, 0.10);
+      --card-shadow: 0 0 24px -12px rgba(255, 42, 133, 0.35), 0 0 0 1px rgba(0, 240, 255, 0.18);
+      --vip-glow: 0 0 26px -8px color-mix(in srgb, var(--card-tone) 68%, transparent);
+    }
+
+    #app {
+      background-color: var(--bg);
+      color: var(--ink);
+      min-height: 100%;
+      position: relative;
+      background-image:
+        radial-gradient(860px 420px at 8% 0%, var(--wash-a), transparent 60%),
+        radial-gradient(760px 400px at 92% 4%, var(--wash-b), transparent 58%),
+        radial-gradient(620px 360px at 50% 20%, var(--wash-c), transparent 65%);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Subtle Cyberpunk scanlines & HUD geometry */
+    #app[data-theme="cyberpunk"]::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 240, 255, 0.028) 0px,
+        rgba(0, 240, 255, 0.028) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      z-index: 0;
+    }
+    #app[data-theme="cyberpunk"] .cyber-chamfer {
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+      border-radius: 4px !important;
+    }
+    #app[data-theme="cyberpunk"] .masthead-card {
+      border-color: rgba(0, 240, 255, 0.45);
+      box-shadow: 0 0 30px -12px rgba(0, 240, 255, 0.35), inset 0 0 24px -18px rgba(255, 42, 133, 0.4);
+    }
+    #app[data-theme="cyberpunk"] h1 {
+      text-shadow: 0 0 18px rgba(0, 240, 255, 0.45), 2px 0 0 rgba(255, 42, 133, 0.35);
+    }
+
+    .scrollbar-thin::-webkit-scrollbar { width: 5px; height: 5px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--line); border-radius: 9999px; }
+
+    .masthead-card {
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--tone-burst) 12%, var(--panel)) 0%,
+        var(--panel) 50%,
+        color-mix(in srgb, var(--tone-engine) 12%, var(--panel)) 100%
+      );
+      border: 1px solid color-mix(in srgb, var(--tone-accent) 32%, var(--line));
+      box-shadow: var(--card-shadow);
+    }
+
+    .surface-elevated {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--card-shadow);
+    }
+
+    .surface-subtle {
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .vip-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1rem;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      background: linear-gradient(
+        155deg,
+        color-mix(in srgb, var(--card-tone) 15%, var(--panel)) 0%,
+        var(--panel) 55%,
+        color-mix(in srgb, var(--tone-vip) 8%, var(--panel)) 100%
+      );
+      border: 1px solid color-mix(in srgb, var(--card-tone) 45%, var(--line));
+      box-shadow: var(--vip-glow);
+    }
+    .vip-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--card-tone), var(--tone-vip));
+    }
+    .vip-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--card-tone);
+    }
+
+    .btn-primary-theme {
+      background: var(--btn-ink-bg);
+      color: var(--btn-ink-fg);
+      border: 1px solid transparent;
+      font-weight: 600;
+      transition: opacity 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    }
+    .btn-primary-theme:hover {
+      opacity: 0.92;
+      box-shadow: 0 0 18px -4px var(--btn-ink-bg);
+    }
+
+    .btn-tonal {
+      background: color-mix(in srgb, var(--tone-accent) 10%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--tone-accent) 28%, var(--line));
+      color: var(--ink);
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-tonal:hover {
+      background: color-mix(in srgb, var(--tone-accent) 20%, var(--surface));
+      border-color: var(--tone-accent);
+    }
+
+    .theme-btn {
+      color: var(--ink-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+    .theme-btn:hover { color: var(--ink); }
+    .theme-btn-active {
+      color: var(--ink);
+      background: color-mix(in srgb, var(--tone-accent) 18%, var(--panel));
+      border-color: color-mix(in srgb, var(--tone-accent) 55%, var(--line));
+      box-shadow: 0 0 12px -4px color-mix(in srgb, var(--tone-accent) 55%, transparent);
+    }
+
+    .tab-pill {
+      color: var(--ink-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+    .tab-pill:hover { color: var(--ink); }
+    .tab-pill-active {
+      color: var(--ink);
+      background: color-mix(in srgb, var(--tone-accent) 16%, var(--panel));
+      border-color: color-mix(in srgb, var(--tone-accent) 45%, var(--line));
+    }
+
+    .scope-chip {
+      color: var(--ink-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .scope-chip:hover { color: var(--ink); }
+    .scope-chip-active {
+      color: var(--ink);
+      background: color-mix(in srgb, var(--tone-accent) 16%, var(--surface));
+      border-color: color-mix(in srgb, var(--tone-accent) 42%, var(--line));
+    }
+
+    .feed-article {
+      position: relative;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .feed-article-unread {
+      background: linear-gradient(
+        105deg,
+        color-mix(in srgb, var(--q-tone) 10%, var(--panel)) 0%,
+        var(--panel) 40%
+      );
+      border: 1px solid color-mix(in srgb, var(--q-tone) 34%, var(--line));
+    }
+    .feed-article-unread::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 16px;
+      bottom: 16px;
+      width: 3.5px;
+      border-radius: 9999px;
+      background: var(--q-tone);
+      box-shadow: 0 0 10px color-mix(in srgb, var(--q-tone) 65%, transparent);
+    }
+    .feed-article:hover {
+      border-color: color-mix(in srgb, var(--q-tone) 65%, var(--line));
+    }
+
+    .q-badge {
+      background: color-mix(in srgb, var(--q-tone) 16%, transparent);
+      border: 1px solid color-mix(in srgb, var(--q-tone) 42%, transparent);
+      color: color-mix(in srgb, var(--q-tone) 88%, var(--ink));
+    }
+    #app[data-theme="light-pop"] .q-badge {
+      background: color-mix(in srgb, var(--q-tone) 11%, transparent);
+      color: color-mix(in srgb, var(--q-tone) 92%, #000000);
+    }
+
+    .vip-badge {
+      background: color-mix(in srgb, var(--tone-vip) 18%, transparent);
+      border: 1px solid color-mix(in srgb, var(--tone-vip) 48%, transparent);
+      color: color-mix(in srgb, var(--tone-vip) 92%, var(--ink));
+    }
+    #app[data-theme="light-pop"] .vip-badge {
+      background: color-mix(in srgb, var(--tone-vip) 14%, transparent);
+      color: #b45309;
+    }
+
+    .hash-tag {
+      background: color-mix(in srgb, var(--tone-accent) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--tone-accent) 32%, transparent);
+      color: color-mix(in srgb, var(--tone-accent) 88%, var(--ink));
+    }
+
+    .avatar-sprite {
+      background-size: 900% 600%;
+      background-repeat: no-repeat;
+    }
+    .avatar-bezel-vip {
+      box-shadow: 0 0 0 2px var(--panel), 0 0 0 3.5px var(--tone-vip), 0 0 12px color-mix(in srgb, var(--tone-vip) 45%, transparent);
+    }
+    .avatar-bezel {
+      box-shadow: 0 0 0 1.5px var(--line);
+    }
+
+    .bubble-node {
+      cursor: pointer;
+      transition: transform 0.16s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .bubble-node:hover { transform: scale(1.16); }
+
+    .hairline-sep {
+      width: 1px;
+      height: 11px;
+      background: var(--line);
+      display: inline-block;
+    }
+    .kicker { letter-spacing: 0.12em; text-transform: uppercase; }
+    .text-ink { color: var(--ink); }
+    .text-muted { color: var(--ink-muted); }
+    .border-line { border-color: var(--line); }
+  </style>
+</head>
+<body class="antialiased">
+  <div id="app" data-theme="neon-dark" class="w-full">
+    <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-6">
+
+      <!-- Masthead with Prominent 3-Theme Workbench Switcher -->
+      <header class="masthead-card cyber-chamfer rounded-2xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-2 min-w-0">
+            <div class="flex items-center gap-2.5 text-xs text-muted flex-wrap">
+              <span class="kicker font-mono font-bold" style="color: var(--tone-burst);">AI SIGNAL WORKBENCH</span>
+              <span class="hairline-sep"></span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full" style="background: var(--tone-steady); box-shadow: 0 0 8px var(--tone-steady);"></span>
+                <span id="live-status-text">监控就绪</span>
+              </span>
+              <span class="hairline-sep hidden sm:inline-block"></span>
+              <span class="hidden sm:inline font-mono">SYNC <span id="last-sync-time">--:--:--</span></span>
+            </div>
+
+            <div class="flex items-baseline gap-3 flex-wrap">
+              <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-ink">X 中文圈 AI 博主动态监控台</h1>
+              <span class="text-xs font-mono px-2 py-0.5 rounded-md q-badge" style="--q-tone: var(--tone-burst);">PANews 2026.12 · 54 博主</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
+              <span>收录 <strong id="stat-total" class="text-ink font-semibold font-mono">54</strong> 位</span>
+              <span>特别关注 <strong id="stat-vip" class="font-semibold font-mono" style="color: var(--tone-vip);">3</strong> 位</span>
+              <span>未读动态 <strong id="stat-unread" class="font-semibold font-mono" style="color: var(--tone-engine);">0</strong> 条</span>
+            </div>
+          </div>
+
+          <!-- 3-Theme Switcher Bar -->
+          <div class="flex flex-col items-start lg:items-end gap-2.5">
+            <div class="inline-flex items-center gap-1 p-1 rounded-xl surface-subtle text-xs" role="group" aria-label="切换工作台视觉主题">
+              <button data-set-theme="neon-dark" class="theme-btn theme-btn-active h-8 px-3 rounded-lg font-medium inline-flex items-center gap-1.5 cursor-pointer">
+                <span class="w-2.5 h-2.5 rounded-full" style="background: linear-gradient(135deg, #22d3ee, #fb7185); box-shadow: 0 0 6px #22d3ee;"></span>
+                <span>霓虹暗夜</span>
+              </button>
+              <button data-set-theme="light-pop" class="theme-btn h-8 px-3 rounded-lg font-medium inline-flex items-center gap-1.5 cursor-pointer">
+                <span class="w-2.5 h-2.5 rounded-full border border-slate-300" style="background: linear-gradient(135deg, #2563eb, #f97316);"></span>
+                <span>纯白跳色</span>
+              </button>
+              <button data-set-theme="cyberpunk" class="theme-btn h-8 px-3 rounded-lg font-medium inline-flex items-center gap-1.5 cursor-pointer">
+                <span class="w-2.5 h-2.5 rounded-full" style="background: linear-gradient(135deg, #fcee0a, #ff2a85, #00f0ff); box-shadow: 0 0 6px #ff2a85;"></span>
+                <span>赛博朋克</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="refresh-interval" aria-label="自动刷新间隔" class="h-8 px-2.5 rounded-lg text-xs surface-subtle text-ink focus:outline-none">
+                <option value="0">手动刷新</option>
+                <option value="300">每 5 分钟</option>
+                <option value="900" selected>每 15 分钟</option>
+                <option value="1800">每 30 分钟</option>
+              </select>
+              <button id="btn-refresh" class="h-8 px-3.5 rounded-lg text-xs btn-primary-theme flex items-center gap-1.5 cursor-pointer">
+                <svg id="refresh-icon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+                <span>刷新动态</span>
+              </button>
+              <button id="btn-rss-settings" class="h-8 px-3 rounded-lg text-xs font-medium btn-tonal cursor-pointer">数据源</button>
+              <button id="btn-export-opml" class="h-8 px-3 rounded-lg text-xs font-medium btn-tonal cursor-pointer">导出 OPML</button>
+              <button id="btn-download-html" class="h-8 px-3 rounded-lg text-xs font-medium btn-tonal cursor-pointer">⬇ 下载 HTML</button>
+              <button id="btn-add-blogger" class="h-8 px-3 rounded-lg text-xs font-medium btn-tonal cursor-pointer">+ 添加</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Special Focus (特别关注) Spotlight -->
+      <section aria-labelledby="vip-heading" class="space-y-3">
+        <div class="flex items-center justify-between gap-2 px-0.5">
+          <div class="flex items-center gap-2.5">
+            <h2 id="vip-heading" class="text-sm font-bold tracking-tight text-ink flex items-center gap-1.5">
+              <span style="color: var(--tone-vip);">✦</span>
+              <span>特别关注</span>
+            </h2>
+            <span class="hairline-sep"></span>
+            <span class="text-xs text-muted">卡兹克 · Tianyi · 归藏 · 置顶追踪</span>
+          </div>
+          <button id="btn-mark-vip-read" class="text-xs text-muted hover:text-ink transition cursor-pointer">
+            全部标为已读
+          </button>
+        </div>
+        <div id="vip-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+      </section>
+
+      <!-- Main Workbench Panel -->
+      <section class="surface-elevated cyber-chamfer rounded-2xl overflow-hidden">
+        <div class="px-4 sm:px-5 py-3.5 border-b border-line flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="inline-flex items-center gap-1 p-1 rounded-xl surface-subtle overflow-x-auto whitespace-nowrap scrollbar-thin" role="tablist">
+            <button data-tab="feed" role="tab" aria-selected="true" class="tab-btn tab-pill tab-pill-active h-8 px-3.5 rounded-lg text-xs font-medium cursor-pointer">
+              动态阅读流
+            </button>
+            <button data-tab="directory" role="tab" aria-selected="false" class="tab-btn tab-pill h-8 px-3.5 rounded-lg text-xs font-medium cursor-pointer">
+              博主矩阵 (<span id="tab-dir-count">54</span>)
+            </button>
+            <button data-tab="radar" role="tab" aria-selected="false" class="tab-btn tab-pill h-8 px-3.5 rounded-lg text-xs font-medium cursor-pointer">
+              四象限图谱
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative flex-1 sm:flex-initial min-w-[190px]">
+              <svg class="w-3.5 h-3.5 text-muted absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="search-input" type="text" placeholder="搜索博主 / @handle / 正文..." class="w-full h-8 pl-8 pr-3 rounded-lg text-xs surface-subtle text-ink focus:outline-none" />
+            </div>
+            <select id="quadrant-filter" aria-label="按象限筛选" class="h-8 px-2.5 rounded-lg text-xs surface-subtle text-ink">
+              <option value="all">全部象限</option>
+              <option value="vip">✦ 仅特别关注</option>
+              <option value="burst">一出手就爆 · 低频高曝光</option>
+              <option value="engine">流量发动机 · 高频高曝光</option>
+              <option value="steady">慢热深耕 · 低频低曝光</option>
+              <option value="grinder">勤更待爆 · 高频低曝光</option>
+            </select>
+            <select id="sort-select" aria-label="排序方式" class="h-8 px-2.5 rounded-lg text-xs surface-subtle text-ink">
+              <option value="vip_recent">特别关注优先</option>
+              <option value="recent">按时间最新</option>
+              <option value="views">按单帖曝光</option>
+              <option value="freq">按发帖频率</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- TAB 1: Reading Stream + Telemetry Rail -->
+        <div id="panel-feed" class="p-4 sm:p-5">
+          <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_278px] gap-5 items-start">
+            <div class="space-y-3.5 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
+                <div class="flex items-center gap-1.5 flex-wrap text-xs">
+                  <button data-feed-scope="all" class="feed-scope-btn scope-chip scope-chip-active px-2.5 py-1 rounded-lg font-medium cursor-pointer">全部动态</button>
+                  <button data-feed-scope="vip" class="feed-scope-btn scope-chip px-2.5 py-1 rounded-lg font-medium cursor-pointer">✦ 特别关注</button>
+                  <button data-feed-scope="unread" class="feed-scope-btn scope-chip px-2.5 py-1 rounded-lg font-medium cursor-pointer">仅看未读</button>
+                  <button data-feed-scope="media" class="feed-scope-btn scope-chip px-2.5 py-1 rounded-lg font-medium cursor-pointer">仅看含图</button>
+                </div>
+                <button id="btn-mark-all-read" class="text-xs text-muted hover:text-ink transition cursor-pointer">
+                  全部标为已读
+                </button>
+              </div>
+              <div id="feed-list" class="space-y-3.5"></div>
+            </div>
+
+            <aside class="space-y-3.5 lg:sticky lg:top-4">
+              <div class="surface-subtle cyber-chamfer rounded-xl p-3.5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xs font-semibold text-ink">四象限光谱</h3>
+                  <span class="text-xs font-mono text-muted">点击筛选</span>
+                </div>
+                <div id="quadrant-spectrum" class="w-full h-2.5 rounded-full overflow-hidden flex gap-0.5"></div>
+                <div id="quadrant-summary" class="space-y-2 text-xs"></div>
+              </div>
+
+              <div class="surface-subtle cyber-chamfer rounded-xl p-3.5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xs font-semibold text-ink">高曝光榜 Top 6</h3>
+                  <span class="text-xs text-muted">中位曝光</span>
+                </div>
+                <div id="top-bloggers-rail" class="space-y-1.5"></div>
+              </div>
+
+              <div class="cyber-chamfer rounded-xl p-3.5 space-y-1.5 text-xs text-muted leading-relaxed" style="background: color-mix(in srgb, var(--tone-burst) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--tone-burst) 30%, var(--line));">
+                <div class="font-semibold text-ink flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full" style="background: var(--tone-burst);"></span>
+                  <span>RSSHub 实时订阅</span>
+                </div>
+                <p>顶部「数据源」可配置自建 RSSHub 自动拉取推文全文与配图，或「导出 OPML」一键导入阅读器。</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- TAB 2: Blogger Matrix -->
+        <div id="panel-directory" class="hidden p-4 sm:p-5">
+          <div id="directory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </div>
+
+        <!-- TAB 3: Interactive Avatar Quadrant Radar -->
+        <div id="panel-radar" class="hidden p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--tone-burst);"></span>一出手就爆</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--tone-engine);"></span>流量发动机</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--tone-steady);"></span>慢热深耕</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--tone-grinder);"></span>勤更待爆</span>
+            </div>
+            <span>中位线：28.09 帖/周 · 5,781 曝光 · ✦ 特别关注高亮</span>
+          </div>
+          <div class="relative w-full overflow-x-auto surface-subtle rounded-xl p-2.5">
+            <svg id="radar-svg" viewBox="0 0 920 540" class="w-full min-w-[680px] h-auto select-none"></svg>
+            <div id="radar-tooltip" class="hidden pointer-events-none absolute z-20 px-3 py-2 rounded-xl surface-elevated text-xs max-w-[240px]"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="text-xs text-muted flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1 pb-4">
+        <span>数据基准：PANews《X 中文圈 AI 博主一览》2026-12-01 · 54 位标注账号真实头像</span>
+        <span>支持「霓虹暗夜 / 纯白跳色 / 赛博朋克」三套主题一键切换并自动记忆</span>
+      </footer>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65">
+      <div class="surface-elevated cyber-chamfer rounded-2xl w-full max-w-lg overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-line flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="modal-avatar" class="w-12 h-12 rounded-full shrink-0"></div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h3 id="modal-name" class="text-base font-bold truncate text-ink"></h3>
+                <span id="modal-quadrant" class="px-2 py-0.5 rounded-md text-xs q-badge"></span>
+              </div>
+              <p id="modal-handle-text" class="text-xs text-muted font-mono truncate mt-0.5"></p>
+            </div>
+          </div>
+          <button id="modal-close" class="w-8 h-8 rounded-lg hover:opacity-80 flex items-center justify-center text-muted cursor-pointer" aria-label="关闭">✕</button>
+        </div>
+        <div class="p-4 sm:p-5 space-y-4 text-xs">
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="p-3 rounded-xl surface-subtle">
+              <div class="text-muted">发帖频率</div>
+              <div id="modal-freq" class="text-sm font-semibold font-mono mt-1 text-ink"></div>
+            </div>
+            <div class="p-3 rounded-xl surface-subtle">
+              <div class="text-muted">单帖中位曝光</div>
+              <div id="modal-views" class="text-sm font-semibold font-mono mt-1 text-ink"></div>
+            </div>
+            <div class="p-3 rounded-xl surface-subtle">
+              <div class="text-muted">关注级别</div>
+              <div id="modal-vip-state" class="text-sm font-semibold mt-1"></div>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <label for="modal-handle-input" class="block text-muted">X Handle（不含 @）</label>
+            <div class="flex gap-2">
+              <input id="modal-handle-input" type="text" class="flex-1 h-8 px-2.5 rounded-lg surface-subtle text-ink font-mono" placeholder="例如 Khazix0918" />
+              <button id="modal-save-meta" class="h-8 px-3.5 rounded-lg btn-primary-theme cursor-pointer">保存</button>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <label for="modal-note-input" class="block text-muted">监控备注</label>
+            <textarea id="modal-note-input" rows="2" class="w-full p-2.5 rounded-lg surface-subtle text-ink resize-none"></textarea>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a id="modal-link-x" href="#" target="_blank" rel="noopener noreferrer" class="h-8 px-3 rounded-lg btn-tonal inline-flex items-center">打开 X 主页 ↗</a>
+            <a id="modal-link-x-latest" href="#" target="_blank" rel="noopener noreferrer" class="h-8 px-3 rounded-lg btn-tonal inline-flex items-center">实时搜索 ↗</a>
+            <button id="modal-copy-rss" class="h-8 px-3 rounded-lg btn-tonal inline-flex items-center cursor-pointer">复制 RSSHub</button>
+            <button id="modal-toggle-vip" class="h-8 px-3 rounded-lg border font-medium inline-flex items-center cursor-pointer ml-auto">✦ 特别关注</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RSS Settings Modal -->
+    <div id="rss-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65">
+      <div class="surface-elevated cyber-chamfer rounded-2xl w-full max-w-md overflow-hidden">
+        <div class="p-4 border-b border-line flex items-center justify-between">
+          <h3 class="text-sm font-bold text-ink">实时数据源配置 (RSSHub)</h3>
+          <button id="rss-modal-close" class="w-7 h-7 rounded-lg text-muted cursor-pointer">✕</button>
+        </div>
+        <div class="p-4 space-y-3 text-xs">
+          <p class="text-muted leading-relaxed">
+            接入 <strong class="text-ink">RSSHub</strong> 实例即可自动拉取推文完整正文与配图（路由：<code class="font-mono">/twitter/user/{handle}</code>）。
+          </p>
+          <div class="space-y-1.5">
+            <label for="rsshub-base-input" class="block font-medium text-ink">RSSHub 实例地址</label>
+            <input id="rsshub-base-input" type="url" class="w-full h-9 px-3 rounded-lg surface-subtle text-ink font-mono" placeholder="https://rsshub.app" />
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer text-ink">
+            <input id="rss-vip-only-fetch" type="checkbox" />
+            <span>刷新时优先仅拉取「特别关注」博主</span>
+          </label>
+          <div class="pt-2 flex justify-end gap-2">
+            <button id="rss-reset-btn" class="h-8 px-3 rounded-lg btn-tonal cursor-pointer">恢复默认</button>
+            <button id="rss-save-btn" class="h-8 px-3.5 rounded-lg btn-primary-theme cursor-pointer">保存并测试</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Blogger Modal -->
+    <div id="add-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65">
+      <div class="surface-elevated cyber-chamfer rounded-2xl w-full max-w-md overflow-hidden">
+        <div class="p-4 border-b border-line flex items-center justify-between">
+          <h3 class="text-sm font-bold text-ink">添加监控博主</h3>
+          <button id="add-modal-close" class="w-7 h-7 rounded-lg text-muted cursor-pointer">✕</button>
+        </div>
+        <form id="add-blogger-form" class="p-4 space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="space-y-1">
+              <label class="block text-muted">博主名称 *</label>
+              <input name="name" required class="w-full h-8 px-2.5 rounded-lg surface-subtle text-ink" placeholder="例如 某AI博主" />
+            </div>
+            <div class="space-y-1">
+              <label class="block text-muted">X Handle (不含 @)</label>
+              <input name="handle" class="w-full h-8 px-2.5 rounded-lg surface-subtle text-ink font-mono" placeholder="username" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="space-y-1">
+              <label class="block text-muted">发帖频率 (帖/周)</label>
+              <input name="freq" type="number" step="0.1" value="15" class="w-full h-8 px-2.5 rounded-lg surface-subtle text-ink font-mono" />
+            </div>
+            <div class="space-y-1">
+              <label class="block text-muted">单帖中位曝光</label>
+              <input name="views" type="number" step="100" value="8000" class="w-full h-8 px-2.5 rounded-lg surface-subtle text-ink font-mono" />
+            </div>
+          </div>
+          <div class="space-y-1">
+            <label class="block text-muted">标签</label>
+            <input name="tags" class="w-full h-8 px-2.5 rounded-lg surface-subtle text-ink" placeholder="Agent, 开源模型" />
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer pt-1 text-ink">
+            <input name="vip" type="checkbox" />
+            <span>同时设为「✦ 特别关注」</span>
+          </label>
+          <div class="pt-2 flex justify-end gap-2">
+            <button type="button" id="add-cancel-btn" class="h-8 px-3 rounded-lg btn-tonal cursor-pointer">取消</button>
+            <button type="submit" class="h-8 px-4 rounded-lg btn-primary-theme cursor-pointer">添加</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85">
+      <button id="lightbox-close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 text-white hover:bg-white/20 flex items-center justify-center text-base cursor-pointer" aria-label="关闭大图">✕</button>
+      <div class="max-w-4xl w-full flex flex-col items-center gap-2.5">
+        <img id="lightbox-img" src="" alt="配图预览" class="max-h-[82vh] max-w-full rounded-xl shadow-2xl border border-white/15 object-contain" />
+        <p id="lightbox-caption" class="text-xs text-white/80 text-center max-w-2xl"></p>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl surface-elevated text-xs font-medium text-ink"></div>
+  </div>
+
+  <script>
+    const AVATAR_SPRITE = 'data:image/webp;base64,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';
+
+    const MEDIAN_FREQ = 28.09;
+    const MEDIAN_VIEWS = 5781;
+
+    const THEME_META = {
+      'neon-dark': { name: '霓虹暗夜', bodyBg: '#07090f', bodyFg: '#f1f5f9' },
+      'light-pop': { name: '纯白跳色', bodyBg: '#ffffff', bodyFg: '#0f172a' },
+      'cyberpunk': { name: '赛博朋克', bodyBg: '#05030b', bodyFg: '#f8f5ff' },
+    };
+
+    const QUADRANT_META = {
+      burst:   { label: '一出手就爆', sub: '低频·高曝光', toneVar: '--tone-burst' },
+      engine:  { label: '流量发动机', sub: '高频·高曝光', toneVar: '--tone-engine' },
+      steady:  { label: '慢热深耕',   sub: '低频·低曝光', toneVar: '--tone-steady' },
+      grinder: { label: '勤更待爆',   sub: '高频·低曝光', toneVar: '--tone-grinder' },
+    };
+
+    const VIP_CARD_TONES = {
+      khazix: '--tone-engine',
+      tianyi: '--tone-burst',
+      guizang: '--tone-steady',
+    };
+
+    function classifyQuadrant(freq, views) {
+      if (freq < MEDIAN_FREQ && views >= MEDIAN_VIEWS) return 'burst';
+      if (freq >= MEDIAN_FREQ && views >= MEDIAN_VIEWS) return 'engine';
+      if (freq < MEDIAN_FREQ && views < MEDIAN_VIEWS) return 'steady';
+      return 'grinder';
+    }
+
+    const DEFAULT_BLOGGERS = [
+      { id: 'khazix', idx: 0, name: '卡兹克', handle: 'Khazix0918', freq: 13.5, views: 78000, fans: 14, vip: true, tags: ['深度评测', 'AI创作', '模型实测'], note: '数字生命卡兹克，低频高爆款代表，擅长深度评测与多模型实战工作流。' },
+      { id: 'tianyi', idx: 1, name: 'Tianyi', handle: 'tianyi', freq: 2.3, views: 78000, fans: 12, vip: true, tags: ['前沿研究', 'AI工程', '深度思考'], note: '极低发帖频率但单帖曝光拉满，高质量硬核输出。' },
+      { id: 'guizang', idx: 2, name: '归藏', handle: 'op7418', freq: 55.0, views: 18500, fans: 19, vip: true, tags: ['AI资讯', '多模态', '产品工具'], note: '歸藏(guizang.ai)，高频高曝光 AI 资讯与 AIGC 工具风向标。' },
+      { id: 'yetone', idx: 3, name: 'yetone', handle: 'yetone', freq: 16.0, views: 42000, fans: 14, vip: false, tags: ['开源工具', 'AI编程', '效率插件'], note: '知名开源作者，AI 编程与插件生态实践者。' },
+      { id: 'baye', idx: 4, name: 'Baye', handle: 'waylybaye', freq: 7.5, views: 28000, fans: 16, vip: false, tags: ['独立开发', 'iOS', 'AI产品'], note: '熊猫吃短信作者，独立开发者与 AI 应用观察。' },
+      { id: 'xuetawuyun', idx: 5, name: '雪踏乌云', handle: '', freq: 17.0, views: 29000, fans: 11, vip: false, tags: ['AI趋势', '深度分析'], note: '' },
+      { id: 'sac', idx: 6, name: 'Sac', handle: '', freq: 14.5, views: 26000, fans: 10, vip: false, tags: ['AI实践', '技术分享'], note: '' },
+      { id: 'tw93', idx: 7, name: 'Tw93', handle: 'HiTw93', freq: 20.0, views: 23000, fans: 16, vip: false, tags: ['开源', '潮流周刊', '前端AI'], note: 'Pake / 妙言 / 潮流周刊作者。' },
+      { id: 'yuwen', idx: 8, name: '余温', handle: '', freq: 12.0, views: 21000, fans: 10, vip: false, tags: ['AI产品', '体验评测'], note: '' },
+      { id: 'yubo', idx: 9, name: '玉伯', handle: 'lifesinger', freq: 11.0, views: 18000, fans: 13, vip: false, tags: ['产品哲学', 'AI原生应用'], note: '语雀创始人，关注 AI 产品演进与软件工程。' },
+      { id: 'canghe', idx: 10, name: '苍何', handle: '', freq: 10.5, views: 15000, fans: 10, vip: false, tags: ['AI编程', '技术教程'], note: '' },
+      { id: 'yichen', idx: 11, name: '逸尘', handle: '', freq: 12.0, views: 14000, fans: 9, vip: false, tags: ['AI工具', '效率'], note: '' },
+      { id: 'orange', idx: 12, name: 'Orange', handle: 'oran_ge', freq: 23.0, views: 14000, fans: 18, vip: false, tags: ['AGI', '产品思考', '多模态'], note: 'AGI/acc，前海螺AI PM，聚焦 AI 产品与前沿动态。' },
+      { id: 'lijing', idx: 13, name: '李靖', handle: '', freq: 6.5, views: 13000, fans: 12, vip: false, tags: ['营销洞察', 'AI商业'], note: '' },
+      { id: 'fusheng', idx: 14, name: '傅盛', handle: 'FuSheng', freq: 19.0, views: 12000, fans: 11, vip: false, tags: ['创业', 'AI战略', 'Agent'], note: '猎豹移动 CEO，分享一线 AI 创业与 Agent 实践。' },
+      { id: 'luolei', idx: 15, name: 'luolei', handle: 'luoleiorg', freq: 12.5, views: 11000, fans: 10, vip: false, tags: ['全栈开发', 'AI工具'], note: '全栈开发者，分享 AI 编程与硬件体验。' },
+      { id: 'lijigang', idx: 16, name: '李继刚', handle: 'lijigang', freq: 3.8, views: 10500, fans: 11, vip: false, tags: ['Prompt工程', '结构化思维'], note: '知名 Prompt 专家，低频高质深度长文。' },
+      { id: 'dongxi', idx: 17, name: '东锡', handle: '', freq: 13.0, views: 9500, fans: 9, vip: false, tags: ['AI观察', '方法论'], note: '' },
+      { id: 'zhaochunxiang', idx: 18, name: '赵纯想', handle: '', freq: 19.5, views: 9000, fans: 10, vip: false, tags: ['独立开发', 'AI产品'], note: '' },
+      { id: 'gefei', idx: 19, name: '哥飞', handle: 'gefei55', freq: 13.5, views: 7500, fans: 11, vip: false, tags: ['AI出海', 'SEO', '独立变现'], note: '出海鼓励师，SEO 与 AI 工具站变现实战。' },
+      { id: 'huashu', idx: 20, name: '花叔', handle: 'AlchainHust', freq: 19.0, views: 7500, fans: 11, vip: false, tags: ['AI编程', 'Vibe Coding'], note: '聚焦 AI 辅助开发与独立产品实战。' },
+      { id: 'yuzong', idx: 21, name: '鱼总', handle: '', freq: 17.5, views: 5900, fans: 11, vip: false, tags: ['AI生态', '行业点评'], note: '' },
+      { id: 'guoyu', idx: 22, name: '郭宇', handle: 'turingou', freq: 38.0, views: 38000, fans: 16, vip: false, tags: ['技术视野', '独立思考', 'AI工程'], note: '高频输出技术、开源与 AI 行业观察。' },
+      { id: 'cuimao', idx: 23, name: 'CuiMao', handle: '', freq: 32.0, views: 35000, fans: 13, vip: false, tags: ['AI动态', '热点速递'], note: '' },
+      { id: 'baoyu', idx: 24, name: '宝玉', handle: 'dotey', freq: 54.0, views: 26000, fans: 20, vip: false, tags: ['一手翻译', 'AI前沿', '工程实践'], note: '中文圈顶级 AI 资讯与海外深度内容编译枢纽。' },
+      { id: 'xiaohu', idx: 25, name: '小互', handle: 'imxiaohu', freq: 39.0, views: 14000, fans: 15, vip: false, tags: ['开源项目', 'AI快讯', '工具雷达'], note: '高频追踪全球最新开源 AI 项目与工具。' },
+      { id: 'liyue', idx: 26, name: '李岳', handle: '', freq: 63.0, views: 13000, fans: 11, vip: false, tags: ['AI产品', '行业资讯'], note: '' },
+      { id: 'ayi', idx: 27, name: 'AYi', handle: '', freq: 83.0, views: 11000, fans: 11, vip: false, tags: ['AI资讯', '高频更新'], note: '' },
+      { id: 'qiaomu', idx: 28, name: '向阳乔木', handle: 'vista8', freq: 50.0, views: 10500, fans: 14, vip: false, tags: ['AI产品', '提示词', '工具评测'], note: '高频分享 AI 实用工具与产品拆解。' },
+      { id: 'dontbesilent', idx: 29, name: 'dontbesilent', handle: 'dontbesilent', freq: 37.0, views: 10500, fans: 13, vip: false, tags: ['AI编程', '商业思考'], note: '' },
+      { id: 'yihui', idx: 30, name: 'Yihui', handle: '', freq: 30.0, views: 9500, fans: 11, vip: false, tags: ['AI工作流', '开发经验'], note: '' },
+      { id: 'miles', idx: 31, name: 'Miles', handle: '', freq: 125.0, views: 7300, fans: 9, vip: false, tags: ['AI快讯', '高频雷达'], note: '' },
+      { id: 'max', idx: 32, name: 'Max', handle: '', freq: 65.0, views: 7200, fans: 10, vip: false, tags: ['AI工具', '实战案例'], note: '' },
+      { id: 'fankai', idx: 33, name: '范凯', handle: 'robbinfan', freq: 35.0, views: 7000, fans: 10, vip: false, tags: ['技术管理', 'AI工程'], note: '' },
+      { id: 'huangyun', idx: 34, name: '黄赟', handle: 'huangyun_122', freq: 24.5, views: 5500, fans: 11, vip: false, tags: ['数据工程', 'AI应用'], note: '' },
+      { id: 'star', idx: 35, name: 'Star', handle: '', freq: 13.5, views: 3700, fans: 10, vip: false, tags: ['AI学习', '实践笔记'], note: '' },
+      { id: 'howie', idx: 36, name: 'howie', handle: 'howie_serious', freq: 3.1, views: 3600, fans: 10, vip: false, tags: ['AI产品', '深度长文'], note: '' },
+      { id: 'liujiang', idx: 37, name: '刘江', handle: 'liujiang', freq: 5.1, views: 3600, fans: 12, vip: false, tags: ['技术出版', 'AI行业'], note: '图灵联合创始人，关注大模型学术与产业脉络。' },
+      { id: 'berryxia', idx: 38, name: 'Berryxia', handle: 'berryxia', freq: 27.0, views: 2600, fans: 11, vip: false, tags: ['设计AI', 'UI工具'], note: 'AI 辅助设计与产品原型实践者。' },
+      { id: 'zho', idx: 39, name: 'Zho', handle: '', freq: 3.5, views: 1400, fans: 9, vip: false, tags: ['开源模型', 'ComfyUI'], note: '' },
+      { id: 'wangshuyi', idx: 40, name: '王树义', handle: 'wshuyi', freq: 4.3, views: 1150, fans: 9, vip: false, tags: ['科研AI', '知识管理'], note: '高校学者，专注 AI 辅助科研与写作工作流。' },
+      { id: 'yishan', idx: 41, name: 'yishan', handle: '', freq: 27.5, views: 650, fans: 7, vip: false, tags: ['AI笔记', '开发日记'], note: '' },
+      { id: 'tiechuiren', idx: 42, name: '铁锤人', handle: '', freq: 92.0, views: 5600, fans: 12, vip: false, tags: ['AI前沿', '工具评测'], note: '' },
+      { id: 'bozhou', idx: 43, name: '泊舟', handle: '', freq: 29.0, views: 3300, fans: 9, vip: false, tags: ['AI编程', '出海'], note: '' },
+      { id: 'mrpanda', idx: 44, name: 'Mr Panda', handle: '', freq: 46.0, views: 3000, fans: 12, vip: false, tags: ['AI资讯', '出海'], note: '' },
+      { id: 'yangyi', idx: 45, name: 'Yangyi', handle: 'Yangyixxxx', freq: 76.0, views: 2500, fans: 14, vip: false, tags: ['独立开发', 'AI产品'], note: '' },
+      { id: 'gorden', idx: 46, name: 'Gorden', handle: '', freq: 63.0, views: 2200, fans: 10, vip: false, tags: ['AI实战', '自动化'], note: '' },
+      { id: 'jinchenma', idx: 47, name: '金尘马', handle: '', freq: 28.5, views: 1900, fans: 9, vip: false, tags: ['AI观察', '日常分享'], note: '' },
+      { id: 'koda', idx: 48, name: 'Koda', handle: '', freq: 33.0, views: 1400, fans: 9, vip: false, tags: ['AI开发', '工具'], note: '' },
+      { id: 'lange', idx: 49, name: '蓝哥', handle: '', freq: 138.0, views: 850, fans: 7, vip: false, tags: ['高频资讯', 'AI动态'], note: '' },
+      { id: 'roland', idx: 50, name: 'Roland※', handle: '', freq: 425.0, views: 680, fans: 11, vip: false, tags: ['超高频', '资讯聚合'], note: '' },
+      { id: 'xiaomai', idx: 51, name: '小麦', handle: '', freq: 97.0, views: 620, fans: 8, vip: false, tags: ['AI工具', '学习分享'], note: '' },
+      { id: 'wenzi', idx: 52, name: '文子', handle: '', freq: 64.0, views: 460, fans: 7, vip: false, tags: ['AI应用', '记录'], note: '' },
+      { id: 'xingjia', idx: 53, name: '星佳※', handle: '', freq: 630.0, views: 300, fans: 7, vip: false, tags: ['超高频', '出海AI'], note: '' },
+    ];
+
+    function makeSvgDataUri(svgStr) {
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr.trim());
+    }
+
+    const POST_IMG_KHAZIX = makeSvgDataUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390">
+        <defs>
+          <linearGradient id="bgK" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#090d16"/><stop offset="50%" stop-color="#0d1220"/><stop offset="100%" stop-color="#150d1c"/>
+          </linearGradient>
+        </defs>
+        <rect width="780" height="390" rx="14" fill="url(#bgK)"/>
+        <rect x="20" y="18" width="740" height="34" rx="8" fill="#131a2b" stroke="#25314d"/>
+        <circle cx="38" cy="35" r="4" fill="#fb7185"/><circle cx="52" cy="35" r="4" fill="#fbbf24"/><circle cx="66" cy="35" r="4" fill="#34d399"/>
+        <text x="88" y="39" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="12" font-weight="600">MULTI-MODEL PIPELINE · Claude / GPT / Gemini 协同研发实测</text>
+
+        <g transform="translate(28, 74)" font-family="system-ui,sans-serif">
+          <rect x="0" y="6" width="218" height="196" rx="10" fill="#141826" stroke="#fb7185" stroke-opacity="0.55"/>
+          <rect x="0" y="6" width="218" height="3.5" rx="1.5" fill="#fb7185"/>
+          <text x="16" y="34" fill="#fda4af" font-size="11" font-weight="700" letter-spacing="0.06em">01 · CLAUDE</text>
+          <text x="16" y="56" fill="#f8fafc" font-size="15" font-weight="600">架构设计与代码重构</text>
+          <text x="16" y="86" fill="#94a3b8" font-size="12">· 跨文件上下文理解最稳</text>
+          <text x="16" y="108" fill="#94a3b8" font-size="12">· 严格遵循项目代码风格</text>
+          <text x="16" y="130" fill="#94a3b8" font-size="12">· 极少改动无关模块</text>
+          <rect x="16" y="154" width="186" height="30" rx="6" fill="#2b1420"/>
+          <text x="26" y="174" fill="#fda4af" font-size="12" font-weight="600">重构采纳率：94.6%</text>
+
+          <path d="M222 104 L248 104" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="3,3"/>
+
+          <rect x="252" y="6" width="218" height="196" rx="10" fill="#111d21" stroke="#34d399" stroke-opacity="0.55"/>
+          <rect x="252" y="6" width="218" height="3.5" rx="1.5" fill="#34d399"/>
+          <text x="268" y="34" fill="#6ee7b7" font-size="11" font-weight="700" letter-spacing="0.06em">02 · GPT REASONING</text>
+          <text x="268" y="56" fill="#f8fafc" font-size="15" font-weight="600">算法与疑难 Bug 排查</text>
+          <text x="268" y="86" fill="#94a3b8" font-size="12">· 并发竞态与死锁根因定位</text>
+          <text x="268" y="108" fill="#94a3b8" font-size="12">· 边界条件反例自动推演</text>
+          <text x="268" y="130" fill="#94a3b8" font-size="12">· 最小复现精准出补丁</text>
+          <rect x="268" y="154" width="186" height="30" rx="6" fill="#0d2922"/>
+          <text x="278" y="174" fill="#6ee7b7" font-size="12" font-weight="600">一次定位率：91.2%</text>
+
+          <path d="M474 104 L500 104" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="3,3"/>
+
+          <rect x="504" y="6" width="220" height="196" rx="10" fill="#101a2a" stroke="#22d3ee" stroke-opacity="0.55"/>
+          <rect x="504" y="6" width="220" height="3.5" rx="1.5" fill="#22d3ee"/>
+          <text x="520" y="34" fill="#67e8f9" font-size="11" font-weight="700" letter-spacing="0.06em">03 · GEMINI</text>
+          <text x="520" y="56" fill="#f8fafc" font-size="15" font-weight="600">长日志与多模态分析</text>
+          <text x="520" y="86" fill="#94a3b8" font-size="12">· 直接解析录屏与长 PDF</text>
+          <text x="520" y="108" fill="#94a3b8" font-size="12">· 50 万行日志秒级检索</text>
+          <text x="520" y="130" fill="#94a3b8" font-size="12">· 自动生成文档与回归用例</text>
+          <rect x="520" y="154" width="188" height="30" rx="6" fill="#0d2633"/>
+          <text x="530" y="174" fill="#67e8f9" font-size="12" font-weight="600">交付吞吐：+118%</text>
+        </g>
+
+        <rect x="28" y="298" width="724" height="68" rx="10" fill="#131929" stroke="#26314c"/>
+        <text x="48" y="324" fill="#fbbf24" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">两周真实项目对比基准</text>
+        <text x="48" y="348" fill="#e2e8f0" font-size="13.5" font-weight="500" font-family="system-ui,sans-serif">单模型硬刚：4.2 小时 / 需求   →   三模型路由协同：1.9 小时 / 需求 · Token 成本下降 31%</text>
+      </svg>
+    `);
+
+    const POST_IMG_GUIZANG = makeSvgDataUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390">
+        <rect width="780" height="390" rx="14" fill="#080b12"/>
+        <rect x="0" y="0" width="780" height="36" rx="14" fill="#121826"/>
+        <circle cx="22" cy="18" r="4.5" fill="#fb7185"/><circle cx="38" cy="18" r="4.5" fill="#fbbf24"/><circle cx="54" cy="18" r="4.5" fill="#34d399"/>
+        <text x="78" y="22" fill="#94a3b8" font-family="monospace" font-size="12">zsh — douyin-cli v1.2 · Agent Auto-Ops</text>
+
+        <g transform="translate(26, 62)" font-family="monospace" font-size="12.5">
+          <text x="0" y="0" fill="#22d3ee">$ douyin-cli agent run --task "publish,comments,analytics" --video ./ep42.mp4</text>
+          <text x="0" y="26" fill="#94a3b8">[01/03] 校验视频规格与封面帧率 ... <tspan fill="#34d399">OK (1080p · 60fps · 02:18)</tspan></text>
+          <text x="0" y="50" fill="#94a3b8">[02/03] 自动填写标题与定时发布 → <tspan fill="#34d399">SUCCESS · item_id=748291034</tspan></text>
+          <text x="0" y="74" fill="#94a3b8">[03/03] 拉取 24h 评论区并执行情感聚类 ...</text>
+
+          <rect x="0" y="94" width="728" height="114" rx="8" fill="#101624" stroke="#22304a"/>
+          <text x="16" y="118" fill="#fbbf24">COMMENT INSIGHTS (n = 312)</text>
+          <text x="16" y="144" fill="#e2e8f0">· 正向反馈  <tspan fill="#34d399">74.3%</tspan>   ["本地部署", "工作流丝滑", "求开源地址"]</text>
+          <text x="16" y="168" fill="#e2e8f0">· 追问需求  <tspan fill="#22d3ee">19.5%</tspan>   ["Windows兼容", "API费用", "教程文档"]</text>
+          <text x="16" y="192" fill="#cbd5e1">· 改进建议   <tspan fill="#fb7185">6.2%</tspan>   ["字幕节奏", "音量均衡"]  → 已写入下期清单</text>
+
+          <rect x="0" y="222" width="728" height="84" rx="8" fill="#101829" stroke="#1e3a5f"/>
+          <text x="16" y="246" fill="#67e8f9">ACCOUNT METRICS · 实时快照</text>
+          <text x="16" y="272" fill="#f8fafc">完播率 <tspan fill="#34d399">48.6% (+6.4%)</tspan>    互动率 <tspan fill="#fbbf24">9.2%</tspan>    净增粉 <tspan fill="#22d3ee">+1,840</tspan></text>
+          <text x="16" y="294" fill="#94a3b8">✓ 复盘报告已导出至 ./reports/douyin_daily.md</text>
+        </g>
+      </svg>
+    `);
+
+    const POST_IMG_TIANYI = makeSvgDataUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390">
+        <rect width="780" height="390" rx="14" fill="#090c14"/>
+        <text x="390" y="36" text-anchor="middle" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="16" font-weight="700">AI Agent Harness 核心架构 · 长上下文生产实践</text>
+        <rect x="24" y="54" width="732" height="314" rx="12" fill="#0f1422" stroke="#232d45"/>
+
+        <g font-family="system-ui,sans-serif">
+          <rect x="46" y="78" width="206" height="118" rx="10" fill="#0d1e1c" stroke="#34d399" stroke-opacity="0.6"/>
+          <text x="60" y="104" fill="#34d399" font-size="13" font-weight="700">01 · 上下文预算管理</text>
+          <text x="60" y="128" fill="#cbd5e1" font-size="12">· 不可变系统约束层</text>
+          <text x="60" y="148" fill="#cbd5e1" font-size="12">· 滚动压缩记忆层</text>
+          <text x="60" y="168" fill="#cbd5e1" font-size="12">· 当前步骤工作区</text>
+
+          <rect x="292" y="126" width="196" height="92" rx="10" fill="#0e1e2e" stroke="#22d3ee" stroke-width="1.8"/>
+          <text x="390" y="158" text-anchor="middle" fill="#67e8f9" font-size="14.5" font-weight="700">Agent Core Loop</text>
+          <text x="390" y="182" text-anchor="middle" fill="#e2e8f0" font-size="12">Plan → Act → Observe</text>
+          <text x="390" y="202" text-anchor="middle" fill="#94a3b8" font-size="11">状态机驱动 · 步数熔断</text>
+
+          <rect x="528" y="78" width="206" height="118" rx="10" fill="#21111a" stroke="#fb7185" stroke-opacity="0.6"/>
+          <text x="542" y="104" fill="#fb7185" font-size="13" font-weight="700">02 · 可观测沙箱执行</text>
+          <text x="542" y="128" fill="#cbd5e1" font-size="12">· stderr 结构化去噪</text>
+          <text x="542" y="148" fill="#cbd5e1" font-size="12">· 命令超时与权限隔离</text>
+          <text x="542" y="168" fill="#cbd5e1" font-size="12">· 自恢复轮数减少 50%</text>
+
+          <rect x="108" y="242" width="244" height="106" rx="10" fill="#211a0e" stroke="#fbbf24" stroke-opacity="0.6"/>
+          <text x="124" y="268" fill="#fbbf24" font-size="13" font-weight="700">03 · 动态工具裁剪 (Tool Pruning)</text>
+          <text x="124" y="292" fill="#cbd5e1" font-size="12">· 按阶段仅挂载 5~8 个必要工具</text>
+          <text x="124" y="312" fill="#cbd5e1" font-size="12">· 消除 &gt;25 工具时的参数幻觉</text>
+          <text x="124" y="332" fill="#fde68a" font-size="12">→ 实测任务成功率 +18.4%</text>
+
+          <rect x="428" y="242" width="244" height="106" rx="10" fill="#191329" stroke="#a78bfa" stroke-opacity="0.6"/>
+          <text x="444" y="268" fill="#a78bfa" font-size="13" font-weight="700">04 · 里程碑记忆压缩</text>
+          <text x="444" y="292" fill="#cbd5e1" font-size="12">· 阶段结束自动提炼关键决策</text>
+          <text x="444" y="312" fill="#cbd5e1" font-size="12">· 丢弃冗长中间探索轨迹</text>
+          <text x="444" y="332" fill="#ddd6fe" font-size="12">→ 长程任务不漂移</text>
+
+          <path d="M252 146 L290 162" stroke="#22d3ee" stroke-width="1.5"/>
+          <path d="M488 162 L526 146" stroke="#22d3ee" stroke-width="1.5"/>
+          <path d="M270 240 L340 218" stroke="#22d3ee" stroke-width="1.5"/>
+          <path d="M510 240 L440 218" stroke="#22d3ee" stroke-width="1.5"/>
+        </g>
+      </svg>
+    `);
+
+    const POST_IMG_EVAL = makeSvgDataUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370">
+        <rect width="760" height="370" rx="14" fill="#0a0e18"/>
+        <text x="34" y="44" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="18" font-weight="700">Agent Eval 四维评估基准对比（生产环境实测）</text>
+        <text x="34" y="68" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="12.5">200 个真实多步工具调用任务 · Pass@1 与稳定性观测</text>
+        <g transform="translate(34, 102)" font-family="system-ui,sans-serif" font-size="13.5">
+          <text x="0" y="20" fill="#e2e8f0">1. 任务完成率 (End-to-End)</text>
+          <rect x="232" y="6" width="428" height="18" rx="5" fill="#172033"/>
+          <rect x="232" y="6" width="380" height="18" rx="5" fill="#22d3ee"/>
+          <text x="674" y="20" fill="#67e8f9" font-weight="700">88.8%</text>
+
+          <text x="0" y="74" fill="#e2e8f0">2. 工具调用准确率 (Tool Use)</text>
+          <rect x="232" y="60" width="428" height="18" rx="5" fill="#172033"/>
+          <rect x="232" y="60" width="398" height="18" rx="5" fill="#34d399"/>
+          <text x="674" y="74" fill="#6ee7b7" font-weight="700">93.2%</text>
+
+          <text x="0" y="128" fill="#e2e8f0">3. 异常自恢复率 (Recovery)</text>
+          <rect x="232" y="114" width="428" height="18" rx="5" fill="#172033"/>
+          <rect x="232" y="114" width="325" height="18" rx="5" fill="#fbbf24"/>
+          <text x="674" y="128" fill="#fde68a" font-weight="700">76.0%</text>
+
+          <text x="0" y="182" fill="#e2e8f0">4. Token 预算合规率</text>
+          <rect x="232" y="168" width="428" height="18" rx="5" fill="#172033"/>
+          <rect x="232" y="168" width="364" height="18" rx="5" fill="#a78bfa"/>
+          <text x="674" y="182" fill="#ddd6fe" font-weight="700">85.1%</text>
+        </g>
+        <text x="34" y="344" fill="#64748b" font-family="system-ui,sans-serif" font-size="12">整理自 @dotey 精译《Agent Eval 工程实践指南》· 建议先建 30 条黄金回归集</text>
+      </svg>
+    `);
+
+    const POST_IMG_ORANGE = makeSvgDataUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370">
+        <rect width="760" height="370" rx="14" fill="#090c14"/>
+        <text x="32" y="38" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="17" font-weight="700">可控分镜视频工作流：4 镜头一致性拆解</text>
+        <g transform="translate(32, 58)" font-family="system-ui,sans-serif">
+          <rect x="0" y="0" width="336" height="132" rx="10" fill="#1c121a" stroke="#fb7185" stroke-opacity="0.55"/>
+          <text x="16" y="28" fill="#fb7185" font-size="11.5" font-weight="700">SHOT 01 · 广角推镜 24mm</text>
+          <text x="16" y="54" fill="#f8fafc" font-size="14" font-weight="600">建立空间与主色调锚点</text>
+          <text x="16" y="80" fill="#94a3b8" font-size="12">锁定 Seed + 首帧参考图，确保后续镜头光线</text>
+          <text x="16" y="100" fill="#94a3b8" font-size="12">与人物服装纹理零漂移。</text>
+
+          <rect x="360" y="0" width="336" height="132" rx="10" fill="#0f1b29" stroke="#22d3ee" stroke-opacity="0.55"/>
+          <text x="376" y="28" fill="#22d3ee" font-size="11.5" font-weight="700">SHOT 02 · 中景跟拍 50mm</text>
+          <text x="376" y="54" fill="#f8fafc" font-size="14" font-weight="600">动作约束与运镜曲线</text>
+          <text x="376" y="80" fill="#94a3b8" font-size="12">使用轨迹笔刷指定主体位移，降低多模态模型</text>
+          <text x="376" y="100" fill="#94a3b8" font-size="12">在大幅度转身时的肢体畸变率。</text>
+
+          <rect x="0" y="150" width="336" height="132" rx="10" fill="#0e1f1c" stroke="#34d399" stroke-opacity="0.55"/>
+          <text x="16" y="178" fill="#34d399" font-size="11.5" font-weight="700">SHOT 03 · 特写 85mm</text>
+          <text x="16" y="204" fill="#f8fafc" font-size="14" font-weight="600">音画同步与微表情控制</text>
+          <text x="16" y="230" fill="#94a3b8" font-size="12">独立配音轨道驱动口型，配合局部重绘保留</text>
+          <text x="16" y="250" fill="#94a3b8" font-size="12">眼神光与皮肤质感。</text>
+
+          <rect x="360" y="150" width="336" height="132" rx="10" fill="#181229" stroke="#a78bfa" stroke-opacity="0.55"/>
+          <text x="376" y="178" fill="#a78bfa" font-size="11.5" font-weight="700">SHOT 04 · 航拍拉远</text>
+          <text x="376" y="204" fill="#f8fafc" font-size="14" font-weight="600">商业交付剪辑与统一调色</text>
+          <text x="376" y="230" fill="#94a3b8" font-size="12">LUT 统一批处理 + 4K 超分，单条 30 秒广告片</text>
+          <text x="376" y="250" fill="#94a3b8" font-size="12">制作周期从 5 天压缩至 6 小时。</text>
+        </g>
+      </svg>
+    `);
+
+    const SEED_POSTS = [
+      {
+        id: 'p-khazix-1',
+        bloggerId: 'khazix',
+        content: `毫无保留地分享一下，最近两周我是如何把 Claude、GPT 和 Gemini 串成一条自动化编码与内容研发管线的：
+
+1. 架构设计与长文档拆解交给 Claude：在理解复杂代码库上下文、提出重构方案和保持代码风格一致性上，Claude 依然最稳，很少自作主张乱改无关模块。
+2. 核心算法与疑难 Bug 排查交给 GPT 推理模型：遇到并发竞态或边界条件时，把最小复现代码贴进去，它的多步逻辑推演经常能一针见血。
+3. 多模态素材分析、超长日志检索与文档生成交给 Gemini：直接把整个录屏、PDF 规范和几十万行日志扔进去，速度和性价比完全降维打击。
+
+实测下来，与其纠结“到底哪个模型是宇宙第一”，不如按环节做模型路由。把这套多 Agent 协作流跑通之后，我个人小项目的开发吞吐量直接涨了一倍多。附上我现在的管线配置与性能对比👇 #AI编程 #多模型协同`,
+        images: [{ src: POST_IMG_KHAZIX, caption: '多模型协同研发管线配置与实测性能面板（Claude + GPT + Gemini）' }],
+        timeOffsetMin: 28, likes: 4820, reposts: 1290, views: '14.2万', source: 'snapshot'
+      },
+      {
+        id: 'p-guizang-1',
+        bloggerId: 'guizang',
+        content: `啊？抖音居然正式开放 CLI 了！
+
+刚上手实测了一圈，现在可以直接让 Agent 在终端里帮你完成一整套自媒体运营闭环：
+• 自动上传视频并按预设模板填写标题、话题标签与定时发布时间
+• 拉取最新评论区数据，按情感倾向自动聚类高价值问题与负面反馈
+• 导出单条作品的完播率、互动转化与账号粉丝画像 JSON，直接喂给大模型做复盘报告
+
+这意味着国产主流内容平台也开始全面拥抱 Agent 时代了。以前大家还在折腾脆弱的浏览器 RPA 脚本，动不动就因为页面改版失效；现在官方直接给标准命令行接口，接进 Claude Code 或 OpenClaw 分分钟就能跑起 24 小时自动运营助手。
+
+实测跑通的终端输出放下面，准备晚上把详细上手教程写进这期 AIGC 周刊里。 #Agent #CLI #抖音`,
+        images: [{ src: POST_IMG_GUIZANG, caption: 'Agent 通过 CLI 自动执行视频发布、评论情绪分析与账号数据复盘的终端实测' }],
+        timeOffsetMin: 42, likes: 2310, reposts: 685, views: '6.8万', source: 'snapshot'
+      },
+      {
+        id: 'p-tianyi-1',
+        bloggerId: 'tianyi',
+        content: `做长上下文 Agent Harness 这几个月，踩完一堆坑后总结出三条最反直觉的工程复盘：
+
+第一，决定 Agent 上限的往往不是你往 System Prompt 里塞了多少规则，而是「动态工具裁剪（Dynamic Tool Pruning）」。当暴露给模型的工具超过 25 个时，不仅首字延迟明显变慢，工具选错率和参数幻觉会呈指数级上升。按当前任务阶段动态挂载 5~8 个必要工具，成功率能直接提升 18% 以上。
+
+第二，Context Window Budget 必须显式管理，不能等爆上下文了才粗暴截断。我们现在把上下文拆成「不可变系统约束 + 滚动压缩记忆 + 当前步骤工作区」三层，每完成一个里程碑自动做一次结构化 Memory Compaction。
+
+第三，Sandbox Execution 要把“可观测性”放在第一位：每次命令失败返回的 stderr 必须结构化清洗，去掉无意义的进度条和堆栈噪音，模型自恢复的轮数能少一半。
+
+把整套 Agent Harness 架构图画出来了，欢迎做 Agent 基建的朋友一起交流讨论。 #AgentHarness #AI工程`,
+        images: [{ src: POST_IMG_TIANYI, caption: 'AI Agent Harness 系统架构：上下文预算管理、动态工具裁剪、记忆压缩与沙箱执行' }],
+        timeOffsetMin: 95, likes: 3960, reposts: 1410, views: '9.4万', source: 'snapshot'
+      },
+      {
+        id: 'p-baoyu-1',
+        bloggerId: 'baoyu',
+        content: `刚精译完 Anthropic 与 OpenAI 工程团队最新发布的 Agent Eval 实践指南，把最核心的落地要点整理成中文清单，建议所有在做 AI 应用的团队收藏：
+
+1. 不要一上来就追求大而全的 Benchmark：先从真实线上 Bad Case 里挑出 30~50 条高频场景，做成黄金回归测试集，比跑几千条通用题库有用十倍。
+2. 区分「过程评估」与「结果评估」：很多时候模型绕了远路但结果碰巧对了，只看最终答案会掩盖掉高昂的 Token 浪费和潜在崩溃风险。
+3. LLM-as-a-Judge 必须配合确定性规则校验（JSON Schema、单测通过率、状态断言），纯靠大模型打分容易出现自我偏好偏差。
+4. 每次改 Prompt 或换底座模型，强制跑一遍四维对比（端到端完成率、工具准确率、异常自恢复率、Token 预算合规率）。
+
+我把团队内部实测的 200 个多步任务基准数据也整理成了可视化图表，供大家参考基准线👇 #AgentEval #AI工程实践`,
+        images: [{ src: POST_IMG_EVAL, caption: '200 个真实多步工具调用任务的四维评估基准数据' }],
+        timeOffsetMin: 65, likes: 1850, reposts: 620, views: '4.1万', source: 'snapshot'
+      },
+      {
+        id: 'p-yetone-1',
+        bloggerId: 'yetone',
+        content: `开源插件发了一个大版本更新，重点解决了超大型 Monorepo 下的本地上下文索引延迟问题：
+
+• 重写了增量 AST 索引器，10 万行级别的 TypeScript / Rust 仓库冷启动索引从 14 秒降到了 1.8 秒以内。
+• 新增零配置模型路由，支持本地自动识别当前任务属于补全、重构还是单测生成，按需切换快速模型与强推理模型。
+• 修复了多窗口并发编辑时的 Diff 应用冲突问题。
+
+代码已经全部推到 GitHub，欢迎大家升级体验，遇到任何边界 Case 直接提 Issue 我这两天集中修。 #开源 #AI编程`,
+        images: [], timeOffsetMin: 130, likes: 1420, reposts: 310, views: '3.9万', source: 'snapshot'
+      },
+      {
+        id: 'p-xiaohu-1',
+        bloggerId: 'xiaohu',
+        content: `今日 GitHub 热门 AI 开源项目速览（亲测可跑，值得 Star）：
+
+1. Browser-Pilot Lite：极简轻量级浏览器 Agent，不依赖臃肿的视觉截图循环，直接基于无障碍树（Accessibility Tree）做元素定位，单步操作耗时不到 400ms。
+2. VoiceStream-RT：端到端低延迟实时语音对话框架，支持打断检测与本地 VAD，树莓派都能流畅跑起来。
+3. DocParse-MD：专门针对复杂双栏论文、财报扫描件的本地 PDF 转 Markdown 工具，表格和公式还原度非常惊艳，MIT 协议可商用。
+
+三个项目的仓库地址和一键 Docker 启动命令我都在评论区补全了，按需自取！ #GitHub热门 #AI开源`,
+        images: [], timeOffsetMin: 150, likes: 980, reposts: 295, views: '2.2万', source: 'snapshot'
+      },
+      {
+        id: 'p-guoyu-1',
+        bloggerId: 'guoyu',
+        content: `完整用了一周全自动 Vibe Coding 工作流后，我重新梳理了自己作为个人开发者的边界清单：
+
+哪些事可以 100% 放手交给 AI：
+- 脚手架搭建、CRUD 接口、数据清洗脚本、前端响应式样式微调、边界单测补全。
+
+哪些事必须自己牢牢攥在手里：
+- 核心数据模型与状态机设计（这里一旦拍脑袋让 AI 自由发挥，后期迭代全是技术债）
+- 鉴权、支付回调、数据迁移等不可逆操作的 Code Review
+- 产品信息架构与交互取舍——AI 很擅长把功能做“满”，但不会帮你做减法。
+
+工具越强，人的品味和架构判断力反而越值钱。`,
+        images: [], timeOffsetMin: 190, likes: 1640, reposts: 440, views: '3.6万', source: 'snapshot'
+      },
+      {
+        id: 'p-orange-1',
+        bloggerId: 'orange',
+        content: `多模态视频生成真正跨过“抽卡玩具”门槛的标志，就是进入「可控分镜」阶段。
+
+这周帮三个品牌团队拆解了 AI 商业短片的落地流程，把最关键的 4 镜头一致性工作流整理成了一张图：
+• Shot 01 先用首帧参考图 + 固定 Seed 锁定整体色调、光影和主体服装；
+• Shot 02 结合轨迹笔刷约束运镜和转身动作，大幅减少肢体崩坏；
+• Shot 03 特写镜头独立走配音驱动口型，保住眼神光和自然微表情；
+• Shot 04 统一 LUT 调色 + 4K 超分交付。
+
+跑顺这套管线后，一条 30 秒的商业预演片制作周期从 5 天直接压缩到了 6 小时，成本不到原来的十分之一。 #多模态 #AI视频`,
+        images: [{ src: POST_IMG_ORANGE, caption: '可控分镜视频工作流：4 镜头一致性与商业交付拆解' }],
+        timeOffsetMin: 240, likes: 890, reposts: 270, views: '1.8万', source: 'snapshot'
+      },
+      {
+        id: 'p-khazix-2',
+        bloggerId: 'khazix',
+        content: `写了一篇压箱底的深度思考：作为一个天天跟大模型打交道的 AI 创作者，为什么我反而建议你在全面依赖 AI 之前，先在自己的专业领域完成至少 1000 小时“非 AI 辅助”的刻意练习？
+
+原因其实特别残酷：AI 是能力的乘法器，不是从 0 到 1 的替代品。
+如果你自己没有建立起“什么是好文章、什么是好设计、什么是好代码”的审美基线，当 AI 给你吐出 10 个看起来头头是道、其实充满平庸套话的方案时，你根本分辨不出哪一个该留、哪一个该直接扔进垃圾桶。
+
+真正拉开差距的，从来不是谁收藏了更多 Prompt，而是谁能在 3 秒内看出 AI 输出里那 10% 的“假精致”，然后亲手把它改出活人感。 #AI思考 #内容创作`,
+        images: [], timeOffsetMin: 520, likes: 6120, reposts: 1840, views: '18.6万', source: 'snapshot'
+      },
+      {
+        id: 'p-guizang-2',
+        bloggerId: 'guizang',
+        content: `新一期 AIGC 周刊已更新！本周重点横评了 8 个新发布的开源模型和 4 款桌面端 Agent 客户端：
+
+• 开源模型方面，轻量级 MoE 架构在本地 24G 显存机器上的推理速度又刷新了纪录，日常写代码和做文档总结完全可以离线跑。
+• 桌面端 Agent 客户端卷到了“原生系统权限 + 插件市场 + 定时后台任务”，真正开始像个人数字员工了。
+• 另外附上了本周最值得关注的 5 篇论文通俗解读与设计师必装的 3 个多模态新插件。
+
+完整图文版已经同步发在 guizang.ai，大家按目录跳着看就行。 #AIGC周刊 #开源模型`,
+        images: [], timeOffsetMin: 610, likes: 1590, reposts: 410, views: '3.4万', source: 'snapshot'
+      },
+    ];
+
+    const STORAGE_KEY = 'x_cn_ai_blogger_monitor_v6';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.bloggers) && parsed.bloggers.length > 0) return parsed;
+        }
+      } catch (e) {}
+      const now = Date.now();
+      return {
+        bloggers: DEFAULT_BLOGGERS.map(b => ({ ...b })),
+        posts: SEED_POSTS.map(p => ({ ...p, publishedAt: now - p.timeOffsetMin * 60000, read: false, url: '' })),
+        settings: { rsshubBase: 'https://rsshub.app', vipOnlyFetch: true, intervalSec: 900, theme: 'neon-dark' },
+        lastSync: now,
+      };
+    }
+
+    let state = loadState();
+    let ui = {
+      activeTab: 'feed',
+      feedScope: 'all',
+      search: '',
+      quadrant: 'all',
+      sort: 'vip_recent',
+      selectedBloggerId: null,
+      refreshing: false,
+      timerId: null,
+    };
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function applyTheme(themeKey) {
+      const t = THEME_META[themeKey] ? themeKey : 'neon-dark';
+      state.settings.theme = t;
+      const appEl = document.getElementById('app');
+      appEl.setAttribute('data-theme', t);
+      document.body.style.backgroundColor = THEME_META[t].bodyBg;
+      document.body.style.color = THEME_META[t].bodyFg;
+      document.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.classList.toggle('theme-btn-active', btn.dataset.setTheme === t);
+      });
+      saveState();
+      if (ui.activeTab === 'radar') renderRadar();
+    }
+
+    function getBlogger(id) { return state.bloggers.find(b => b.id === id); }
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function getInitials(name) { return name.replace(/[※\s]/g, '').slice(0, 2).toUpperCase(); }
+    function formatViews(v) {
+      if (v >= 10000) return (v / 10000).toFixed(1).replace(/\.0$/, '') + '万';
+      if (v >= 1000) return (v / 1000).toFixed(1).replace(/\.0$/, '') + '千';
+      return String(v);
+    }
+    function formatRelativeTime(ts) {
+      const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (diffSec < 60) return '刚刚';
+      if (diffSec < 3600) return `${Math.floor(diffSec / 60)} 分钟前`;
+      if (diffSec < 86400) return `${Math.floor(diffSec / 3600)} 小时前`;
+      return `${Math.floor(diffSec / 86400)} 天前`;
+    }
+    function getXProfileUrl(b) {
+      return b.handle ? `https://x.com/${encodeURIComponent(b.handle)}` : `https://x.com/search?q=${encodeURIComponent(b.name + ' AI')}&f=user`;
+    }
+    function getXLatestSearchUrl(b) {
+      return b.handle ? `https://x.com/search?q=from%3A${encodeURIComponent(b.handle)}&f=live` : `https://x.com/search?q=${encodeURIComponent(b.name)}&f=live`;
+    }
+    function getRssUrl(b) {
+      const base = (state.settings.rsshubBase || 'https://rsshub.app').replace(/\/+$/, '');
+      return b.handle ? `${base}/twitter/user/${encodeURIComponent(b.handle)}` : `${base}/twitter/keyword/${encodeURIComponent(b.name)}`;
+    }
+    function formatRichPostText(text) {
+      return escapeHtml(text || '').replace(/(#[\w\u4e00-\u9fa5]+)/g, '<span class="hash-tag px-1.5 py-0.5 rounded text-xs font-medium">$1</span>');
+    }
+
+    function renderAvatarHtml(b, sizeClass = 'w-10 h-10', ringVip = true) {
+      const qMeta = QUADRANT_META[classifyQuadrant(b.freq, b.views)];
+      const bezel = (ringVip && b.vip) ? 'avatar-bezel-vip' : 'avatar-bezel';
+      if (typeof b.idx === 'number' && b.idx >= 0 && b.idx < 54) {
+        const col = b.idx % 9;
+        const row = Math.floor(b.idx / 9);
+        const posX = (col / 8) * 100;
+        const posY = (row / 5) * 100;
+        return `<div role="img" aria-label="${escapeHtml(b.name)} 头像" class="${sizeClass} rounded-full shrink-0 avatar-sprite ${bezel}" style="background-image:url('${AVATAR_SPRITE}');background-position:${posX}% ${posY}%;"></div>`;
+      }
+      return `<div class="${sizeClass} rounded-full flex items-center justify-center font-semibold text-xs shrink-0 text-white ${bezel}" style="background:var(${qMeta.toneVar});">${escapeHtml(getInitials(b.name))}</div>`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function renderAll() {
+      renderStats();
+      renderVipSpotlight();
+      renderFeed();
+      renderSidebarTelemetry();
+      renderDirectory();
+      if (ui.activeTab === 'radar') renderRadar();
+    }
+
+    function renderStats() {
+      document.getElementById('stat-total').textContent = state.bloggers.length;
+      document.getElementById('stat-vip').textContent = state.bloggers.filter(b => b.vip).length;
+      document.getElementById('stat-unread').textContent = state.posts.filter(p => !p.read).length;
+      document.getElementById('tab-dir-count').textContent = state.bloggers.length;
+      document.getElementById('last-sync-time').textContent = new Date(state.lastSync || Date.now()).toTimeString().slice(0, 8);
+    }
+
+    function renderVipSpotlight() {
+      const container = document.getElementById('vip-grid');
+      const vips = state.bloggers.filter(b => b.vip);
+      if (!vips.length) {
+        container.innerHTML = `<div class="col-span-full p-5 rounded-2xl surface-subtle text-center text-xs text-muted">暂未设置特别关注，可在博主矩阵点击「☆」加入。</div>`;
+        return;
+      }
+      const fallbackTones = ['--tone-engine', '--tone-burst', '--tone-steady', '--tone-grinder'];
+      container.innerHTML = vips.map((b, i) => {
+        const qMeta = QUADRANT_META[classifyQuadrant(b.freq, b.views)];
+        const cardTone = VIP_CARD_TONES[b.id] || fallbackTones[i % fallbackTones.length];
+        const bPosts = state.posts.filter(p => p.bloggerId === b.id).sort((a, c) => c.publishedAt - a.publishedAt);
+        const unreadCount = bPosts.filter(p => !p.read).length;
+        const latest = bPosts[0];
+        const latestText = latest ? (latest.content || latest.title || '') : '';
+        const latestImg = latest && latest.images && latest.images[0];
+
+        return `
+          <article class="vip-card cyber-chamfer p-4 flex flex-col justify-between gap-3.5" style="--card-tone: var(${cardTone});">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0 cursor-pointer" data-open-detail="${b.id}">
+                  ${renderAvatarHtml(b, 'w-12 h-12', true)}
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="font-bold text-sm tracking-tight truncate text-ink">${escapeHtml(b.name)}</span>
+                      ${unreadCount > 0 ? `<span class="px-1.5 py-0.5 rounded-md text-xs font-mono vip-badge leading-none">${unreadCount} 新</span>` : ''}
+                    </div>
+                    <div class="text-xs text-muted font-mono truncate mt-0.5">${b.handle ? '@' + escapeHtml(b.handle) : '未绑定 Handle'}</div>
+                  </div>
+                </div>
+                <button data-toggle-vip="${b.id}" title="取消特别关注" class="text-sm cursor-pointer p-1" style="color: var(--tone-vip);">✦</button>
+              </div>
+
+              <div class="flex items-center gap-2 text-xs">
+                <span class="px-2 py-0.5 rounded-md q-badge" style="--q-tone: var(${qMeta.toneVar});">${qMeta.label}</span>
+                <span class="font-mono text-muted">${b.freq} 帖/周</span>
+                <span class="hairline-sep"></span>
+                <span class="font-mono text-muted">中位 ${formatViews(b.views)}</span>
+              </div>
+
+              <div class="p-3 rounded-xl surface-subtle text-xs space-y-2">
+                ${latest ? `
+                  <div class="flex items-center justify-between text-muted">
+                    <span class="font-semibold" style="color: var(${cardTone});">最新动态${latestImg ? ' · 含图' : ''}</span>
+                    <span class="font-mono">${formatRelativeTime(latest.publishedAt)}</span>
+                  </div>
+                  <p class="text-ink line-clamp-3 leading-relaxed whitespace-pre-line">${escapeHtml(latestText)}</p>
+                  ${latestImg ? `<img src="${latestImg.src}" alt="${escapeHtml(latestImg.caption || b.name)}" data-lightbox-src="${latestImg.src}" data-lightbox-caption="${escapeHtml(latestImg.caption || '')}" class="w-full h-28 object-cover rounded-lg border border-line cursor-zoom-in opacity-95 hover:opacity-100 transition" />` : ''}
+                ` : `<p class="text-muted">暂无缓存动态，可直达 X 主页查看。</p>`}
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-line text-xs">
+              <div class="flex items-center gap-3">
+                <a href="${getXProfileUrl(b)}" target="_blank" rel="noopener noreferrer" class="font-semibold hover:underline" style="color: var(${cardTone});">X 主页 ↗</a>
+                <button data-filter-blogger="${escapeHtml(b.name)}" class="text-muted hover:text-ink cursor-pointer">展开全文</button>
+              </div>
+              <button data-open-detail="${b.id}" class="text-muted hover:text-ink cursor-pointer">配置</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderSidebarTelemetry() {
+      const counts = { burst: 0, engine: 0, steady: 0, grinder: 0 };
+      state.bloggers.forEach(b => { counts[classifyQuadrant(b.freq, b.views)]++; });
+      const total = Math.max(1, state.bloggers.length);
+
+      document.getElementById('quadrant-spectrum').innerHTML = Object.entries(QUADRANT_META).map(([key, meta]) => {
+        const pct = (counts[key] / total) * 100;
+        return `<div style="width:${pct}%; background: var(${meta.toneVar});" title="${meta.label}: ${counts[key]} 位"></div>`;
+      }).join('');
+
+      document.getElementById('quadrant-summary').innerHTML = Object.entries(QUADRANT_META).map(([key, meta]) => {
+        const pct = Math.round((counts[key] / total) * 100);
+        const active = ui.quadrant === key;
+        return `
+          <button data-quick-quad="${key}" class="w-full text-left space-y-1 p-1.5 -mx-1.5 rounded-lg transition cursor-pointer" style="${active ? 'background: var(--panel);' : ''}">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 text-ink font-medium">
+                <span class="w-2 h-2 rounded-full" style="background: var(${meta.toneVar});"></span>
+                ${meta.label}
+              </span>
+              <span class="font-mono text-muted">${counts[key]} (${pct}%)</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--line);">
+              <div class="h-full rounded-full" style="width:${pct}%; background: var(${meta.toneVar});"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const top6 = [...state.bloggers].sort((a, b) => b.views - a.views).slice(0, 6);
+      document.getElementById('top-bloggers-rail').innerHTML = top6.map((b, idx) => {
+        const qMeta = QUADRANT_META[classifyQuadrant(b.freq, b.views)];
+        return `
+          <button data-open-detail="${b.id}" class="w-full flex items-center justify-between gap-2 p-1.5 -mx-1.5 rounded-lg hover:opacity-85 transition text-left cursor-pointer">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-4 text-xs font-mono text-muted">${idx + 1}</span>
+              ${renderAvatarHtml(b, 'w-7 h-7', true)}
+              <span class="text-xs font-medium text-ink truncate">${escapeHtml(b.name)}</span>
+            </div>
+            <span class="text-xs font-mono px-1.5 py-0.5 rounded q-badge shrink-0" style="--q-tone: var(${qMeta.toneVar});">${formatViews(b.views)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getFilteredBloggers() {
+      const kw = ui.search.trim().toLowerCase();
+      return state.bloggers.filter(b => {
+        const q = classifyQuadrant(b.freq, b.views);
+        if (ui.quadrant === 'vip' && !b.vip) return false;
+        if (['burst', 'engine', 'steady', 'grinder'].includes(ui.quadrant) && q !== ui.quadrant) return false;
+        if (kw) {
+          const hay = `${b.name} ${b.handle} ${(b.tags || []).join(' ')} ${b.note || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      }).sort((a, b) => {
+        if (ui.sort === 'vip_recent') return (a.vip !== b.vip) ? (a.vip ? -1 : 1) : (b.views - a.views);
+        if (ui.sort === 'views') return b.views - a.views;
+        if (ui.sort === 'freq') return b.freq - a.freq;
+        const pa = state.posts.find(p => p.bloggerId === a.id)?.publishedAt || 0;
+        const pb = state.posts.find(p => p.bloggerId === b.id)?.publishedAt || 0;
+        return pb - pa || b.views - a.views;
+      });
+    }
+
+    function renderFeed() {
+      const container = document.getElementById('feed-list');
+      const kw = ui.search.trim().toLowerCase();
+      let items = state.posts.map(p => ({ post: p, blogger: getBlogger(p.bloggerId) })).filter(x => x.blogger);
+
+      if (ui.feedScope === 'vip') items = items.filter(x => x.blogger.vip);
+      if (ui.feedScope === 'unread') items = items.filter(x => !x.post.read);
+      if (ui.feedScope === 'media') items = items.filter(x => Array.isArray(x.post.images) && x.post.images.length > 0);
+      if (ui.quadrant === 'vip') items = items.filter(x => x.blogger.vip);
+      else if (['burst', 'engine', 'steady', 'grinder'].includes(ui.quadrant)) {
+        items = items.filter(x => classifyQuadrant(x.blogger.freq, x.blogger.views) === ui.quadrant);
+      }
+      if (kw) {
+        items = items.filter(x => `${x.blogger.name} ${x.blogger.handle} ${x.post.content || x.post.title || ''} ${(x.blogger.tags || []).join(' ')}`.toLowerCase().includes(kw));
+      }
+
+      items.sort((a, b) => {
+        if (ui.sort === 'vip_recent' && a.blogger.vip !== b.blogger.vip) return a.blogger.vip ? -1 : 1;
+        if (ui.sort === 'views') return b.blogger.views - a.blogger.views;
+        if (ui.sort === 'freq') return b.blogger.freq - a.blogger.freq;
+        return b.post.publishedAt - a.post.publishedAt;
+      });
+
+      if (!items.length) {
+        container.innerHTML = `<div class="p-10 text-center text-xs text-muted surface-subtle rounded-xl">当前筛选条件下暂无动态。</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(({ post, blogger }) => {
+        const qMeta = QUADRANT_META[classifyQuadrant(blogger.freq, blogger.views)];
+        const postUrl = post.url || getXProfileUrl(blogger);
+        const fullText = post.content || post.title || '';
+        const imgs = Array.isArray(post.images) ? post.images.filter(i => i && i.src) : [];
+
+        const mediaHtml = imgs.length ? `
+          <div class="mt-3 grid ${imgs.length > 1 ? 'grid-cols-2' : 'grid-cols-1'} gap-2.5">
+            ${imgs.map(img => `
+              <figure class="rounded-xl overflow-hidden border border-line" style="background: var(--surface);">
+                <img src="${img.src}" alt="${escapeHtml(img.caption || blogger.name)}" loading="lazy"
+                     data-lightbox-src="${img.src}" data-lightbox-caption="${escapeHtml(img.caption || '')}"
+                     class="w-full max-h-[380px] object-cover cursor-zoom-in opacity-95 hover:opacity-100 transition block" />
+                ${img.caption ? `<figcaption class="px-3 py-2 text-xs text-muted border-t border-line">${escapeHtml(img.caption)}</figcaption>` : ''}
+              </figure>
+            `).join('')}
+          </div>` : '';
+
+        return `
+          <article class="feed-article cyber-chamfer ${post.read ? 'surface-subtle opacity-80' : 'feed-article-unread'} rounded-xl p-4 sm:p-5" style="--q-tone: var(${qMeta.toneVar});">
+            <div class="flex items-start gap-3.5">
+              <button data-open-detail="${blogger.id}" class="shrink-0 cursor-pointer mt-0.5">${renderAvatarHtml(blogger, 'w-11 h-11', true)}</button>
+              <div class="min-w-0 flex-1 space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                    <button data-open-detail="${blogger.id}" class="font-bold text-sm text-ink hover:underline cursor-pointer">${escapeHtml(blogger.name)}</button>
+                    ${blogger.vip ? '<span class="px-1.5 py-0.5 rounded text-xs vip-badge">✦ 特别关注</span>' : ''}
+                    ${blogger.handle ? `<span class="font-mono text-muted">@${escapeHtml(blogger.handle)}</span>` : ''}
+                    <span class="px-1.5 py-0.5 rounded text-xs q-badge" style="--q-tone: var(${qMeta.toneVar});">${qMeta.label}</span>
+                    <span class="text-muted font-mono">· ${formatRelativeTime(post.publishedAt)}</span>
+                  </div>
+                  <button data-toggle-read="${post.id}" class="px-2.5 py-1 rounded-lg btn-tonal text-xs cursor-pointer shrink-0">
+                    ${post.read ? '未读' : '已读'}
+                  </button>
+                </div>
+
+                <div class="text-sm text-ink leading-7 whitespace-pre-line break-words">${formatRichPostText(fullText)}</div>
+
+                ${mediaHtml}
+
+                <div class="flex flex-wrap items-center gap-4 pt-2.5 border-t border-line text-xs text-muted">
+                  ${post.views ? `<span>曝光 <strong class="text-ink font-mono font-semibold">${escapeHtml(post.views)}</strong></span>` : ''}
+                  ${post.reposts ? `<span>转发 <strong class="text-ink font-mono font-semibold">${post.reposts}</strong></span>` : ''}
+                  ${post.likes ? `<span>点赞 <strong class="text-ink font-mono font-semibold">${post.likes}</strong></span>` : ''}
+                  <a href="${postUrl}" target="_blank" rel="noopener noreferrer" data-mark-read="${post.id}" class="font-semibold hover:underline ml-auto" style="color: var(${qMeta.toneVar});">前往 X 原帖 ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderDirectory() {
+      const container = document.getElementById('directory-grid');
+      const list = getFilteredBloggers();
+      if (!list.length) {
+        container.innerHTML = `<div class="col-span-full p-8 text-center text-xs text-muted">没有匹配的博主。</div>`;
+        return;
+      }
+      container.innerHTML = list.map(b => {
+        const qMeta = QUADRANT_META[classifyQuadrant(b.freq, b.views)];
+        return `
+          <div class="p-4 rounded-xl cyber-chamfer ${b.vip ? 'vip-card' : 'surface-subtle'} flex flex-col justify-between gap-3 transition" style="--card-tone: var(${qMeta.toneVar}); --q-tone: var(${qMeta.toneVar});">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0 cursor-pointer" data-open-detail="${b.id}">
+                ${renderAvatarHtml(b, 'w-10 h-10', true)}
+                <div class="min-w-0">
+                  <div class="font-bold text-sm truncate text-ink">${escapeHtml(b.name)}</div>
+                  <div class="text-xs font-mono text-muted truncate">${b.handle ? '@' + escapeHtml(b.handle) : '点击绑定 @handle'}</div>
+                </div>
+              </div>
+              <button data-toggle-vip="${b.id}" class="text-sm leading-none p-1 cursor-pointer" style="color: ${b.vip ? 'var(--tone-vip)' : 'var(--ink-muted)'};">${b.vip ? '✦' : '☆'}</button>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="px-2 py-0.5 rounded-md q-badge">${qMeta.label}</span>
+              <span class="font-mono text-muted">${b.freq}/周</span>
+              <span class="hairline-sep"></span>
+              <span class="font-mono text-muted">${formatViews(b.views)}</span>
+            </div>
+            <div class="flex items-center justify-between pt-2.5 border-t border-line text-xs">
+              <a href="${getXProfileUrl(b)}" target="_blank" rel="noopener noreferrer" class="font-semibold hover:underline" style="color: var(${qMeta.toneVar});">X 主页 ↗</a>
+              <button data-open-detail="${b.id}" class="text-muted hover:text-ink cursor-pointer">详情 / RSS</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRadar() {
+      const svg = document.getElementById('radar-svg');
+      const cs = getComputedStyle(document.getElementById('app'));
+      const cBurst = cs.getPropertyValue('--tone-burst').trim();
+      const cEngine = cs.getPropertyValue('--tone-engine').trim();
+      const cSteady = cs.getPropertyValue('--tone-steady').trim();
+      const cGrinder = cs.getPropertyValue('--tone-grinder').trim();
+      const cVip = cs.getPropertyValue('--tone-vip').trim();
+      const cLine = cs.getPropertyValue('--line').trim();
+      const cInk = cs.getPropertyValue('--ink').trim();
+      const cMuted = cs.getPropertyValue('--ink-muted').trim();
+      const qColor = { burst: cBurst, engine: cEngine, steady: cSteady, grinder: cGrinder };
+
+      const W = 920, H = 540, pad = { top: 40, right: 44, bottom: 52, left: 66 };
+      const plotW = W - pad.left - pad.right, plotH = H - pad.top - pad.bottom;
+      const minF = Math.log10(1.8), maxF = Math.log10(800);
+      const minV = Math.log10(240), maxV = Math.log10(140000);
+      const xScale = f => pad.left + ((Math.log10(Math.max(1.8, f)) - minF) / (maxF - minF)) * plotW;
+      const yScale = v => pad.top + plotH - ((Math.log10(Math.max(240, v)) - minV) / (maxV - minV)) * plotH;
+
+      const mx = xScale(MEDIAN_FREQ), my = yScale(MEDIAN_VIEWS);
+      const list = getFilteredBloggers();
+      let defs = [], parts = [];
+
+      parts.push(`<rect x="${pad.left}" y="${pad.top}" width="${mx - pad.left}" height="${my - pad.top}" fill="${cBurst}" fill-opacity="0.08"/>`);
+      parts.push(`<rect x="${mx}" y="${pad.top}" width="${pad.left + plotW - mx}" height="${my - pad.top}" fill="${cEngine}" fill-opacity="0.08"/>`);
+      parts.push(`<rect x="${pad.left}" y="${my}" width="${mx - pad.left}" height="${pad.top + plotH - my}" fill="${cSteady}" fill-opacity="0.06"/>`);
+      parts.push(`<rect x="${mx}" y="${my}" width="${pad.left + plotW - mx}" height="${pad.top + plotH - my}" fill="${cGrinder}" fill-opacity="0.06"/>`);
+
+      [2, 5, 10, 20, 50, 100, 200, 500].forEach(t => {
+        const x = xScale(t);
+        parts.push(`<line x1="${x}" y1="${pad.top}" x2="${x}" y2="${pad.top + plotH}" stroke="${cLine}" stroke-opacity="0.7"/>`);
+        parts.push(`<text x="${x}" y="${pad.top + plotH + 20}" text-anchor="middle" fill="${cMuted}" font-size="12">${t}</text>`);
+      });
+      [300, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000].forEach(t => {
+        const y = yScale(t);
+        parts.push(`<line x1="${pad.left}" y1="${y}" x2="${pad.left + plotW}" y2="${y}" stroke="${cLine}" stroke-opacity="0.7"/>`);
+        parts.push(`<text x="${pad.left - 10}" y="${y + 4}" text-anchor="end" fill="${cMuted}" font-size="12">${formatViews(t)}</text>`);
+      });
+
+      parts.push(`<rect x="${pad.left}" y="${pad.top}" width="${plotW}" height="${plotH}" fill="none" stroke="${cLine}"/>`);
+      parts.push(`<line x1="${mx}" y1="${pad.top}" x2="${mx}" y2="${pad.top + plotH}" stroke="${cMuted}" stroke-dasharray="4,4" stroke-opacity="0.8"/>`);
+      parts.push(`<line x1="${pad.left}" y1="${my}" x2="${pad.left + plotW}" y2="${my}" stroke="${cMuted}" stroke-dasharray="4,4" stroke-opacity="0.8"/>`);
+
+      parts.push(`<text x="${pad.left + 12}" y="${pad.top + 22}" fill="${cBurst}" font-size="12.5" font-weight="700">一出手就爆 · 低频高曝光</text>`);
+      parts.push(`<text x="${pad.left + plotW - 12}" y="${pad.top + 22}" text-anchor="end" fill="${cEngine}" font-size="12.5" font-weight="700">流量发动机 · 高频高曝光</text>`);
+      parts.push(`<text x="${pad.left + 12}" y="${pad.top + plotH - 12}" fill="${cSteady}" font-size="12.5" font-weight="700">慢热深耕 · 低频低曝光</text>`);
+      parts.push(`<text x="${pad.left + plotW - 12}" y="${pad.top + plotH - 12}" text-anchor="end" fill="${cGrinder}" font-size="12.5" font-weight="700">勤更待爆 · 高频低曝光</text>`);
+      parts.push(`<text x="${pad.left + plotW / 2}" y="${H - 10}" text-anchor="middle" fill="${cMuted}" font-size="12">发帖频率（帖/周，对数坐标）</text>`);
+      parts.push(`<text x="18" y="${pad.top + plotH / 2}" text-anchor="middle" transform="rotate(-90 18 ${pad.top + plotH / 2})" fill="${cMuted}" font-size="12">单帖曝光量（中位数，对数坐标）</text>`);
+
+      const sorted = [...list].sort((a, b) => (a.vip === b.vip ? 0 : a.vip ? 1 : -1));
+      sorted.forEach(b => {
+        const cx = xScale(b.freq), cy = yScale(b.views);
+        const r = Math.max(10, Math.min(20, (b.fans || 10) * 0.95));
+        const d = r * 2;
+        const q = classifyQuadrant(b.freq, b.views);
+        const hasSprite = typeof b.idx === 'number' && b.idx >= 0 && b.idx < 54;
+        const clipId = `clip-${b.id}`;
+        let imgTag = '';
+        if (hasSprite) {
+          const col = b.idx % 9, row = Math.floor(b.idx / 9);
+          defs.push(`<clipPath id="${clipId}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>`);
+          imgTag = `<image href="${AVATAR_SPRITE}" x="${cx - r - col * d}" y="${cy - r - row * d}" width="${d * 9}" height="${d * 6}" clip-path="url(#${clipId})"/>`;
+        }
+        parts.push(`
+          <g class="bubble-node" data-bubble-id="${b.id}">
+            ${b.vip ? `<circle cx="${cx}" cy="${cy}" r="${r + 4.5}" fill="none" stroke="${cVip}" stroke-width="2.4"/>` : ''}
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="${qColor[q]}"/>
+            ${imgTag}
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${b.vip ? cVip : qColor[q]}" stroke-width="1.8"/>
+            <text x="${cx}" y="${cy - r - 6}" text-anchor="middle" fill="${b.vip ? cVip : cInk}" font-size="12" font-weight="${b.vip ? '700' : '500'}">${b.vip ? '✦ ' : ''}${escapeHtml(b.name)}</text>
+          </g>
+        `);
+      });
+      svg.innerHTML = `<defs>${defs.join('')}</defs>${parts.join('')}`;
+    }
+
+    function parseRssItemContent(item) {
+      const descHtml = item.querySelector('description')?.textContent || '';
+      const titleRaw = item.querySelector('title')?.textContent || '';
+      const images = [];
+      const htmlDoc = new DOMParser().parseFromString(descHtml, 'text/html');
+      htmlDoc.querySelectorAll('img').forEach(img => {
+        const src = img.getAttribute('src');
+        if (src && !images.some(x => x.src === src)) images.push({ src, caption: img.getAttribute('alt') || '' });
+      });
+      item.querySelectorAll('enclosure').forEach(enc => {
+        const url = enc.getAttribute('url');
+        if (url && (enc.getAttribute('type') || '').startsWith('image/') && !images.some(x => x.src === url)) {
+          images.push({ src: url, caption: '' });
+        }
+      });
+      htmlDoc.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+      htmlDoc.querySelectorAll('p').forEach(p => p.append('\n\n'));
+      const cleanDesc = (htmlDoc.body.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+      return { content: cleanDesc.length >= titleRaw.trim().length ? cleanDesc : titleRaw.trim(), images };
+    }
+
+    async function refreshMonitor(isAuto = false) {
+      if (ui.refreshing) return;
+      ui.refreshing = true;
+      const icon = document.getElementById('refresh-icon');
+      const statusText = document.getElementById('live-status-text');
+      icon.classList.add('animate-spin');
+      statusText.textContent = '同步中...';
+
+      const targets = state.bloggers.filter(b => b.handle && (state.settings.vipOnlyFetch ? b.vip : true)).slice(0, 12);
+      let fetchedCount = 0;
+      for (const b of targets) {
+        try {
+          const controller = new AbortController();
+          const tid = setTimeout(() => controller.abort(), 4500);
+          const resp = await fetch(getRssUrl(b), { signal: controller.signal });
+          clearTimeout(tid);
+          if (!resp.ok) continue;
+          const doc = new DOMParser().parseFromString(await resp.text(), 'text/xml');
+          Array.from(doc.querySelectorAll('item')).slice(0, 4).forEach(item => {
+            const link = item.querySelector('link')?.textContent?.trim() || '';
+            const { content, images } = parseRssItemContent(item);
+            const pubDate = Date.parse(item.querySelector('pubDate')?.textContent || '') || Date.now();
+            if (!content) return;
+            const postId = 'rss-' + b.id + '-' + (link || content).slice(-24);
+            if (!state.posts.some(p => p.id === postId)) {
+              state.posts.unshift({ id: postId, bloggerId: b.id, content, images, publishedAt: pubDate, url: link, read: false, source: 'rss' });
+              fetchedCount++;
+            }
+          });
+        } catch (e) {}
+      }
+      state.lastSync = Date.now();
+      saveState();
+      ui.refreshing = false;
+      icon.classList.remove('animate-spin');
+      statusText.textContent = fetchedCount > 0 ? `已拉取 ${fetchedCount} 条实时更新` : '监控就绪';
+      if (!isAuto) showToast(fetchedCount > 0 ? `同步成功：新增 ${fetchedCount} 条推文` : '已完成检查（可点击博主直达 X 或导出 OPML）');
+      renderAll();
+    }
+
+    function setupAutoRefresh() {
+      if (ui.timerId) clearInterval(ui.timerId);
+      const sec = Number(state.settings.intervalSec || 0);
+      if (sec > 0) ui.timerId = setInterval(() => refreshMonitor(true), sec * 1000);
+    }
+
+    function exportOpml() {
+      const vips = state.bloggers.filter(b => b.vip);
+      const others = state.bloggers.filter(b => !b.vip && b.handle);
+      const mk = b => `      <outline text="${escapeHtml(b.name)}" title="${escapeHtml(b.name)}" type="rss" xmlUrl="${escapeHtml(getRssUrl(b))}" htmlUrl="${escapeHtml(getXProfileUrl(b))}" />`;
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<opml version="2.0">\n  <head><title>X 中文圈 AI 博主监控订阅</title></head>\n  <body>\n    <outline text="特别关注 AI 博主" title="特别关注 AI 博主">\n${vips.map(mk).join('\n')}\n    </outline>\n    <outline text="其他已绑定 Handle 博主" title="其他已绑定 Handle 博主">\n${others.map(mk).join('\n')}\n    </outline>\n  </body>\n</opml>`;
+      const blob = new Blob([xml], { type: 'text/xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'x-cn-ai-bloggers.opml'; a.click();
+      URL.revokeObjectURL(url);
+      showToast('已导出 OPML 订阅文件');
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption || '';
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+      document.getElementById('lightbox-img').src = '';
+    }
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-modal').addEventListener('click', e => { if (e.target.id === 'lightbox-modal') closeLightbox(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeLightbox(); closeDetailModal(); } });
+
+    function openDetailModal(bloggerId) {
+      const b = getBlogger(bloggerId);
+      if (!b) return;
+      ui.selectedBloggerId = bloggerId;
+      const qMeta = QUADRANT_META[classifyQuadrant(b.freq, b.views)];
+      document.getElementById('modal-avatar').innerHTML = renderAvatarHtml(b, 'w-12 h-12', false);
+      document.getElementById('modal-name').textContent = b.name;
+      document.getElementById('modal-handle-text').textContent = b.handle ? '@' + b.handle : '未配置 X Handle';
+      const qEl = document.getElementById('modal-quadrant');
+      qEl.textContent = qMeta.label;
+      qEl.style.setProperty('--q-tone', `var(${qMeta.toneVar})`);
+      document.getElementById('modal-freq').textContent = `${b.freq} 帖/周`;
+      document.getElementById('modal-views').textContent = formatViews(b.views);
+      document.getElementById('modal-vip-state').textContent = b.vip ? '✦ 特别关注' : '普通监控';
+      document.getElementById('modal-vip-state').style.color = b.vip ? 'var(--tone-vip)' : 'var(--ink)';
+      document.getElementById('modal-handle-input').value = b.handle || '';
+      document.getElementById('modal-note-input').value = b.note || '';
+      document.getElementById('modal-link-x').href = getXProfileUrl(b);
+      document.getElementById('modal-link-x-latest').href = getXLatestSearchUrl(b);
+      const vipBtn = document.getElementById('modal-toggle-vip');
+      vipBtn.textContent = b.vip ? '✦ 已特别关注（点击取消）' : '☆ 设为特别关注';
+      vipBtn.className = b.vip
+        ? 'h-8 px-3 rounded-lg border font-medium inline-flex items-center cursor-pointer ml-auto vip-badge'
+        : 'h-8 px-3 rounded-lg btn-tonal font-medium inline-flex items-center cursor-pointer ml-auto';
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+      ui.selectedBloggerId = null;
+    }
+    function toggleVip(bloggerId) {
+      const b = getBlogger(bloggerId);
+      if (!b) return;
+      b.vip = !b.vip;
+      saveState(); renderAll();
+      if (ui.selectedBloggerId === bloggerId) openDetailModal(bloggerId);
+      showToast(b.vip ? `已将「${b.name}」设为特别关注` : `已取消「${b.name}」的特别关注`);
+    }
+
+    document.addEventListener('click', e => {
+      const themeBtn = e.target.closest('[data-set-theme]');
+      if (themeBtn) {
+        const t = themeBtn.dataset.setTheme;
+        applyTheme(t);
+        showToast(`已切换至「${THEME_META[t].name}」主题`);
+        return;
+      }
+      const lbImg = e.target.closest('[data-lightbox-src]');
+      if (lbImg) { e.stopPropagation(); openLightbox(lbImg.dataset.lightboxSrc, lbImg.dataset.lightboxCaption); return; }
+      const quickQuad = e.target.closest('[data-quick-quad]');
+      if (quickQuad) {
+        const key = quickQuad.dataset.quickQuad;
+        ui.quadrant = (ui.quadrant === key) ? 'all' : key;
+        document.getElementById('quadrant-filter').value = ui.quadrant;
+        renderAll();
+        return;
+      }
+      const filterBlogger = e.target.closest('[data-filter-blogger]');
+      if (filterBlogger) {
+        const name = filterBlogger.dataset.filterBlogger;
+        ui.search = name;
+        document.getElementById('search-input').value = name;
+        document.querySelector('[data-tab="feed"]').click();
+        renderAll();
+        document.getElementById('panel-feed').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      const vipBtn = e.target.closest('[data-toggle-vip]');
+      if (vipBtn) { e.stopPropagation(); toggleVip(vipBtn.dataset.toggleVip); return; }
+      const detailTrigger = e.target.closest('[data-open-detail]');
+      if (detailTrigger) { openDetailModal(detailTrigger.dataset.openDetail); return; }
+      const bubble = e.target.closest('[data-bubble-id]');
+      if (bubble) { openDetailModal(bubble.dataset.bubbleId); return; }
+      const readToggle = e.target.closest('[data-toggle-read]');
+      if (readToggle) {
+        const p = state.posts.find(x => x.id === readToggle.dataset.toggleRead);
+        if (p) { p.read = !p.read; saveState(); renderAll(); }
+        return;
+      }
+      const markReadLink = e.target.closest('[data-mark-read]');
+      if (markReadLink) {
+        const p = state.posts.find(x => x.id === markReadLink.dataset.markRead);
+        if (p && !p.read) { p.read = true; saveState(); renderAll(); }
+      }
+    });
+
+    const radarSvg = document.getElementById('radar-svg');
+    const radarTip = document.getElementById('radar-tooltip');
+    radarSvg.addEventListener('mousemove', e => {
+      const bubble = e.target.closest('[data-bubble-id]');
+      if (!bubble) { radarTip.classList.add('hidden'); return; }
+      const b = getBlogger(bubble.dataset.bubbleId);
+      if (!b) return;
+      const qMeta = QUADRANT_META[classifyQuadrant(b.freq, b.views)];
+      radarTip.innerHTML = `<div class="font-bold text-ink">${b.vip ? '✦ ' : ''}${escapeHtml(b.name)}</div><div class="text-muted mt-0.5">${qMeta.label} · ${b.freq} 帖/周 · 中位 ${formatViews(b.views)}</div>`;
+      const rect = radarSvg.parentElement.getBoundingClientRect();
+      radarTip.style.left = Math.min(rect.width - 230, Math.max(8, e.clientX - rect.left + 14)) + 'px';
+      radarTip.style.top = Math.max(8, e.clientY - rect.top - 12) + 'px';
+      radarTip.classList.remove('hidden');
+    });
+    radarSvg.addEventListener('mouseleave', () => radarTip.classList.add('hidden'));
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ui.activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const active = b.dataset.tab === ui.activeTab;
+          b.setAttribute('aria-selected', String(active));
+          b.classList.toggle('tab-pill-active', active);
+        });
+        document.getElementById('panel-feed').classList.toggle('hidden', ui.activeTab !== 'feed');
+        document.getElementById('panel-directory').classList.toggle('hidden', ui.activeTab !== 'directory');
+        document.getElementById('panel-radar').classList.toggle('hidden', ui.activeTab !== 'radar');
+        if (ui.activeTab === 'radar') renderRadar();
+      });
+    });
+
+    document.querySelectorAll('.feed-scope-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ui.feedScope = btn.dataset.feedScope;
+        document.querySelectorAll('.feed-scope-btn').forEach(b => {
+          b.classList.toggle('scope-chip-active', b.dataset.feedScope === ui.feedScope);
+        });
+        renderFeed();
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', e => { ui.search = e.target.value; renderAll(); });
+    document.getElementById('quadrant-filter').addEventListener('change', e => { ui.quadrant = e.target.value; renderAll(); });
+    document.getElementById('sort-select').addEventListener('change', e => { ui.sort = e.target.value; renderAll(); });
+    document.getElementById('refresh-interval').value = String(state.settings.intervalSec ?? 900);
+    document.getElementById('refresh-interval').addEventListener('change', e => {
+      state.settings.intervalSec = Number(e.target.value); saveState(); setupAutoRefresh();
+    });
+    document.getElementById('btn-refresh').addEventListener('click', () => refreshMonitor(false));
+    document.getElementById('btn-export-opml').addEventListener('click', exportOpml);
+    document.getElementById('btn-download-html').addEventListener('click', () => {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll('#detail-modal, #rss-modal, #add-modal, #lightbox-modal, #toast').forEach(el => el.classList.add('hidden'));
+      const htmlStr = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已开始下载 index.html 到你的电脑');
+    });
+    document.getElementById('btn-mark-all-read').addEventListener('click', () => {
+      state.posts.forEach(p => { p.read = true; }); saveState(); renderAll(); showToast('全部动态已标为已读');
+    });
+    document.getElementById('btn-mark-vip-read').addEventListener('click', () => {
+      const vipIds = new Set(state.bloggers.filter(b => b.vip).map(b => b.id));
+      state.posts.forEach(p => { if (vipIds.has(p.bloggerId)) p.read = true; });
+      saveState(); renderAll(); showToast('特别关注动态已全部标为已读');
+    });
+
+    document.getElementById('modal-close').addEventListener('click', closeDetailModal);
+    document.getElementById('detail-modal').addEventListener('click', e => { if (e.target.id === 'detail-modal') closeDetailModal(); });
+    document.getElementById('modal-toggle-vip').addEventListener('click', () => { if (ui.selectedBloggerId) toggleVip(ui.selectedBloggerId); });
+    document.getElementById('modal-save-meta').addEventListener('click', () => {
+      const b = getBlogger(ui.selectedBloggerId);
+      if (!b) return;
+      b.handle = document.getElementById('modal-handle-input').value.trim().replace(/^@/, '');
+      b.note = document.getElementById('modal-note-input').value.trim();
+      saveState(); renderAll(); openDetailModal(b.id); showToast('已保存博主信息');
+    });
+    document.getElementById('modal-copy-rss').addEventListener('click', async () => {
+      const b = getBlogger(ui.selectedBloggerId);
+      if (!b) return;
+      const url = getRssUrl(b);
+      try { await navigator.clipboard.writeText(url); showToast('已复制 RSSHub 地址'); } catch { showToast(url); }
+    });
+
+    document.getElementById('btn-rss-settings').addEventListener('click', () => {
+      document.getElementById('rsshub-base-input').value = state.settings.rsshubBase || 'https://rsshub.app';
+      document.getElementById('rss-vip-only-fetch').checked = !!state.settings.vipOnlyFetch;
+      document.getElementById('rss-modal').classList.remove('hidden');
+    });
+    document.getElementById('rss-modal-close').addEventListener('click', () => document.getElementById('rss-modal').classList.add('hidden'));
+    document.getElementById('rss-modal').addEventListener('click', e => { if (e.target.id === 'rss-modal') document.getElementById('rss-modal').classList.add('hidden'); });
+    document.getElementById('rss-reset-btn').addEventListener('click', () => {
+      document.getElementById('rsshub-base-input').value = 'https://rsshub.app';
+      document.getElementById('rss-vip-only-fetch').checked = true;
+    });
+    document.getElementById('rss-save-btn').addEventListener('click', () => {
+      state.settings.rsshubBase = document.getElementById('rsshub-base-input').value.trim() || 'https://rsshub.app';
+      state.settings.vipOnlyFetch = document.getElementById('rss-vip-only-fetch').checked;
+      saveState(); document.getElementById('rss-modal').classList.add('hidden'); refreshMonitor(false);
+    });
+
+    const addModal = document.getElementById('add-modal');
+    document.getElementById('btn-add-blogger').addEventListener('click', () => addModal.classList.remove('hidden'));
+    document.getElementById('add-modal-close').addEventListener('click', () => addModal.classList.add('hidden'));
+    document.getElementById('add-cancel-btn').addEventListener('click', () => addModal.classList.add('hidden'));
+    addModal.addEventListener('click', e => { if (e.target === addModal) addModal.classList.add('hidden'); });
+    document.getElementById('add-blogger-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const name = String(fd.get('name') || '').trim();
+      if (!name) return;
+      state.bloggers.unshift({
+        id: 'custom-' + Date.now(),
+        name,
+        handle: String(fd.get('handle') || '').trim().replace(/^@/, ''),
+        freq: Math.max(0.5, Number(fd.get('freq')) || 10),
+        views: Math.max(100, Number(fd.get('views')) || 5000),
+        fans: 10,
+        vip: fd.get('vip') === 'on',
+        tags: String(fd.get('tags') || '').split(/[,，\s]+/).filter(Boolean),
+        note: '手动添加的监控博主',
+      });
+      saveState(); e.target.reset(); addModal.classList.add('hidden'); renderAll(); showToast(`已添加博主「${name}」`);
+    });
+
+    try {
+      applyTheme(state.settings.theme || 'neon-dark');
+      renderAll();
+      setupAutoRefresh();
+    } catch (err) {
+      document.getElementById('feed-list').innerHTML = `<div class="p-4 text-xs text-red-400">初始化异常：${String(err)}</div>`;
+    }
+  </script>
+</body>
+</html>
