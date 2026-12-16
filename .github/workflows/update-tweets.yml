@@ -67,6 +67,7 @@ jobs:
         id: fetch
         continue-on-error: true
         env:
+          PYTHONUNBUFFERED: "1"
           X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN }}
           X_CT0: ${{ secrets.X_CT0 }}
           TWITTER_AUTH_TOKEN: ${{ secrets.TWITTER_AUTH_TOKEN }}

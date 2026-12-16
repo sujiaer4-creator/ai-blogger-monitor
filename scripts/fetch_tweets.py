@@ -504,6 +504,9 @@ async def fetch_via_playwright(
     except ImportError as exc:
         return [], [], {}, f"playwright not installed: {exc}"
 
+    if not ct0:
+        ct0 = await resolve_ct0_from_auth_token(auth_token)
+
     all_posts: List[Dict[str, Any]] = []
     errors: List[Dict[str, str]] = []
     blogger_updated: Dict[str, int] = {}
@@ -518,12 +521,15 @@ async def fetch_via_playwright(
             ],
         )
         context = await browser.new_context(
-            viewport={"width": 1280, "height": 900},
+            viewport={"width": 1366, "height": 900},
             user_agent=(
-                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                 "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
             ),
             locale="en-US",
+        )
+        await context.add_init_script(
+            "Object.defineProperty(navigator, 'webdriver', { get: () => undefined });"
         )
 
         cookies = [
@@ -547,25 +553,26 @@ async def fetch_via_playwright(
             },
         ]
         if ct0:
-            cookies.append(
-                {
-                    "name": "ct0",
-                    "value": ct0,
-                    "domain": ".x.com",
-                    "path": "/",
-                    "httpOnly": False,
-                    "secure": True,
-                    "sameSite": "Lax",
-                }
-            )
+            for dom in (".x.com", ".twitter.com"):
+                cookies.append(
+                    {
+                        "name": "ct0",
+                        "value": ct0,
+                        "domain": dom,
+                        "path": "/",
+                        "httpOnly": False,
+                        "secure": True,
+                        "sameSite": "Lax",
+                    }
+                )
         await context.add_cookies(cookies)
 
         page = await context.new_page()
 
-        # Block heavy static assets to keep profile navigation fast
+        # Only block heavy video streams and web fonts so X hydration/anti-bot checks stay intact
         async def handle_route(route: Any) -> None:
             rtype = route.request.resource_type
-            if rtype in ("image", "media", "font", "stylesheet"):
+            if rtype in ("media", "font"):
                 await route.abort()
             else:
                 await route.continue_()
@@ -573,25 +580,31 @@ async def fetch_via_playwright(
         await page.route("**/*", handle_route)
 
         consecutive_auth_failures = 0
+        consecutive_empty_failures = 0
 
         for idx, b in enumerate(bloggers):
             handle = b["handle"].lstrip("@")
             captured_payloads: List[Dict[str, Any]] = []
             graphql_status: List[int] = []
+            seen_gql_ops: List[str] = []
             got_tweets = asyncio.Event()
 
             async def on_response(resp: Any) -> None:
                 url = resp.url
-                if "/i/api/graphql/" in url and ("UserTweets" in url or "UserTweetsAndReplies" in url):
-                    graphql_status.append(resp.status)
-                    if resp.status == 200:
-                        try:
-                            data = await resp.json()
-                            if isinstance(data, dict) and data.get("data"):
-                                captured_payloads.append(data)
-                                got_tweets.set()
-                        except Exception:
-                            pass
+                if "/graphql/" in url:
+                    op_part = url.split("/graphql/", 1)[1].split("?", 1)[0]
+                    if len(seen_gql_ops) < 12:
+                        seen_gql_ops.append(f"{op_part}:{resp.status}")
+                    if "UserTweets" in op_part:
+                        graphql_status.append(resp.status)
+                        if resp.status == 200:
+                            try:
+                                data = await resp.json()
+                                if isinstance(data, dict) and data.get("data"):
+                                    captured_payloads.append(data)
+                                    got_tweets.set()
+                            except Exception:
+                                pass
 
             page.on("response", on_response)
             try:
@@ -601,7 +614,7 @@ async def fetch_via_playwright(
                     timeout=25000,
                 )
                 try:
-                    await asyncio.wait_for(got_tweets.wait(), timeout=14.0)
+                    await asyncio.wait_for(got_tweets.wait(), timeout=16.0)
                 except asyncio.TimeoutError:
                     pass
 
@@ -609,13 +622,14 @@ async def fetch_via_playwright(
                 if "/i/flow/login" in current_url or "/login" in current_url:
                     consecutive_auth_failures += 1
                     err_msg = "重定向到登录页，X_AUTH_TOKEN 可能已过期或无效"
-                    print(f"[playwright] ({idx + 1}/{len(bloggers)}) @{handle}: {err_msg}")
+                    print(f"[playwright] ({idx + 1}/{len(bloggers)}) @{handle}: {err_msg}", flush=True)
                     errors.append({"bloggerId": b["id"], "handle": handle, "error": err_msg})
                     if consecutive_auth_failures >= 2 or idx == 0:
                         await browser.close()
                         return [], errors, {}, "X_AUTH_TOKEN 已过期或无效，请重新从浏览器复制并更新 GitHub Secret"
                 elif captured_payloads:
                     consecutive_auth_failures = 0
+                    consecutive_empty_failures = 0
                     parsed: List[Dict[str, Any]] = []
                     seen = set()
                     for payload in captured_payloads:
@@ -627,20 +641,30 @@ async def fetch_via_playwright(
                     parsed = parsed[:MAX_POSTS_PER_BLOGGER]
                     all_posts.extend(parsed)
                     blogger_updated[b["id"]] = int(now_utc().timestamp() * 1000)
-                    print(f"[playwright] ({idx + 1}/{len(bloggers)}) @{handle}: {len(parsed)} posts")
+                    print(f"[playwright] ({idx + 1}/{len(bloggers)}) @{handle}: {len(parsed)} posts", flush=True)
                 else:
+                    consecutive_empty_failures += 1
                     status_info = f"HTTP {graphql_status}" if graphql_status else "未捕获到 UserTweets 响应"
                     if any(s in (401, 403) for s in graphql_status):
                         consecutive_auth_failures += 1
+                    page_title = ""
+                    try:
+                        page_title = await page.title()
+                    except Exception:
+                        pass
+                    diag = f"url={page.url} title={page_title!r} gql={seen_gql_ops}"
                     err_msg = f"抓取超时或被限流 ({status_info})"
-                    print(f"[playwright] ({idx + 1}/{len(bloggers)}) @{handle}: {err_msg}")
+                    print(f"[playwright] ({idx + 1}/{len(bloggers)}) @{handle}: {err_msg} | {diag}", flush=True)
                     errors.append({"bloggerId": b["id"], "handle": handle, "error": err_msg})
                     if consecutive_auth_failures >= 3:
                         await browser.close()
                         return all_posts, errors, blogger_updated, "连续鉴权失败（HTTP 401/403），请检查 X_AUTH_TOKEN 是否过期"
+                    if len(blogger_updated) == 0 and consecutive_empty_failures >= 3:
+                        await browser.close()
+                        return all_posts, errors, blogger_updated, f"连续 3 位博主均未捕获到 X 数据 ({diag[:140]})"
             except Exception as exc:
                 err_msg = f"{type(exc).__name__}: {exc}"[:180]
-                print(f"[playwright] ({idx + 1}/{len(bloggers)}) @{handle} error: {err_msg}")
+                print(f"[playwright] ({idx + 1}/{len(bloggers)}) @{handle} error: {err_msg}", flush=True)
                 errors.append({"bloggerId": b["id"], "handle": handle, "error": err_msg})
             finally:
                 page.remove_listener("response", on_response)
