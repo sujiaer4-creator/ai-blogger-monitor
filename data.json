@@ -1,19 +1,120 @@
 {
   "version": 1,
-  "status": "unconfigured",
-  "mode": "none",
+  "status": "error",
+  "mode": "playwright",
   "updatedAt": null,
   "updatedAtMs": null,
-  "lastAttemptAt": null,
-  "message": "尚未配置 X_AUTH_TOKEN Secret，请在 GitHub 仓库 Settings -> Secrets -> Actions 添加 X_AUTH_TOKEN 后触发更新。",
+  "lastAttemptAt": "2026-12-16T14:04:44Z",
+  "message": "全部 25 位博主抓取失败，请检查 X_AUTH_TOKEN 是否有效或是否触发限流",
   "stats": {
-    "attempted": 0,
+    "attempted": 25,
     "succeeded": 0,
-    "failed": 0,
+    "failed": 25,
     "totalPosts": 0,
     "newPosts": 0
   },
   "bloggerUpdatedAt": {},
-  "errors": [],
+  "errors": [
+    {
+      "bloggerId": "khazix",
+      "handle": "Khazix0918",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
+    },
+    {
+      "bloggerId": "tianyi",
+      "handle": "tianyi",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
+    },
+    {
+      "bloggerId": "guizang",
+      "handle": "op7418",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
+    },
+    {
+      "bloggerId": "yetone",
+      "handle": "yetone",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
+    },
+    {
+      "bloggerId": "guoyu",
+      "handle": "turingou",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
+    },
+    {
+      "bloggerId": "baye",
+      "handle": "waylybaye",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
+    },
+    {
+      "bloggerId": "baoyu",
+      "handle": "dotey",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
+    },
+    {
+      "bloggerId": "tw93",
+      "handle": "HiTw93",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
+    },
+    {
+      "bloggerId": "yubo",
+      "handle": "lifesinger",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
+    },
+    {
+      "bloggerId": "orange",
+      "handle": "oran_ge",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
+    },
+    {
+      "bloggerId": "xiaohu",
+      "handle": "imxiaohu",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
+    },
+    {
+      "bloggerId": "fusheng",
+      "handle": "FuSheng",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
+    },
+    {
+      "bloggerId": "luolei",
+      "handle": "luoleiorg",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
+    },
+    {
+      "bloggerId": "lijigang",
+      "handle": "lijigang",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
+    },
+    {
+      "bloggerId": "qiaomu",
+      "handle": "vista8",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
+    },
+    {
+      "bloggerId": "dontbesilent",
+      "handle": "dontbesilent",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
+    },
+    {
+      "bloggerId": "gefei",
+      "handle": "gefei55",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
+    },
+    {
+      "bloggerId": "huashu",
+      "handle": "AlchainHust",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
+    },
+    {
+      "bloggerId": "fankai",
+      "handle": "robbinfan",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
+    },
+    {
+      "bloggerId": "huangyun",
+      "handle": "huangyun_122",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
+    }
+  ],
   "posts": []
 }
