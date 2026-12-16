@@ -337,11 +337,11 @@
               <span class="kicker font-mono font-bold" style="color: var(--tone-burst);">AI SIGNAL WORKBENCH</span>
               <span class="hairline-sep"></span>
               <span class="inline-flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full" style="background: var(--tone-steady); box-shadow: 0 0 8px var(--tone-steady);"></span>
-                <span id="live-status-text">监控就绪</span>
+                <span id="live-status-dot" class="w-2 h-2 rounded-full" style="background: var(--tone-steady); box-shadow: 0 0 8px var(--tone-steady);"></span>
+                <span id="live-status-text">检查更新中...</span>
               </span>
               <span class="hairline-sep hidden sm:inline-block"></span>
-              <span class="hidden sm:inline font-mono">SYNC <span id="last-sync-time">--:--:--</span></span>
+              <span class="hidden sm:inline font-mono">SYNC <span id="last-sync-time">待同步</span></span>
             </div>
 
             <div class="flex items-baseline gap-3 flex-wrap">
@@ -463,6 +463,7 @@
                   全部标为已读
                 </button>
               </div>
+              <div id="sync-banner" class="hidden rounded-xl p-3.5 text-xs leading-relaxed"></div>
               <div id="feed-list" class="space-y-3.5"></div>
             </div>
 
@@ -484,12 +485,19 @@
                 <div id="top-bloggers-rail" class="space-y-1.5"></div>
               </div>
 
-              <div class="cyber-chamfer rounded-xl p-3.5 space-y-1.5 text-xs text-muted leading-relaxed" style="background: color-mix(in srgb, var(--tone-burst) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--tone-burst) 30%, var(--line));">
-                <div class="font-semibold text-ink flex items-center gap-1.5">
-                  <span class="w-1.5 h-1.5 rounded-full" style="background: var(--tone-burst);"></span>
-                  <span>RSSHub 实时订阅</span>
+              <div class="cyber-chamfer rounded-xl p-3.5 space-y-2 text-xs text-muted leading-relaxed" style="background: color-mix(in srgb, var(--tone-burst) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--tone-burst) 30%, var(--line));">
+                <div class="font-semibold text-ink flex items-center justify-between gap-1.5">
+                  <span class="flex items-center gap-1.5">
+                    <span id="sidebar-sync-dot" class="w-1.5 h-1.5 rounded-full" style="background: var(--tone-burst);"></span>
+                    <span>GitHub Actions 定时同步</span>
+                  </span>
+                  <span id="sidebar-sync-mode" class="font-mono text-[11px] text-muted">auto</span>
                 </div>
-                <p>顶部「数据源」可配置自建 RSSHub 自动拉取推文全文与配图，或「导出 OPML」一键导入阅读器。</p>
+                <p id="sidebar-sync-desc">每小时后台自动抓取 X 最新推文并写入 data.json，页面打开与点击「刷新动态」即刻拉取最新结果。</p>
+                <div class="flex items-center gap-3 pt-0.5">
+                  <a id="sidebar-actions-link" href="https://github.com/sujiaer4-creator/ai-blogger-monitor/actions/workflows/update-tweets.yml" target="_blank" rel="noopener noreferrer" class="font-medium hover:underline" style="color: var(--tone-burst);">手动触发抓取 ↗</a>
+                  <button id="sidebar-open-ds" class="text-muted hover:text-ink cursor-pointer">查看同步详情</button>
+                </div>
               </div>
             </aside>
           </div>
@@ -576,28 +584,59 @@
       </div>
     </div>
 
-    <!-- RSS Settings Modal -->
+    <!-- Data Source & Sync Status Modal -->
     <div id="rss-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65">
-      <div class="surface-elevated cyber-chamfer rounded-2xl w-full max-w-md overflow-hidden">
+      <div class="surface-elevated cyber-chamfer rounded-2xl w-full max-w-lg overflow-hidden">
         <div class="p-4 border-b border-line flex items-center justify-between">
-          <h3 class="text-sm font-bold text-ink">实时数据源配置 (RSSHub)</h3>
+          <h3 class="text-sm font-bold text-ink">数据源与自动同步状态</h3>
           <button id="rss-modal-close" class="w-7 h-7 rounded-lg text-muted cursor-pointer">✕</button>
         </div>
-        <div class="p-4 space-y-3 text-xs">
-          <p class="text-muted leading-relaxed">
-            接入 <strong class="text-ink">RSSHub</strong> 实例即可自动拉取推文完整正文与配图（路由：<code class="font-mono">/twitter/user/{handle}</code>）。
-          </p>
-          <div class="space-y-1.5">
-            <label for="rsshub-base-input" class="block font-medium text-ink">RSSHub 实例地址</label>
-            <input id="rsshub-base-input" type="url" class="w-full h-9 px-3 rounded-lg surface-subtle text-ink font-mono" placeholder="https://rsshub.app" />
+        <div class="p-4 space-y-4 text-xs max-h-[80vh] overflow-y-auto scrollbar-thin">
+          <div class="p-3.5 rounded-xl surface-subtle space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-ink">主数据源：GitHub Actions 定时抓取 (data.json)</span>
+              <span id="ds-actions-badge" class="px-2 py-0.5 rounded-md font-mono text-[11px] q-badge" style="--q-tone: var(--tone-burst);">检查中</span>
+            </div>
+            <p id="ds-actions-message" class="text-muted leading-relaxed">正在读取 data.json 同步状态...</p>
+            <div class="grid grid-cols-3 gap-2 pt-0.5">
+              <div class="p-2 rounded-lg border border-line">
+                <div class="text-muted text-[11px]">最近更新</div>
+                <div id="ds-actions-time" class="font-mono text-ink font-semibold mt-0.5">--</div>
+              </div>
+              <div class="p-2 rounded-lg border border-line">
+                <div class="text-muted text-[11px]">覆盖博主</div>
+                <div id="ds-actions-bloggers" class="font-mono text-ink font-semibold mt-0.5">--</div>
+              </div>
+              <div class="p-2 rounded-lg border border-line">
+                <div class="text-muted text-[11px]">实时推文</div>
+                <div id="ds-actions-posts" class="font-mono text-ink font-semibold mt-0.5">--</div>
+              </div>
+            </div>
+            <div id="ds-actions-errors" class="hidden p-2.5 rounded-lg border border-line text-[11px] text-muted space-y-1 max-h-28 overflow-y-auto scrollbar-thin"></div>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <a id="ds-link-actions" href="https://github.com/sujiaer4-creator/ai-blogger-monitor/actions/workflows/update-tweets.yml" target="_blank" rel="noopener noreferrer" class="h-7 px-2.5 rounded-lg btn-tonal inline-flex items-center">去 Actions 手动触发 ↗</a>
+              <a id="ds-link-secrets" href="https://github.com/sujiaer4-creator/ai-blogger-monitor/settings/secrets/actions" target="_blank" rel="noopener noreferrer" class="h-7 px-2.5 rounded-lg btn-tonal inline-flex items-center">配置 X_AUTH_TOKEN ↗</a>
+            </div>
           </div>
-          <label class="flex items-center gap-2 cursor-pointer text-ink">
-            <input id="rss-vip-only-fetch" type="checkbox" />
-            <span>刷新时优先仅拉取「特别关注」博主</span>
-          </label>
+
+          <div class="space-y-2.5 pt-1 border-t border-line">
+            <div class="font-semibold text-ink">可选补充：自建 CORS 兼容 RSSHub</div>
+            <p class="text-muted leading-relaxed">
+              公共 <code class="font-mono">rsshub.app</code> 存在浏览器 CORS 拦截无法在纯前端直连；仅当你拥有已开启 CORS 的自建实例时填写，留空则完全依赖 GitHub Actions 同步的 <code class="font-mono">data.json</code>。
+            </p>
+            <div class="space-y-1.5">
+              <label for="rsshub-base-input" class="block font-medium text-ink">自建 RSSHub 地址（选填）</label>
+              <input id="rsshub-base-input" type="url" class="w-full h-9 px-3 rounded-lg surface-subtle text-ink font-mono" placeholder="留空默认仅用 GitHub Actions data.json" />
+            </div>
+            <label class="flex items-center gap-2 cursor-pointer text-ink">
+              <input id="rss-vip-only-fetch" type="checkbox" />
+              <span>RSS 补充拉取时仅拉取「特别关注」博主</span>
+            </label>
+          </div>
+
           <div class="pt-2 flex justify-end gap-2">
             <button id="rss-reset-btn" class="h-8 px-3 rounded-lg btn-tonal cursor-pointer">恢复默认</button>
-            <button id="rss-save-btn" class="h-8 px-3.5 rounded-lg btn-primary-theme cursor-pointer">保存并测试</button>
+            <button id="rss-save-btn" class="h-8 px-3.5 rounded-lg btn-primary-theme cursor-pointer">保存并立即同步</button>
           </div>
         </div>
       </div>
@@ -1079,22 +1118,85 @@
       },
     ];
 
-    const STORAGE_KEY = 'x_cn_ai_blogger_monitor_v6';
+    const STORAGE_KEY = 'x_cn_ai_blogger_monitor_v7';
+    const LEGACY_STORAGE_KEY = 'x_cn_ai_blogger_monitor_v6';
+    const SNAPSHOT_BASE_TS = Date.parse('2026-12-05T07:25:00Z');
+
+    function getRepoInfo() {
+      const fallback = { owner: 'sujiaer4-creator', repo: 'ai-blogger-monitor' };
+      try {
+        const host = window.location.hostname || '';
+        if (host.endsWith('.github.io')) {
+          const owner = host.slice(0, -'.github.io'.length);
+          const seg = (window.location.pathname || '').split('/').filter(Boolean)[0];
+          if (owner && seg) return { owner, repo: seg };
+        }
+      } catch (e) {}
+      return fallback;
+    }
+
+    function buildSeedPosts(readIdSet) {
+      return SEED_POSTS.map(p => ({
+        ...p,
+        publishedAt: SNAPSHOT_BASE_TS - p.timeOffsetMin * 60000,
+        read: readIdSet ? readIdSet.has(p.id) : false,
+        url: '',
+      }));
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.bloggers) && parsed.bloggers.length > 0) return parsed;
+          if (Array.isArray(parsed.bloggers) && parsed.bloggers.length > 0) {
+            if (!Array.isArray(parsed.readIds)) {
+              parsed.readIds = (parsed.posts || []).filter(p => p.read).map(p => p.id);
+            }
+            if (!parsed.settings) parsed.settings = {};
+            if (parsed.settings.rsshubBase === 'https://rsshub.app') parsed.settings.rsshubBase = '';
+            return parsed;
+          }
         }
       } catch (e) {}
-      const now = Date.now();
+
+      // Seamless migration from v6 (preserve custom bloggers, VIP flags, notes, theme, read IDs)
+      let bloggers = DEFAULT_BLOGGERS.map(b => ({ ...b }));
+      let readIds = [];
+      let settings = { rsshubBase: '', vipOnlyFetch: true, intervalSec: 900, theme: 'neon-dark' };
+      try {
+        const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (legacyRaw) {
+          const legacy = JSON.parse(legacyRaw);
+          if (Array.isArray(legacy.bloggers) && legacy.bloggers.length > 0) bloggers = legacy.bloggers;
+          if (Array.isArray(legacy.posts)) readIds = legacy.posts.filter(p => p.read && p.id).map(p => p.id);
+          if (legacy.settings) {
+            settings = {
+              rsshubBase: legacy.settings.rsshubBase === 'https://rsshub.app' ? '' : (legacy.settings.rsshubBase || ''),
+              vipOnlyFetch: legacy.settings.vipOnlyFetch !== undefined ? !!legacy.settings.vipOnlyFetch : true,
+              intervalSec: Number(legacy.settings.intervalSec ?? 900),
+              theme: legacy.settings.theme || 'neon-dark',
+            };
+          }
+        }
+      } catch (e) {}
+
       return {
-        bloggers: DEFAULT_BLOGGERS.map(b => ({ ...b })),
-        posts: SEED_POSTS.map(p => ({ ...p, publishedAt: now - p.timeOffsetMin * 60000, read: false, url: '' })),
-        settings: { rsshubBase: 'https://rsshub.app', vipOnlyFetch: true, intervalSec: 900, theme: 'neon-dark' },
-        lastSync: now,
+        bloggers,
+        posts: buildSeedPosts(new Set(readIds)),
+        readIds,
+        settings,
+        lastSync: null,
+        syncMeta: {
+          status: 'loading',
+          mode: 'auto',
+          updatedAt: null,
+          updatedAtMs: null,
+          lastAttemptAt: null,
+          message: '正在拉取最新数据...',
+          stats: { attempted: 0, succeeded: 0, failed: 0, totalPosts: 0, newPosts: 0 },
+          errors: [],
+        },
       };
     }
 
@@ -1139,11 +1241,42 @@
       return String(v);
     }
     function formatRelativeTime(ts) {
+      if (!ts) return '未知时间';
       const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
       if (diffSec < 60) return '刚刚';
       if (diffSec < 3600) return `${Math.floor(diffSec / 60)} 分钟前`;
       if (diffSec < 86400) return `${Math.floor(diffSec / 3600)} 小时前`;
-      return `${Math.floor(diffSec / 86400)} 天前`;
+      if (diffSec < 86400 * 7) return `${Math.floor(diffSec / 86400)} 天前`;
+      const d = new Date(ts);
+      const pad = n => String(n).padStart(2, '0');
+      const nowYear = new Date().getFullYear();
+      return d.getFullYear() === nowYear
+        ? `${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
+        : `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+    function formatFullDateTime(ts) {
+      if (!ts) return '';
+      const d = new Date(ts);
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+    function formatSyncTime(ts) {
+      if (!ts) return '待同步';
+      const d = new Date(ts);
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+      return sameDay
+        ? `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`
+        : `${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+    function syncReadIds() {
+      const set = new Set(Array.isArray(state.readIds) ? state.readIds : []);
+      state.posts.forEach(p => {
+        if (p.read) set.add(p.id);
+        else set.delete(p.id);
+      });
+      state.readIds = Array.from(set).slice(-600);
     }
     function getXProfileUrl(b) {
       return b.handle ? `https://x.com/${encodeURIComponent(b.handle)}` : `https://x.com/search?q=${encodeURIComponent(b.name + ' AI')}&f=user`;
@@ -1183,6 +1316,7 @@
 
     function renderAll() {
       renderStats();
+      renderSyncBanner();
       renderVipSpotlight();
       renderFeed();
       renderSidebarTelemetry();
@@ -1195,7 +1329,139 @@
       document.getElementById('stat-vip').textContent = state.bloggers.filter(b => b.vip).length;
       document.getElementById('stat-unread').textContent = state.posts.filter(p => !p.read).length;
       document.getElementById('tab-dir-count').textContent = state.bloggers.length;
-      document.getElementById('last-sync-time').textContent = new Date(state.lastSync || Date.now()).toTimeString().slice(0, 8);
+
+      const meta = state.syncMeta || {};
+      const hasLivePosts = state.posts.some(p => p.source === 'x-actions' || p.source === 'rss');
+      const syncTs = meta.updatedAtMs || state.lastSync;
+      const syncEl = document.getElementById('last-sync-time');
+      syncEl.textContent = formatSyncTime(syncTs);
+      syncEl.title = syncTs ? `最近有效更新：${formatFullDateTime(syncTs)}` : '尚未完成首次有效抓取';
+
+      const dotEl = document.getElementById('live-status-dot');
+      const textEl = document.getElementById('live-status-text');
+      if (!ui.refreshing) {
+        if (meta.status === 'error') {
+          dotEl.style.background = 'var(--tone-engine)';
+          dotEl.style.boxShadow = '0 0 8px var(--tone-engine)';
+          textEl.textContent = hasLivePosts ? '后台抓取异常（展示缓存动态）' : '后台抓取异常';
+        } else if (hasLivePosts) {
+          dotEl.style.background = 'var(--tone-steady)';
+          dotEl.style.boxShadow = '0 0 8px var(--tone-steady)';
+          const liveCnt = state.posts.filter(p => p.source === 'x-actions' || p.source === 'rss').length;
+          textEl.textContent = meta.status === 'partial'
+            ? `实时已同步 · ${liveCnt} 条（部分博主暂失败）`
+            : `实时已同步 · ${liveCnt} 条动态`;
+        } else if (meta.status === 'unconfigured') {
+          dotEl.style.background = 'var(--tone-vip)';
+          dotEl.style.boxShadow = '0 0 8px var(--tone-vip)';
+          textEl.textContent = '示例快照模式（待配置 X_AUTH_TOKEN）';
+        } else {
+          dotEl.style.background = 'var(--tone-steady)';
+          dotEl.style.boxShadow = '0 0 8px var(--tone-steady)';
+          textEl.textContent = '监控就绪';
+        }
+      }
+
+      // Update sidebar sync status card
+      const { owner, repo } = getRepoInfo();
+      const actionsUrl = `https://github.com/${owner}/${repo}/actions/workflows/update-tweets.yml`;
+      const sidebarLink = document.getElementById('sidebar-actions-link');
+      if (sidebarLink) sidebarLink.href = actionsUrl;
+      const sideMode = document.getElementById('sidebar-sync-mode');
+      const sideDesc = document.getElementById('sidebar-sync-desc');
+      const sideDot = document.getElementById('sidebar-sync-dot');
+      if (sideMode) sideMode.textContent = meta.mode && meta.mode !== 'none' ? meta.mode : 'actions';
+      if (sideDot) {
+        sideDot.style.background = meta.status === 'error'
+          ? 'var(--tone-engine)'
+          : (hasLivePosts ? 'var(--tone-steady)' : 'var(--tone-vip)');
+      }
+      if (sideDesc) {
+        sideDesc.textContent = meta.message || '每小时后台自动抓取 X 最新推文并写入 data.json，页面打开与点击「刷新动态」即刻拉取最新结果。';
+      }
+    }
+
+    function renderSyncBanner() {
+      const banner = document.getElementById('sync-banner');
+      if (!banner) return;
+      const meta = state.syncMeta || {};
+      const hasLivePosts = state.posts.some(p => p.source === 'x-actions' || p.source === 'rss');
+      const { owner, repo } = getRepoInfo();
+      const secretsUrl = `https://github.com/${owner}/${repo}/settings/secrets/actions`;
+      const actionsUrl = `https://github.com/${owner}/${repo}/actions/workflows/update-tweets.yml`;
+
+      if (meta.status === 'unconfigured' && !hasLivePosts) {
+        banner.classList.remove('hidden');
+        banner.style.background = 'color-mix(in srgb, var(--tone-vip) 12%, var(--surface))';
+        banner.style.border = '1px solid color-mix(in srgb, var(--tone-vip) 42%, var(--line))';
+        banner.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="space-y-0.5">
+              <div class="font-semibold text-ink">当前展示内置「示例快照」，配置 X Cookie 后即可自动实时更新</div>
+              <div class="text-muted">1) 在 GitHub 仓库 Secrets 添加 <code class="font-mono text-ink">X_AUTH_TOKEN</code>（可选加 <code class="font-mono text-ink">X_CT0</code>）；2) 在 Actions 手动运行一次 <code class="font-mono text-ink">Update X Tweets</code>，之后每小时自动同步。</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="${secretsUrl}" target="_blank" rel="noopener noreferrer" class="h-7 px-2.5 rounded-lg btn-primary-theme inline-flex items-center">去配置 Secret ↗</a>
+              <a href="${actionsUrl}" target="_blank" rel="noopener noreferrer" class="h-7 px-2.5 rounded-lg btn-tonal inline-flex items-center">手动触发 ↗</a>
+            </div>
+          </div>
+        `;
+      } else if (meta.status === 'error') {
+        banner.classList.remove('hidden');
+        banner.style.background = 'color-mix(in srgb, var(--tone-engine) 12%, var(--surface))';
+        banner.style.border = '1px solid color-mix(in srgb, var(--tone-engine) 45%, var(--line))';
+        banner.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="space-y-0.5">
+              <div class="font-semibold text-ink">最近一次后台抓取失败</div>
+              <div class="text-muted">${escapeHtml(meta.message || '请检查 GitHub Actions 运行日志或更新 X_AUTH_TOKEN。')}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="${secretsUrl}" target="_blank" rel="noopener noreferrer" class="h-7 px-2.5 rounded-lg btn-primary-theme inline-flex items-center">更新 Token ↗</a>
+              <a href="${actionsUrl}" target="_blank" rel="noopener noreferrer" class="h-7 px-2.5 rounded-lg btn-tonal inline-flex items-center">查看日志 ↗</a>
+            </div>
+          </div>
+        `;
+      } else {
+        banner.classList.add('hidden');
+        banner.innerHTML = '';
+      }
+    }
+
+    function populateDataSourceModal() {
+      const meta = state.syncMeta || {};
+      const stats = meta.stats || {};
+      const { owner, repo } = getRepoInfo();
+      const actionsUrl = `https://github.com/${owner}/${repo}/actions/workflows/update-tweets.yml`;
+      const secretsUrl = `https://github.com/${owner}/${repo}/settings/secrets/actions`;
+      document.getElementById('ds-link-actions').href = actionsUrl;
+      document.getElementById('ds-link-secrets').href = secretsUrl;
+
+      const badge = document.getElementById('ds-actions-badge');
+      const statusMap = {
+        ok: { text: `正常 (${meta.mode || 'actions'})`, tone: '--tone-steady' },
+        partial: { text: `部分成功 (${meta.mode || 'actions'})`, tone: '--tone-vip' },
+        unconfigured: { text: '待配置 Secret', tone: '--tone-vip' },
+        error: { text: '抓取失败', tone: '--tone-engine' },
+      };
+      const st = statusMap[meta.status] || { text: '检查中', tone: '--tone-burst' };
+      badge.textContent = st.text;
+      badge.style.setProperty('--q-tone', `var(${st.tone})`);
+
+      document.getElementById('ds-actions-message').textContent = meta.message || '等待同步状态...';
+      document.getElementById('ds-actions-time').textContent = formatSyncTime(meta.updatedAtMs || state.lastSync);
+      document.getElementById('ds-actions-bloggers').textContent = stats.attempted ? `${stats.succeeded || 0}/${stats.attempted}` : '--';
+      document.getElementById('ds-actions-posts').textContent = String(state.posts.filter(p => p.source === 'x-actions').length);
+
+      const errBox = document.getElementById('ds-actions-errors');
+      if (Array.isArray(meta.errors) && meta.errors.length > 0) {
+        errBox.classList.remove('hidden');
+        errBox.innerHTML = `<div class="font-semibold text-ink">部分博主抓取失败（${meta.errors.length}）：</div>` +
+          meta.errors.slice(0, 8).map(e => `<div class="font-mono truncate">@${escapeHtml(e.handle || e.bloggerId)}: ${escapeHtml(e.error)}</div>`).join('');
+      } else {
+        errBox.classList.add('hidden');
+        errBox.innerHTML = '';
+      }
     }
 
     function renderVipSpotlight() {
@@ -1242,11 +1508,11 @@
               <div class="p-3 rounded-xl surface-subtle text-xs space-y-2">
                 ${latest ? `
                   <div class="flex items-center justify-between text-muted">
-                    <span class="font-semibold" style="color: var(${cardTone});">最新动态${latestImg ? ' · 含图' : ''}</span>
-                    <span class="font-mono">${formatRelativeTime(latest.publishedAt)}</span>
+                    <span class="font-semibold" style="color: var(${cardTone});">${latest.source === 'snapshot' ? '示例快照' : '最新动态'}${latestImg ? ' · 含图' : ''}</span>
+                    <span class="font-mono" title="${escapeHtml(formatFullDateTime(latest.publishedAt))}">${formatRelativeTime(latest.publishedAt)}</span>
                   </div>
                   <p class="text-ink line-clamp-3 leading-relaxed whitespace-pre-line">${escapeHtml(latestText)}</p>
-                  ${latestImg ? `<img src="${latestImg.src}" alt="${escapeHtml(latestImg.caption || b.name)}" data-lightbox-src="${latestImg.src}" data-lightbox-caption="${escapeHtml(latestImg.caption || '')}" class="w-full h-28 object-cover rounded-lg border border-line cursor-zoom-in opacity-95 hover:opacity-100 transition" />` : ''}
+                  ${latestImg ? `<img src="${latestImg.src}" referrerpolicy="no-referrer" onerror="this.style.display='none'" alt="${escapeHtml(latestImg.caption || b.name)}" data-lightbox-src="${latestImg.src}" data-lightbox-caption="${escapeHtml(latestImg.caption || '')}" class="w-full h-28 object-cover rounded-lg border border-line cursor-zoom-in opacity-95 hover:opacity-100 transition" />` : ''}
                 ` : `<p class="text-muted">暂无缓存动态，可直达 X 主页查看。</p>`}
               </div>
             </div>
@@ -1367,7 +1633,7 @@
           <div class="mt-3 grid ${imgs.length > 1 ? 'grid-cols-2' : 'grid-cols-1'} gap-2.5">
             ${imgs.map(img => `
               <figure class="rounded-xl overflow-hidden border border-line" style="background: var(--surface);">
-                <img src="${img.src}" alt="${escapeHtml(img.caption || blogger.name)}" loading="lazy"
+                <img src="${img.src}" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'" alt="${escapeHtml(img.caption || blogger.name)}" loading="lazy"
                      data-lightbox-src="${img.src}" data-lightbox-caption="${escapeHtml(img.caption || '')}"
                      class="w-full max-h-[380px] object-cover cursor-zoom-in opacity-95 hover:opacity-100 transition block" />
                 ${img.caption ? `<figcaption class="px-3 py-2 text-xs text-muted border-t border-line">${escapeHtml(img.caption)}</figcaption>` : ''}
@@ -1386,7 +1652,8 @@
                     ${blogger.vip ? '<span class="px-1.5 py-0.5 rounded text-xs vip-badge">✦ 特别关注</span>' : ''}
                     ${blogger.handle ? `<span class="font-mono text-muted">@${escapeHtml(blogger.handle)}</span>` : ''}
                     <span class="px-1.5 py-0.5 rounded text-xs q-badge" style="--q-tone: var(${qMeta.toneVar});">${qMeta.label}</span>
-                    <span class="text-muted font-mono">· ${formatRelativeTime(post.publishedAt)}</span>
+                    ${post.source === 'snapshot' ? '<span class="px-1.5 py-0.5 rounded text-[11px] border border-line text-muted">示例快照</span>' : ''}
+                    <span class="text-muted font-mono" title="${escapeHtml(formatFullDateTime(post.publishedAt))}">· ${formatRelativeTime(post.publishedAt)}</span>
                   </div>
                   <button data-toggle-read="${post.id}" class="px-2.5 py-1 rounded-lg btn-tonal text-xs cursor-pointer shrink-0">
                     ${post.read ? '未读' : '已读'}
@@ -1545,44 +1812,174 @@
       return { content: cleanDesc.length >= titleRaw.trim().length ? cleanDesc : titleRaw.trim(), images };
     }
 
+    async function fetchJsonWithTimeout(url, timeoutMs = 8000) {
+      const controller = new AbortController();
+      const tid = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const resp = await fetch(url, { cache: 'no-store', signal: controller.signal });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        return await resp.json();
+      } finally {
+        clearTimeout(tid);
+      }
+    }
+
+    async function fetchLatestDataJson() {
+      const ts = Date.now();
+      const localUrl = `./data.json?t=${ts}`;
+      const isGhPages = (window.location.hostname || '').endsWith('.github.io');
+      const { owner, repo } = getRepoInfo();
+      const rawUrl = `https://raw.githubusercontent.com/${owner}/${repo}/main/data.json?t=${ts}`;
+
+      const candidates = [];
+      const tasks = [
+        fetchJsonWithTimeout(localUrl, 7000)
+          .then(data => { if (data && typeof data === 'object') candidates.push(data); })
+          .catch(() => null),
+      ];
+      if (isGhPages) {
+        tasks.push(
+          fetchJsonWithTimeout(rawUrl, 7000)
+            .then(data => { if (data && typeof data === 'object') candidates.push(data); })
+            .catch(() => null)
+        );
+      }
+      await Promise.all(tasks);
+      if (!candidates.length) {
+        throw new Error('无法读取 data.json（请检查网络或确认 GitHub Pages 部署完成）');
+      }
+      // Pick the freshest data.json by updatedAtMs, then lastAttemptAt, then post count
+      candidates.sort((a, b) => {
+        const ta = Number(a.updatedAtMs || 0);
+        const tb = Number(b.updatedAtMs || 0);
+        if (tb !== ta) return tb - ta;
+        const la = Date.parse(a.lastAttemptAt || '') || 0;
+        const lb = Date.parse(b.lastAttemptAt || '') || 0;
+        if (lb !== la) return lb - la;
+        return (b.posts?.length || 0) - (a.posts?.length || 0);
+      });
+      return candidates[0];
+    }
+
     async function refreshMonitor(isAuto = false) {
       if (ui.refreshing) return;
       ui.refreshing = true;
       const icon = document.getElementById('refresh-icon');
       const statusText = document.getElementById('live-status-text');
+      const dotEl = document.getElementById('live-status-dot');
       icon.classList.add('animate-spin');
       statusText.textContent = '同步中...';
-
-      const targets = state.bloggers.filter(b => b.handle && (state.settings.vipOnlyFetch ? b.vip : true)).slice(0, 12);
-      let fetchedCount = 0;
-      for (const b of targets) {
-        try {
-          const controller = new AbortController();
-          const tid = setTimeout(() => controller.abort(), 4500);
-          const resp = await fetch(getRssUrl(b), { signal: controller.signal });
-          clearTimeout(tid);
-          if (!resp.ok) continue;
-          const doc = new DOMParser().parseFromString(await resp.text(), 'text/xml');
-          Array.from(doc.querySelectorAll('item')).slice(0, 4).forEach(item => {
-            const link = item.querySelector('link')?.textContent?.trim() || '';
-            const { content, images } = parseRssItemContent(item);
-            const pubDate = Date.parse(item.querySelector('pubDate')?.textContent || '') || Date.now();
-            if (!content) return;
-            const postId = 'rss-' + b.id + '-' + (link || content).slice(-24);
-            if (!state.posts.some(p => p.id === postId)) {
-              state.posts.unshift({ id: postId, bloggerId: b.id, content, images, publishedAt: pubDate, url: link, read: false, source: 'rss' });
-              fetchedCount++;
-            }
-          });
-        } catch (e) {}
+      if (dotEl) {
+        dotEl.style.background = 'var(--tone-burst)';
+        dotEl.style.boxShadow = '0 0 8px var(--tone-burst)';
       }
-      state.lastSync = Date.now();
+
+      syncReadIds();
+      const readSet = new Set(state.readIds || []);
+      let newFromActions = 0;
+      let newFromRss = 0;
+      let dataJsonError = '';
+      let rssErrors = [];
+
+      // 1. Primary source: GitHub Actions data.json
+      try {
+        const remote = await fetchLatestDataJson();
+        const remotePosts = Array.isArray(remote.posts) ? remote.posts : [];
+        state.syncMeta = {
+          status: remote.status || (remotePosts.length ? 'ok' : 'unconfigured'),
+          mode: remote.mode || 'actions',
+          updatedAt: remote.updatedAt || null,
+          updatedAtMs: remote.updatedAtMs || null,
+          lastAttemptAt: remote.lastAttemptAt || null,
+          message: remote.message || '',
+          stats: remote.stats || {},
+          errors: Array.isArray(remote.errors) ? remote.errors : [],
+        };
+        if (remote.updatedAtMs) state.lastSync = remote.updatedAtMs;
+
+        if (remotePosts.length > 0) {
+          const prevLiveIds = new Set(state.posts.filter(p => p.source === 'x-actions').map(p => p.id));
+          const customRssPosts = state.posts.filter(p => p.source === 'rss');
+          const normalized = remotePosts.map(p => {
+            if (!prevLiveIds.has(p.id)) newFromActions++;
+            return { ...p, read: readSet.has(p.id), source: p.source || 'x-actions' };
+          });
+          const mergedById = new Map();
+          normalized.forEach(p => mergedById.set(p.id, p));
+          customRssPosts.forEach(p => { if (!mergedById.has(p.id)) mergedById.set(p.id, p); });
+          state.posts = Array.from(mergedById.values()).sort((a, b) => (b.publishedAt || 0) - (a.publishedAt || 0));
+        } else if (!state.posts.some(p => p.source === 'x-actions' || p.source === 'rss')) {
+          state.posts = buildSeedPosts(readSet);
+        }
+      } catch (err) {
+        dataJsonError = err && err.message ? err.message : String(err);
+        state.syncMeta = {
+          ...(state.syncMeta || {}),
+          status: 'error',
+          message: `拉取 data.json 失败：${dataJsonError}`,
+        };
+      }
+
+      // 2. Optional secondary source: user-configured custom CORS-enabled RSSHub
+      const customRssBase = (state.settings.rsshubBase || '').trim().replace(/\/+$/, '');
+      if (customRssBase && !/^https?:\/\/rsshub\.app$/i.test(customRssBase)) {
+        const targets = state.bloggers.filter(b => b.handle && (state.settings.vipOnlyFetch ? b.vip : true)).slice(0, 12);
+        for (const b of targets) {
+          try {
+            const controller = new AbortController();
+            const tid = setTimeout(() => controller.abort(), 6000);
+            const resp = await fetch(getRssUrl(b), { signal: controller.signal });
+            clearTimeout(tid);
+            if (!resp.ok) {
+              rssErrors.push(`@${b.handle}: HTTP ${resp.status}`);
+              continue;
+            }
+            const doc = new DOMParser().parseFromString(await resp.text(), 'text/xml');
+            Array.from(doc.querySelectorAll('item')).slice(0, 4).forEach(item => {
+              const link = item.querySelector('link')?.textContent?.trim() || '';
+              const { content, images } = parseRssItemContent(item);
+              const pubDate = Date.parse(item.querySelector('pubDate')?.textContent || '') || Date.now();
+              if (!content) return;
+              const postId = 'rss-' + b.id + '-' + (link || content).slice(-24);
+              if (!state.posts.some(p => p.id === postId)) {
+                state.posts.unshift({ id: postId, bloggerId: b.id, content, images, publishedAt: pubDate, url: link, read: readSet.has(postId), source: 'rss' });
+                newFromRss++;
+              }
+            });
+          } catch (e) {
+            rssErrors.push(`@${b.handle}: ${e.name === 'AbortError' ? '超时' : 'CORS/网络失败'}`);
+          }
+        }
+        if (newFromRss > 0) {
+          state.posts = state.posts.filter(p => p.source !== 'snapshot').sort((a, b) => (b.publishedAt || 0) - (a.publishedAt || 0));
+          state.lastSync = Date.now();
+        }
+      }
+
       saveState();
       ui.refreshing = false;
       icon.classList.remove('animate-spin');
-      statusText.textContent = fetchedCount > 0 ? `已拉取 ${fetchedCount} 条实时更新` : '监控就绪';
-      if (!isAuto) showToast(fetchedCount > 0 ? `同步成功：新增 ${fetchedCount} 条推文` : '已完成检查（可点击博主直达 X 或导出 OPML）');
       renderAll();
+      if (!document.getElementById('rss-modal').classList.contains('hidden')) {
+        populateDataSourceModal();
+      }
+
+      if (!isAuto) {
+        const totalNew = newFromActions + newFromRss;
+        if (dataJsonError) {
+          showToast(`同步失败：${dataJsonError}`);
+        } else if (state.syncMeta?.status === 'unconfigured' && !totalNew) {
+          showToast('尚未配置 X_AUTH_TOKEN，请先在 GitHub Secrets 配置并运行 Actions');
+        } else if (state.syncMeta?.status === 'error') {
+          showToast(state.syncMeta.message || '后台抓取异常，请查看数据源详情');
+        } else if (totalNew > 0) {
+          showToast(`同步成功：加载 ${totalNew} 条新动态`);
+        } else if (rssErrors.length > 0) {
+          showToast(`data.json 已是最新；自建 RSS 失败 ${rssErrors.length} 个（可能 CORS/超时）`);
+        } else {
+          showToast(`已是最新数据（上次抓取：${formatSyncTime(state.syncMeta?.updatedAtMs || state.lastSync)}）`);
+        }
+      }
     }
 
     function setupAutoRefresh() {
@@ -1693,13 +2090,13 @@
       const readToggle = e.target.closest('[data-toggle-read]');
       if (readToggle) {
         const p = state.posts.find(x => x.id === readToggle.dataset.toggleRead);
-        if (p) { p.read = !p.read; saveState(); renderAll(); }
+        if (p) { p.read = !p.read; syncReadIds(); saveState(); renderAll(); }
         return;
       }
       const markReadLink = e.target.closest('[data-mark-read]');
       if (markReadLink) {
         const p = state.posts.find(x => x.id === markReadLink.dataset.markRead);
-        if (p && !p.read) { p.read = true; saveState(); renderAll(); }
+        if (p && !p.read) { p.read = true; syncReadIds(); saveState(); renderAll(); }
       }
     });
 
@@ -1767,12 +2164,12 @@
       showToast('已开始下载 index.html 到你的电脑');
     });
     document.getElementById('btn-mark-all-read').addEventListener('click', () => {
-      state.posts.forEach(p => { p.read = true; }); saveState(); renderAll(); showToast('全部动态已标为已读');
+      state.posts.forEach(p => { p.read = true; }); syncReadIds(); saveState(); renderAll(); showToast('全部动态已标为已读');
     });
     document.getElementById('btn-mark-vip-read').addEventListener('click', () => {
       const vipIds = new Set(state.bloggers.filter(b => b.vip).map(b => b.id));
       state.posts.forEach(p => { if (vipIds.has(p.bloggerId)) p.read = true; });
-      saveState(); renderAll(); showToast('特别关注动态已全部标为已读');
+      syncReadIds(); saveState(); renderAll(); showToast('特别关注动态已全部标为已读');
     });
 
     document.getElementById('modal-close').addEventListener('click', closeDetailModal);
@@ -1792,19 +2189,23 @@
       try { await navigator.clipboard.writeText(url); showToast('已复制 RSSHub 地址'); } catch { showToast(url); }
     });
 
-    document.getElementById('btn-rss-settings').addEventListener('click', () => {
-      document.getElementById('rsshub-base-input').value = state.settings.rsshubBase || 'https://rsshub.app';
+    function openDataSourceModal() {
+      document.getElementById('rsshub-base-input').value = state.settings.rsshubBase || '';
       document.getElementById('rss-vip-only-fetch').checked = !!state.settings.vipOnlyFetch;
+      populateDataSourceModal();
       document.getElementById('rss-modal').classList.remove('hidden');
-    });
+    }
+    document.getElementById('btn-rss-settings').addEventListener('click', openDataSourceModal);
+    document.getElementById('sidebar-open-ds')?.addEventListener('click', openDataSourceModal);
     document.getElementById('rss-modal-close').addEventListener('click', () => document.getElementById('rss-modal').classList.add('hidden'));
     document.getElementById('rss-modal').addEventListener('click', e => { if (e.target.id === 'rss-modal') document.getElementById('rss-modal').classList.add('hidden'); });
     document.getElementById('rss-reset-btn').addEventListener('click', () => {
-      document.getElementById('rsshub-base-input').value = 'https://rsshub.app';
+      document.getElementById('rsshub-base-input').value = '';
       document.getElementById('rss-vip-only-fetch').checked = true;
     });
     document.getElementById('rss-save-btn').addEventListener('click', () => {
-      state.settings.rsshubBase = document.getElementById('rsshub-base-input').value.trim() || 'https://rsshub.app';
+      const val = document.getElementById('rsshub-base-input').value.trim();
+      state.settings.rsshubBase = /^https?:\/\/rsshub\.app\/?$/i.test(val) ? '' : val;
       state.settings.vipOnlyFetch = document.getElementById('rss-vip-only-fetch').checked;
       saveState(); document.getElementById('rss-modal').classList.add('hidden'); refreshMonitor(false);
     });
@@ -1837,6 +2238,7 @@
       applyTheme(state.settings.theme || 'neon-dark');
       renderAll();
       setupAutoRefresh();
+      refreshMonitor(true);
     } catch (err) {
       document.getElementById('feed-list').innerHTML = `<div class="p-4 text-xs text-red-400">初始化异常：${String(err)}</div>`;
     }

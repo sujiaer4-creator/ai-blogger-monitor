@@ -1,0 +1,825 @@
+[
+  {
+    "id": "khazix",
+    "idx": 0,
+    "name": "卡兹克",
+    "handle": "Khazix0918",
+    "freq": 13.5,
+    "views": 78000,
+    "fans": 14,
+    "vip": true,
+    "tags": [
+      "深度评测",
+      "AI创作",
+      "模型实测"
+    ],
+    "note": "数字生命卡兹克，低频高爆款代表，擅长深度评测与多模型实战工作流。"
+  },
+  {
+    "id": "tianyi",
+    "idx": 1,
+    "name": "Tianyi",
+    "handle": "tianyi",
+    "freq": 2.3,
+    "views": 78000,
+    "fans": 12,
+    "vip": true,
+    "tags": [
+      "前沿研究",
+      "AI工程",
+      "深度思考"
+    ],
+    "note": "极低发帖频率但单帖曝光拉满，高质量硬核输出。"
+  },
+  {
+    "id": "guizang",
+    "idx": 2,
+    "name": "归藏",
+    "handle": "op7418",
+    "freq": 55.0,
+    "views": 18500,
+    "fans": 19,
+    "vip": true,
+    "tags": [
+      "AI资讯",
+      "多模态",
+      "产品工具"
+    ],
+    "note": "歸藏(guizang.ai)，高频高曝光 AI 资讯与 AIGC 工具风向标。"
+  },
+  {
+    "id": "yetone",
+    "idx": 3,
+    "name": "yetone",
+    "handle": "yetone",
+    "freq": 16.0,
+    "views": 42000,
+    "fans": 14,
+    "vip": false,
+    "tags": [
+      "开源工具",
+      "AI编程",
+      "效率插件"
+    ],
+    "note": "知名开源作者，AI 编程与插件生态实践者。"
+  },
+  {
+    "id": "baye",
+    "idx": 4,
+    "name": "Baye",
+    "handle": "waylybaye",
+    "freq": 7.5,
+    "views": 28000,
+    "fans": 16,
+    "vip": false,
+    "tags": [
+      "独立开发",
+      "iOS",
+      "AI产品"
+    ],
+    "note": "熊猫吃短信作者，独立开发者与 AI 应用观察。"
+  },
+  {
+    "id": "xuetawuyun",
+    "idx": 5,
+    "name": "雪踏乌云",
+    "handle": "",
+    "freq": 17.0,
+    "views": 29000,
+    "fans": 11,
+    "vip": false,
+    "tags": [
+      "AI趋势",
+      "深度分析"
+    ],
+    "note": ""
+  },
+  {
+    "id": "sac",
+    "idx": 6,
+    "name": "Sac",
+    "handle": "",
+    "freq": 14.5,
+    "views": 26000,
+    "fans": 10,
+    "vip": false,
+    "tags": [
+      "AI实践",
+      "技术分享"
+    ],
+    "note": ""
+  },
+  {
+    "id": "tw93",
+    "idx": 7,
+    "name": "Tw93",
+    "handle": "HiTw93",
+    "freq": 20.0,
+    "views": 23000,
+    "fans": 16,
+    "vip": false,
+    "tags": [
+      "开源",
+      "潮流周刊",
+      "前端AI"
+    ],
+    "note": "Pake / 妙言 / 潮流周刊作者。"
+  },
+  {
+    "id": "yuwen",
+    "idx": 8,
+    "name": "余温",
+    "handle": "",
+    "freq": 12.0,
+    "views": 21000,
+    "fans": 10,
+    "vip": false,
+    "tags": [
+      "AI产品",
+      "体验评测"
+    ],
+    "note": ""
+  },
+  {
+    "id": "yubo",
+    "idx": 9,
+    "name": "玉伯",
+    "handle": "lifesinger",
+    "freq": 11.0,
+    "views": 18000,
+    "fans": 13,
+    "vip": false,
+    "tags": [
+      "产品哲学",
+      "AI原生应用"
+    ],
+    "note": "语雀创始人，关注 AI 产品演进与软件工程。"
+  },
+  {
+    "id": "canghe",
+    "idx": 10,
+    "name": "苍何",
+    "handle": "",
+    "freq": 10.5,
+    "views": 15000,
+    "fans": 10,
+    "vip": false,
+    "tags": [
+      "AI编程",
+      "技术教程"
+    ],
+    "note": ""
+  },
+  {
+    "id": "yichen",
+    "idx": 11,
+    "name": "逸尘",
+    "handle": "",
+    "freq": 12.0,
+    "views": 14000,
+    "fans": 9,
+    "vip": false,
+    "tags": [
+      "AI工具",
+      "效率"
+    ],
+    "note": ""
+  },
+  {
+    "id": "orange",
+    "idx": 12,
+    "name": "Orange",
+    "handle": "oran_ge",
+    "freq": 23.0,
+    "views": 14000,
+    "fans": 18,
+    "vip": false,
+    "tags": [
+      "AGI",
+      "产品思考",
+      "多模态"
+    ],
+    "note": "AGI/acc，前海螺AI PM，聚焦 AI 产品与前沿动态。"
+  },
+  {
+    "id": "lijing",
+    "idx": 13,
+    "name": "李靖",
+    "handle": "",
+    "freq": 6.5,
+    "views": 13000,
+    "fans": 12,
+    "vip": false,
+    "tags": [
+      "营销洞察",
+      "AI商业"
+    ],
+    "note": ""
+  },
+  {
+    "id": "fusheng",
+    "idx": 14,
+    "name": "傅盛",
+    "handle": "FuSheng",
+    "freq": 19.0,
+    "views": 12000,
+    "fans": 11,
+    "vip": false,
+    "tags": [
+      "创业",
+      "AI战略",
+      "Agent"
+    ],
+    "note": "猎豹移动 CEO，分享一线 AI 创业与 Agent 实践。"
+  },
+  {
+    "id": "luolei",
+    "idx": 15,
+    "name": "luolei",
+    "handle": "luoleiorg",
+    "freq": 12.5,
+    "views": 11000,
+    "fans": 10,
+    "vip": false,
+    "tags": [
+      "全栈开发",
+      "AI工具"
+    ],
+    "note": "全栈开发者，分享 AI 编程与硬件体验。"
+  },
+  {
+    "id": "lijigang",
+    "idx": 16,
+    "name": "李继刚",
+    "handle": "lijigang",
+    "freq": 3.8,
+    "views": 10500,
+    "fans": 11,
+    "vip": false,
+    "tags": [
+      "Prompt工程",
+      "结构化思维"
+    ],
+    "note": "知名 Prompt 专家，低频高质深度长文。"
+  },
+  {
+    "id": "dongxi",
+    "idx": 17,
+    "name": "东锡",
+    "handle": "",
+    "freq": 13.0,
+    "views": 9500,
+    "fans": 9,
+    "vip": false,
+    "tags": [
+      "AI观察",
+      "方法论"
+    ],
+    "note": ""
+  },
+  {
+    "id": "zhaochunxiang",
+    "idx": 18,
+    "name": "赵纯想",
+    "handle": "",
+    "freq": 19.5,
+    "views": 9000,
+    "fans": 10,
+    "vip": false,
+    "tags": [
+      "独立开发",
+      "AI产品"
+    ],
+    "note": ""
+  },
+  {
+    "id": "gefei",
+    "idx": 19,
+    "name": "哥飞",
+    "handle": "gefei55",
+    "freq": 13.5,
+    "views": 7500,
+    "fans": 11,
+    "vip": false,
+    "tags": [
+      "AI出海",
+      "SEO",
+      "独立变现"
+    ],
+    "note": "出海鼓励师，SEO 与 AI 工具站变现实战。"
+  },
+  {
+    "id": "huashu",
+    "idx": 20,
+    "name": "花叔",
+    "handle": "AlchainHust",
+    "freq": 19.0,
+    "views": 7500,
+    "fans": 11,
+    "vip": false,
+    "tags": [
+      "AI编程",
+      "Vibe Coding"
+    ],
+    "note": "聚焦 AI 辅助开发与独立产品实战。"
+  },
+  {
+    "id": "yuzong",
+    "idx": 21,
+    "name": "鱼总",
+    "handle": "",
+    "freq": 17.5,
+    "views": 5900,
+    "fans": 11,
+    "vip": false,
+    "tags": [
+      "AI生态",
+      "行业点评"
+    ],
+    "note": ""
+  },
+  {
+    "id": "guoyu",
+    "idx": 22,
+    "name": "郭宇",
+    "handle": "turingou",
+    "freq": 38.0,
+    "views": 38000,
+    "fans": 16,
+    "vip": false,
+    "tags": [
+      "技术视野",
+      "独立思考",
+      "AI工程"
+    ],
+    "note": "高频输出技术、开源与 AI 行业观察。"
+  },
+  {
+    "id": "cuimao",
+    "idx": 23,
+    "name": "CuiMao",
+    "handle": "",
+    "freq": 32.0,
+    "views": 35000,
+    "fans": 13,
+    "vip": false,
+    "tags": [
+      "AI动态",
+      "热点速递"
+    ],
+    "note": ""
+  },
+  {
+    "id": "baoyu",
+    "idx": 24,
+    "name": "宝玉",
+    "handle": "dotey",
+    "freq": 54.0,
+    "views": 26000,
+    "fans": 20,
+    "vip": false,
+    "tags": [
+      "一手翻译",
+      "AI前沿",
+      "工程实践"
+    ],
+    "note": "中文圈顶级 AI 资讯与海外深度内容编译枢纽。"
+  },
+  {
+    "id": "xiaohu",
+    "idx": 25,
+    "name": "小互",
+    "handle": "imxiaohu",
+    "freq": 39.0,
+    "views": 14000,
+    "fans": 15,
+    "vip": false,
+    "tags": [
+      "开源项目",
+      "AI快讯",
+      "工具雷达"
+    ],
+    "note": "高频追踪全球最新开源 AI 项目与工具。"
+  },
+  {
+    "id": "liyue",
+    "idx": 26,
+    "name": "李岳",
+    "handle": "",
+    "freq": 63.0,
+    "views": 13000,
+    "fans": 11,
+    "vip": false,
+    "tags": [
+      "AI产品",
+      "行业资讯"
+    ],
+    "note": ""
+  },
+  {
+    "id": "ayi",
+    "idx": 27,
+    "name": "AYi",
+    "handle": "",
+    "freq": 83.0,
+    "views": 11000,
+    "fans": 11,
+    "vip": false,
+    "tags": [
+      "AI资讯",
+      "高频更新"
+    ],
+    "note": ""
+  },
+  {
+    "id": "qiaomu",
+    "idx": 28,
+    "name": "向阳乔木",
+    "handle": "vista8",
+    "freq": 50.0,
+    "views": 10500,
+    "fans": 14,
+    "vip": false,
+    "tags": [
+      "AI产品",
+      "提示词",
+      "工具评测"
+    ],
+    "note": "高频分享 AI 实用工具与产品拆解。"
+  },
+  {
+    "id": "dontbesilent",
+    "idx": 29,
+    "name": "dontbesilent",
+    "handle": "dontbesilent",
+    "freq": 37.0,
+    "views": 10500,
+    "fans": 13,
+    "vip": false,
+    "tags": [
+      "AI编程",
+      "商业思考"
+    ],
+    "note": ""
+  },
+  {
+    "id": "yihui",
+    "idx": 30,
+    "name": "Yihui",
+    "handle": "",
+    "freq": 30.0,
+    "views": 9500,
+    "fans": 11,
+    "vip": false,
+    "tags": [
+      "AI工作流",
+      "开发经验"
+    ],
+    "note": ""
+  },
+  {
+    "id": "miles",
+    "idx": 31,
+    "name": "Miles",
+    "handle": "",
+    "freq": 125.0,
+    "views": 7300,
+    "fans": 9,
+    "vip": false,
+    "tags": [
+      "AI快讯",
+      "高频雷达"
+    ],
+    "note": ""
+  },
+  {
+    "id": "max",
+    "idx": 32,
+    "name": "Max",
+    "handle": "",
+    "freq": 65.0,
+    "views": 7200,
+    "fans": 10,
+    "vip": false,
+    "tags": [
+      "AI工具",
+      "实战案例"
+    ],
+    "note": ""
+  },
+  {
+    "id": "fankai",
+    "idx": 33,
+    "name": "范凯",
+    "handle": "robbinfan",
+    "freq": 35.0,
+    "views": 7000,
+    "fans": 10,
+    "vip": false,
+    "tags": [
+      "技术管理",
+      "AI工程"
+    ],
+    "note": ""
+  },
+  {
+    "id": "huangyun",
+    "idx": 34,
+    "name": "黄赟",
+    "handle": "huangyun_122",
+    "freq": 24.5,
+    "views": 5500,
+    "fans": 11,
+    "vip": false,
+    "tags": [
+      "数据工程",
+      "AI应用"
+    ],
+    "note": ""
+  },
+  {
+    "id": "star",
+    "idx": 35,
+    "name": "Star",
+    "handle": "",
+    "freq": 13.5,
+    "views": 3700,
+    "fans": 10,
+    "vip": false,
+    "tags": [
+      "AI学习",
+      "实践笔记"
+    ],
+    "note": ""
+  },
+  {
+    "id": "howie",
+    "idx": 36,
+    "name": "howie",
+    "handle": "howie_serious",
+    "freq": 3.1,
+    "views": 3600,
+    "fans": 10,
+    "vip": false,
+    "tags": [
+      "AI产品",
+      "深度长文"
+    ],
+    "note": ""
+  },
+  {
+    "id": "liujiang",
+    "idx": 37,
+    "name": "刘江",
+    "handle": "liujiang",
+    "freq": 5.1,
+    "views": 3600,
+    "fans": 12,
+    "vip": false,
+    "tags": [
+      "技术出版",
+      "AI行业"
+    ],
+    "note": "图灵联合创始人，关注大模型学术与产业脉络。"
+  },
+  {
+    "id": "berryxia",
+    "idx": 38,
+    "name": "Berryxia",
+    "handle": "berryxia",
+    "freq": 27.0,
+    "views": 2600,
+    "fans": 11,
+    "vip": false,
+    "tags": [
+      "设计AI",
+      "UI工具"
+    ],
+    "note": "AI 辅助设计与产品原型实践者。"
+  },
+  {
+    "id": "zho",
+    "idx": 39,
+    "name": "Zho",
+    "handle": "",
+    "freq": 3.5,
+    "views": 1400,
+    "fans": 9,
+    "vip": false,
+    "tags": [
+      "开源模型",
+      "ComfyUI"
+    ],
+    "note": ""
+  },
+  {
+    "id": "wangshuyi",
+    "idx": 40,
+    "name": "王树义",
+    "handle": "wshuyi",
+    "freq": 4.3,
+    "views": 1150,
+    "fans": 9,
+    "vip": false,
+    "tags": [
+      "科研AI",
+      "知识管理"
+    ],
+    "note": "高校学者，专注 AI 辅助科研与写作工作流。"
+  },
+  {
+    "id": "yishan",
+    "idx": 41,
+    "name": "yishan",
+    "handle": "",
+    "freq": 27.5,
+    "views": 650,
+    "fans": 7,
+    "vip": false,
+    "tags": [
+      "AI笔记",
+      "开发日记"
+    ],
+    "note": ""
+  },
+  {
+    "id": "tiechuiren",
+    "idx": 42,
+    "name": "铁锤人",
+    "handle": "",
+    "freq": 92.0,
+    "views": 5600,
+    "fans": 12,
+    "vip": false,
+    "tags": [
+      "AI前沿",
+      "工具评测"
+    ],
+    "note": ""
+  },
+  {
+    "id": "bozhou",
+    "idx": 43,
+    "name": "泊舟",
+    "handle": "",
+    "freq": 29.0,
+    "views": 3300,
+    "fans": 9,
+    "vip": false,
+    "tags": [
+      "AI编程",
+      "出海"
+    ],
+    "note": ""
+  },
+  {
+    "id": "mrpanda",
+    "idx": 44,
+    "name": "Mr Panda",
+    "handle": "",
+    "freq": 46.0,
+    "views": 3000,
+    "fans": 12,
+    "vip": false,
+    "tags": [
+      "AI资讯",
+      "出海"
+    ],
+    "note": ""
+  },
+  {
+    "id": "yangyi",
+    "idx": 45,
+    "name": "Yangyi",
+    "handle": "Yangyixxxx",
+    "freq": 76.0,
+    "views": 2500,
+    "fans": 14,
+    "vip": false,
+    "tags": [
+      "独立开发",
+      "AI产品"
+    ],
+    "note": ""
+  },
+  {
+    "id": "gorden",
+    "idx": 46,
+    "name": "Gorden",
+    "handle": "",
+    "freq": 63.0,
+    "views": 2200,
+    "fans": 10,
+    "vip": false,
+    "tags": [
+      "AI实战",
+      "自动化"
+    ],
+    "note": ""
+  },
+  {
+    "id": "jinchenma",
+    "idx": 47,
+    "name": "金尘马",
+    "handle": "",
+    "freq": 28.5,
+    "views": 1900,
+    "fans": 9,
+    "vip": false,
+    "tags": [
+      "AI观察",
+      "日常分享"
+    ],
+    "note": ""
+  },
+  {
+    "id": "koda",
+    "idx": 48,
+    "name": "Koda",
+    "handle": "",
+    "freq": 33.0,
+    "views": 1400,
+    "fans": 9,
+    "vip": false,
+    "tags": [
+      "AI开发",
+      "工具"
+    ],
+    "note": ""
+  },
+  {
+    "id": "lange",
+    "idx": 49,
+    "name": "蓝哥",
+    "handle": "",
+    "freq": 138.0,
+    "views": 850,
+    "fans": 7,
+    "vip": false,
+    "tags": [
+      "高频资讯",
+      "AI动态"
+    ],
+    "note": ""
+  },
+  {
+    "id": "roland",
+    "idx": 50,
+    "name": "Roland※",
+    "handle": "",
+    "freq": 425.0,
+    "views": 680,
+    "fans": 11,
+    "vip": false,
+    "tags": [
+      "超高频",
+      "资讯聚合"
+    ],
+    "note": ""
+  },
+  {
+    "id": "xiaomai",
+    "idx": 51,
+    "name": "小麦",
+    "handle": "",
+    "freq": 97.0,
+    "views": 620,
+    "fans": 8,
+    "vip": false,
+    "tags": [
+      "AI工具",
+      "学习分享"
+    ],
+    "note": ""
+  },
+  {
+    "id": "wenzi",
+    "idx": 52,
+    "name": "文子",
+    "handle": "",
+    "freq": 64.0,
+    "views": 460,
+    "fans": 7,
+    "vip": false,
+    "tags": [
+      "AI应用",
+      "记录"
+    ],
+    "note": ""
+  },
+  {
+    "id": "xingjia",
+    "idx": 53,
+    "name": "星佳※",
+    "handle": "",
+    "freq": 630.0,
+    "views": 300,
+    "fans": 7,
+    "vip": false,
+    "tags": [
+      "超高频",
+      "出海AI"
+    ],
+    "note": ""
+  }
+]
