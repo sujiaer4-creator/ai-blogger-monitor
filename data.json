@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "status": "partial",
-  "mode": "twikit",
+  "status": "error",
+  "mode": "playwright",
   "updatedAt": "2026-12-18T04:54:49Z",
   "updatedAtMs": 1797569689632,
-  "lastAttemptAt": "2026-12-18T04:54:49Z",
-  "message": "已同步 21/25 位博主（新增 5 条，4 位暂失败）",
+  "lastAttemptAt": "2026-12-18T05:49:39Z",
+  "message": "抓取失败：连续 3 位博主均未捕获到 X 数据 (url=https://x.com/op7418 title='Just a moment...' gql=[])",
   "stats": {
     "attempted": 25,
-    "succeeded": 21,
-    "failed": 4,
+    "succeeded": 0,
+    "failed": 3,
     "totalPosts": 171,
-    "newPosts": 5
+    "newPosts": 0
   },
   "bloggerUpdatedAt": {
     "khazix": 1797569690874,
@@ -38,24 +38,19 @@
   },
   "errors": [
     {
-      "bloggerId": "xiaohu",
-      "handle": "imxiaohu",
-      "error": "UserNotFound: The user does not exist."
+      "bloggerId": "khazix",
+      "handle": "Khazix0918",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
     },
     {
-      "bloggerId": "fusheng",
-      "handle": "FuSheng",
-      "error": "KeyError: 'value'"
+      "bloggerId": "tianyi",
+      "handle": "tianyi",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
     },
     {
-      "bloggerId": "fankai",
-      "handle": "robbinfan",
-      "error": "UserNotFound: The user does not exist."
-    },
-    {
-      "bloggerId": "yangyi",
-      "handle": "Yangyixxxx",
-      "error": "UserNotFound: The user does not exist."
+      "bloggerId": "guizang",
+      "handle": "op7418",
+      "error": "抓取超时或被限流 (未捕获到 UserTweets 响应)"
     }
   ],
   "posts": [
