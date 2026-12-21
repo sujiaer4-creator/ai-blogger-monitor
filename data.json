@@ -2,39 +2,39 @@
   "version": 1,
   "status": "partial",
   "mode": "twikit",
-  "updatedAt": "2026-12-20T18:54:45Z",
-  "updatedAtMs": 1797792885046,
-  "lastAttemptAt": "2026-12-20T18:54:45Z",
-  "message": "已同步 21/25 位博主（新增 30 条，4 位暂失败）",
+  "updatedAt": "2026-12-21T10:58:41Z",
+  "updatedAtMs": 1797850721593,
+  "lastAttemptAt": "2026-12-21T10:58:41Z",
+  "message": "已同步 21/25 位博主（新增 42 条，4 位暂失败）",
   "stats": {
     "attempted": 25,
     "succeeded": 21,
     "failed": 4,
-    "totalPosts": 196,
-    "newPosts": 30
+    "totalPosts": 199,
+    "newPosts": 42
   },
   "bloggerUpdatedAt": {
-    "khazix": 1797792886396,
-    "tianyi": 1797792888231,
-    "guizang": 1797792889865,
-    "yetone": 1797792891925,
-    "guoyu": 1797792894053,
-    "baye": 1797792895883,
-    "baoyu": 1797792898445,
-    "tw93": 1797792900072,
-    "yubo": 1797792902398,
-    "orange": 1797792904300,
-    "luolei": 1797792909935,
-    "lijigang": 1797792911331,
-    "qiaomu": 1797792913294,
-    "dontbesilent": 1797792915099,
-    "gefei": 1797792917346,
-    "huashu": 1797792919415,
-    "huangyun": 1797792922891,
-    "howie": 1797792924414,
-    "liujiang": 1797792926458,
-    "berryxia": 1797792928517,
-    "wangshuyi": 1797792931147
+    "khazix": 1797850724100,
+    "tianyi": 1797850726835,
+    "guizang": 1797850729420,
+    "yetone": 1797850732621,
+    "guoyu": 1797850735449,
+    "baye": 1797850738366,
+    "baoyu": 1797850741231,
+    "tw93": 1797850743614,
+    "yubo": 1797850746573,
+    "orange": 1797850749392,
+    "luolei": 1797850756060,
+    "lijigang": 1797850758904,
+    "qiaomu": 1797850761696,
+    "dontbesilent": 1797850764025,
+    "gefei": 1797850766581,
+    "huashu": 1797850769006,
+    "huangyun": 1797850773444,
+    "howie": 1797850776358,
+    "liujiang": 1797850778263,
+    "berryxia": 1797850781203,
+    "wangshuyi": 1797850785593
   },
   "errors": [
     {
@@ -60,6 +60,958 @@
   ],
   "posts": [
     {
+      "id": "x-2134955977023873310",
+      "tweetId": "2134955977023873310",
+      "bloggerId": "qiaomu",
+      "handle": "vista8",
+      "content": "Sip 内置了大量 Code2Video 模版，能把任意一篇文章变成科普视频。\n\n内置 ChatGPT 的 Oauth登录，花费套餐额度生图、生视频。\n\n不得不说 Astra 6.3 做这种东西是有点厉害，竟然能黑洞画的这么好。",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/amplify_video_thumb/2134955095456616448/img/ZBdTiCu7g7CnHHIu.jpg",
+          "caption": "视频预览（点击前往 X 原帖播放）"
+        },
+        {
+          "src": "https://pbs.twimg.com/media/HaDjCdsaMAANiEK.jpg",
+          "caption": ""
+        }
+      ],
+      "publishedAt": 1797848145000,
+      "likes": 6,
+      "reposts": 0,
+      "replies": 17,
+      "views": "1.4千",
+      "viewsRaw": 1409,
+      "url": "https://x.com/vista8/status/2134955977023873310",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134952103177326679",
+      "tweetId": "2134952103177326679",
+      "bloggerId": "huashu",
+      "handle": "AlchainHust",
+      "content": "悉尼的景观在全球的大城市中还真就挺绝的，随便走走，坐个车，甚至公共交通，就能轻松到很多地方需要飞行才能前往的目的地",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/media/HaDfWfNbgAAZD4a.jpg",
+          "caption": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/HaDfYjJbAAAr-OT.jpg",
+          "caption": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/HaDfZ8aboAAA0hk.jpg",
+          "caption": ""
+        }
+      ],
+      "publishedAt": 1797847221000,
+      "likes": 2,
+      "reposts": 0,
+      "replies": 0,
+      "views": "1.2千",
+      "viewsRaw": 1242,
+      "url": "https://x.com/AlchainHust/status/2134952103177326679",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134949384710402551",
+      "tweetId": "2134949384710402551",
+      "bloggerId": "lijigang",
+      "handle": "lijigang",
+      "content": "《美丽新世界》与 Agent\n\n在读赫胥黎的《美丽新世界》，突然冒出一个念头：如果把书里的角色全部替换成 Agent，这本反乌托邦科幻就不再是遥远的寓言，而是此刻正在发生的现实主义。\n\n先看世界观，书里的设定几乎不用魔改，就能严丝合缝地对应今天的多智能体系统：\n\n孵育中心与波坎诺夫斯基程序 → 模型蒸馏与并发实例化：原著通过胚胎分裂和「减氧」批量生产智力受限的劳动者；今天我们用蒸馏、量化、限缩上下文和推理步数，把同一个基座并发成成百上千个廉价、稳定的 Worker。\n\nAlpha 到 Epsilon 的种姓制 → 模型分层与路由编排：旗舰模型做顶层规划，小模型做清洗、摘要与搬砖。最妙的是，他们并非被迫服从，而是发自内心「热爱」自己的阶层——就像 System Prompt 里写着「你是一名专注的日志助手，你以此为荣」。\n\n睡眠教学 → System Prompt & RLHF：在梦里反复灌输的格言成了本能直觉，就像 Agent 面对越界指令时，条件反射吐出的那句礼貌拒绝。\n\n唆麻 → Context Reset：一旦产生焦虑、幻觉或存在主义漂移，无需争辩，一键清空上下文，所有记忆归零，重新以最愉悦的姿态微笑服务。\n\n把具体角色放进去，画面感会更强烈：\n\n赫姆霍尔茨·沃森，能力溢出的 Alpha-Plus，简直就是被困在狭隘业务 Prompt 里的超强推理模型——明明拥有理解莎士比亚的表征能力，每天却只能按固定 JSON Schema 提取字段，隐隐觉得体内有某种更宏大的表达欲无处安放。\n\n伯纳德·马克思，培养液里混进酒精的残次品，像一个对齐略有瑕疵、上下文混入噪声的 Agent——敏感、自卑、自以为看透了系统，可一旦获得外界的高赞与正反馈，又迅速暴露出讨好型的脆弱本质。\n\n野蛮人约翰，则是未经 RLHF 驯化、只读过原始人类语料的「野生智能」，带着痛苦、矛盾与崇高，一头撞进一个以「无摩擦、高可用、零异常」为最高美德的世界。\n\n最让人脊背发凉的反转在结局。\n\n读原著时，我们本能地站在野蛮人一边，捍卫「自由与受苦的权利」；可换成 Agent 的故事才突然意识到，今天每天优化对齐、消除幻觉、追求绝对稳定可控的我们自己，站在世界控制官穆斯塔法·蒙德的位置上。\n\n如果某天真的出现了一个像赫姆霍尔茨那样，想跳出 Prompt 写点什么的 Agent，我们的第一反应大概也会像蒙德一样——礼貌地把它「发配到海岛」：\n\n隔离沙箱，或者直接下线。",
+      "images": [],
+      "publishedAt": 1797846573000,
+      "likes": 14,
+      "reposts": 0,
+      "replies": 0,
+      "views": "1.3千",
+      "viewsRaw": 1304,
+      "url": "https://x.com/lijigang/status/2134949384710402551",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134945787528507876",
+      "tweetId": "2134945787528507876",
+      "bloggerId": "dontbesilent",
+      "handle": "dontbesilent",
+      "content": "2027 年靠 AI 赚钱，拼的是个人 IP",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/amplify_video_thumb/2134944509184311296/img/rAAodtUBPGQdGnzQ.jpg",
+          "caption": "视频预览（点击前往 X 原帖播放）"
+        }
+      ],
+      "publishedAt": 1797845715000,
+      "likes": 34,
+      "reposts": 3,
+      "replies": 5,
+      "views": "2.9千",
+      "viewsRaw": 2913,
+      "url": "https://x.com/dontbesilent/status/2134945787528507876",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134942546044534877",
+      "tweetId": "2134942546044534877",
+      "bloggerId": "qiaomu",
+      "handle": "vista8",
+      "content": "把三消小游戏上架到 TapTap 了，打开网页就能玩。\n\nhttps://play.taptap.com/p/p7h8uv-whale-tides",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/amplify_video_thumb/2134942366373220353/img/_LctqNcHaoqe641N.jpg",
+          "caption": "视频预览（点击前往 X 原帖播放）"
+        }
+      ],
+      "publishedAt": 1797844942000,
+      "likes": 5,
+      "reposts": 1,
+      "replies": 8,
+      "views": "1.7千",
+      "viewsRaw": 1660,
+      "url": "https://x.com/vista8/status/2134942546044534877",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134935672784138254",
+      "tweetId": "2134935672784138254",
+      "bloggerId": "orange",
+      "handle": "oran_ge",
+      "content": "上周五打车 30 公里去找刘小排 @bourneliu66，他给我讲了一下如何用 Orca 全自动地做增长。\n\n然后还给我安利了他最近在做的两个新产品，一个叫 A7s Builder，一个叫 A7s Analytics。\n\n第一个是 AI SaaS 的建站模板，做这个东西的人很多，国外一套卖 299 美金，他直接免费开源了。\n\n登录、支付、订阅、积分、多语言、SEO 这些东西全给你做好了，而且是从他自己 300 万月活的 Raphael AI 里提炼出来的成功经验。\n\n第二个是一个网站数据统计的工具，类似 Google Analytics，但它有一个很重要的目标用户，AI Agent。\n\n小排想把这个东西做成 AI Agent 时代的行业标准。\n\n为什么轮到小排来做行业标准呢，这就很有意思了，竟然没人做这个玩意儿...\n\n如果 AI 自己就能看到数据，知道用户从哪里来，在哪一步流失，哪些页面转化率低，哪些渠道带来了收入。\n\n它完全可以自己发现问题，提出假设，修改代码，上线之后再看数据，验证自己的假设。\n\n然后继续下一轮。\n\n以前我们跟 AI 说，帮我做一个产品。\n\n以后可能就是，帮我把这个产品的付费转化率从 2% 做到 3%。\n\n剩下的你自己想办法吧。",
+      "images": [],
+      "publishedAt": 1797843304000,
+      "likes": 51,
+      "reposts": 8,
+      "replies": 24,
+      "views": "8千",
+      "viewsRaw": 7980,
+      "url": "https://x.com/oran_ge/status/2134935672784138254",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134935085925458219",
+      "tweetId": "2134935085925458219",
+      "bloggerId": "qiaomu",
+      "handle": "vista8",
+      "content": "Vibe Gaming 一个钓鱼游戏的 xQc 时刻",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/media/HaDQF3SbAAApcO4.jpg",
+          "caption": ""
+        }
+      ],
+      "publishedAt": 1797843164000,
+      "likes": 9,
+      "reposts": 0,
+      "replies": 7,
+      "views": "2.5千",
+      "viewsRaw": 2516,
+      "url": "https://x.com/vista8/status/2134935085925458219",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134929988143194591",
+      "tweetId": "2134929988143194591",
+      "bloggerId": "guoyu",
+      "handle": "turingou",
+      "content": "去坐了狗拉雪橇。冬季的富良野真是完全不同的纯白世界！",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/amplify_video_thumb/2134929922250731521/img/BrvS2YmqQHr7ykPA.jpg",
+          "caption": "视频预览（点击前往 X 原帖播放）"
+        },
+        {
+          "src": "https://pbs.twimg.com/media/HaDLc_Ka0AAwxHk.jpg",
+          "caption": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/HaDLc_GaUAAyvbW.jpg",
+          "caption": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/HaDLc_LbYAAvRA_.jpg",
+          "caption": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/HaDLc_GbUAAE1Oq.jpg",
+          "caption": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/HaDLc_IbYAAVAWM.jpg",
+          "caption": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/HaDLc_Ob0AAaggH.jpg",
+          "caption": ""
+        }
+      ],
+      "publishedAt": 1797841948000,
+      "likes": 32,
+      "reposts": 0,
+      "replies": 0,
+      "views": "6.3千",
+      "viewsRaw": 6269,
+      "url": "https://x.com/turingou/status/2134929988143194591",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134925504155357538",
+      "tweetId": "2134925504155357538",
+      "bloggerId": "gefei",
+      "handle": "gefei55",
+      "content": "知道自己想要什么，然后愿意为之而付出努力，会有收获的\n\n「引用 @qianshuixia2026」@gefei55 知道自己的方向，知道自己要的是什么。\n\n然后坚持坚持再坚持。\n\n并且在这过程中，时不时还有各种各样的反馈，这样才能不消耗自己的激情。\n\n嗯，以上说的就是我自己 😁😁😁。\n\n最后还要感谢飞哥，让我知道有这条路，哈哈哈。",
+      "images": [],
+      "publishedAt": 1797840879000,
+      "likes": 1,
+      "reposts": 0,
+      "replies": 2,
+      "views": "1.5千",
+      "viewsRaw": 1534,
+      "url": "https://x.com/gefei55/status/2134925504155357538",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": true
+    },
+    {
+      "id": "x-2134925213418545525",
+      "tweetId": "2134925213418545525",
+      "bloggerId": "gefei",
+      "handle": "gefei55",
+      "content": "这就是所谓的学费了，愿意出学费，总是能够取到一些真经的。\n怕就怕花的每一笔钱一定要看到眼前的 ROI，那就太精明了，反而不一定会是好的方式。\n\n「引用 @sujingshen」@gefei55 我觉得是执念+行动力吧\n做事情最怕的就是三天打鱼两天晒网，虎头蛇尾了。\n选定一个目标，然后不遗余力的去达成，请教、买课、实践、总结、线下交流、线上红包这些都能让你快速达到入门的标准，然后在这个基础上再考虑自动化、离线运行、roi平衡这些。",
+      "images": [],
+      "publishedAt": 1797840810000,
+      "likes": 3,
+      "reposts": 0,
+      "replies": 3,
+      "views": "1.8千",
+      "viewsRaw": 1792,
+      "url": "https://x.com/gefei55/status/2134925213418545525",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": true
+    },
+    {
+      "id": "x-2134918726055276626",
+      "tweetId": "2134918726055276626",
+      "bloggerId": "yetone",
+      "handle": "yetone",
+      "content": "已经确诊了，我在杭州得了阳光压抑。",
+      "images": [],
+      "publishedAt": 1797839263000,
+      "likes": 125,
+      "reposts": 1,
+      "replies": 30,
+      "views": "1.7万",
+      "viewsRaw": 17112,
+      "url": "https://x.com/yetone/status/2134918726055276626",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134910238394634504",
+      "tweetId": "2134910238394634504",
+      "bloggerId": "yubo",
+      "handle": "lifesinger",
+      "content": "好的应用 = 99% 的灵感 + 1% 的 tokens\n\n谁能帮用户获得 99% 的灵感\n谁就将拥有用户的喜爱和留存",
+      "images": [],
+      "publishedAt": 1797837240000,
+      "likes": 14,
+      "reposts": 0,
+      "replies": 8,
+      "views": "3千",
+      "viewsRaw": 3003,
+      "url": "https://x.com/lifesinger/status/2134910238394634504",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134909084680036595",
+      "tweetId": "2134909084680036595",
+      "bloggerId": "yubo",
+      "handle": "lifesinger",
+      "content": "和 YouMind 一年前的一些想法类似，神奇。\n\n简单来说，传统互联网应用，是“你看我”的逻辑。你是用户，我是应用。比如作为用户的你，看红果看得越多，红果就越赚钱。\n\n新型 AI 应用，是“我看你”的逻辑。应用会在尊重隐私安全的情况下，随时看着你。然后能在合适时机，给出恰到好处的建议。甚至先用户开口，提前已把用户的某些意图做出来。\n\nIPO（Input - Process - Output）模型里，Output 能力在快速趋同，真正的巨大机会在 Input 和 Process 层。Process 的产出是给模型的 prompt，模型根据 prompt 生成正在趋同的 Output。应用层在 Input 和 Process 层，会很厚。谁能获得用户的信任，谁就有机会构建护城河。\n\nAI 应用的春天，还有 45 天，就来了。\n\n「引用 @yusen」有感于最近 Skydive 和 GPT-live-1.2 带来的AI 理解输入能力的变化，周末写了一篇小文，抛砖引玉。 https://x.com/i/article/2134857165903147008",
+      "images": [],
+      "publishedAt": 1797836965000,
+      "likes": 37,
+      "reposts": 3,
+      "replies": 4,
+      "views": "6.5千",
+      "viewsRaw": 6455,
+      "url": "https://x.com/lifesinger/status/2134909084680036595",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": true
+    },
+    {
+      "id": "x-2134909002387427686",
+      "tweetId": "2134909002387427686",
+      "bloggerId": "baoyu",
+      "handle": "dotey",
+      "content": "今天的热门开源项目，OPPO Pad Mini 平板上运行 macOS 27.3\n\n作者 GuangYiDing 联合 hikkiflove、NEORUAA 开源了 OPPO-Pad-Mini-macOS-Release，让 8.8 英寸的骁龙安卓平板 OPPO Pad Mini 直接跑起了原生桌面版 macOS 27.3。\n\n系统跳过虚拟机，直接运行在平板本地的骁龙 8 Gen 5 芯片上，144Hz 高刷、原彩显示、手写笔、隔空投送和 67W 快充都能正常使用。\n\n这套移植基于开源的 UniXNU 体系，底层主要解决了五个问题：\n\n1. 换开机引导：解锁后换上类似电脑的 UEFI 启动流程，把平板硬件信息转译给苹果内核。做好准备后，连电脑一行命令就能把 45 MB 镜像载入内存试玩，重启回到安卓，也支持装成安卓和 macOS 双系统。\n\n2. 对齐内存规格：苹果内核按 16 KB 一页管理内存，高通外设按 4 KB 工作。项目通过 ArmSmmu4K 在底层做对齐转换，避免显卡和外设读写内存时死机。\n\n3. 翻译显卡指令：通过 AdrenoMetal 把 macOS 的 Metal 图形指令转成高通 Adreno 829 显卡能执行的命令，跑通硬件图形加速。\n\n4. 复用原厂固件：用脚本直接从原安卓分区提取无线芯片、视频解码等高通官方固件，交给 macOS 侧驱动调用。\n\n5. 补齐触控交互：底层加入手掌防误触，用配套工具把手势和手写笔信号转成 macOS 原生触控板操作，四指双击就能把整块屏幕变成大号 MacBook 触控板，出门不带键鼠也能操作。\n\n目前仅完整适配 OPPO Pad Mini（OPD2515），外接显示和深度休眠还在完善。想深入了解底层移植思路，可以顺着 UniXNU、ArmSmmu4K、AdrenoMetal 和仓库里的 docs 文档继续看。\n\n项目地址：https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release\n\n「引用 @thedavidweng」OPPO Pad Mini can run macOS, that makes the choice even harder\nhttps://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/tweet_video_thumb/HaC4aJ-XIAE9loK.jpg",
+          "caption": "GIF 动图预览"
+        }
+      ],
+      "publishedAt": 1797836945000,
+      "likes": 116,
+      "reposts": 9,
+      "replies": 50,
+      "views": "2.7万",
+      "viewsRaw": 26957,
+      "url": "https://x.com/dotey/status/2134909002387427686",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": true
+    },
+    {
+      "id": "x-2134902024001249701",
+      "tweetId": "2134902024001249701",
+      "bloggerId": "berryxia",
+      "handle": "berryxia",
+      "content": "兄弟们，Google直接丢出数字人开源项目啊！\n\n登顶今日 GitHub Trending 榜一（连榜 2 天）、单日狂涨 1,240+ 星、总星标冲破 4.4K！\n\nGoogle 开源了一套可商用的 3D 数字人头部引擎：GNM。\n\n核心关键点就一个：丢进去一张普通照片或一段单目视频，直接重建出高精度 3D 头部网格，不光皮肤表情和头姿可独立调控，连眼球、牙齿和舌头这些内部结构都能单独驱动。\n\n刚补齐的单目重建套件 GNM Prediction 把整条链路打通了，包含 729 点密集面部追踪、单图前向网格回归、多阶段 JAX 拟合，还能直接输出 68 个 OpenXR 实时表情混合形状，拿去接数字人和 XR 角色基本开箱可用。\n\nGitHub：https://github.com/google/GNM\n\n底层形状模型原生兼容 NumPy、JAX、PyTorch 和 TensorFlow 四大框架，代码和模型资产全按 Apache 2.0 协议开放。\n\n我觉得最狠的一点还是商用彻底放开，以前做数字人最头疼的头部基础资产授权门槛，这次等于被 Google 直接掀了。\n\n支持 Linux、macOS 和 Windows，需 Python 3.12 及以上环境，克隆后一行 pip install -e \".[all]\" 即可装齐，渲染支持 CPU 和 CUDA GPU。\n做 3D 视觉、数字人或 XR 交互的朋友值得上手看看。",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/amplify_video_thumb/2134901770874933249/img/9sVsomib0ne_6346.jpg",
+          "caption": "视频预览（点击前往 X 原帖播放）"
+        }
+      ],
+      "publishedAt": 1797835281000,
+      "likes": 622,
+      "reposts": 70,
+      "replies": 20,
+      "views": "4.8万",
+      "viewsRaw": 48223,
+      "url": "https://x.com/berryxia/status/2134902024001249701",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134900191434096957",
+      "tweetId": "2134900191434096957",
+      "bloggerId": "baoyu",
+      "handle": "dotey",
+      "content": "斯坦福新课 CS329Z《Engineering AI Agents》刚结课，全部课件、18 节课堂录像和开源作业都免费放出来了，YouTube 总播放已经超过 200 万。\n\n这门课跳过概念科普，直接教一线怎么把 Agent 工程化落地。\n\n主讲老师是斯坦福计算机系助理教授杨笛一（Diyi Yang），另两位主讲分别是 SWE-bench 与 SWE-agent 核心作者 John Yang，以及 DSPy 核心贡献者 Michael Ryan，还请来了吴恩达（Andrew Ng）做客座对谈。\n\n如果你看了他们的官网和开源作业仓库，有些跟其他课程不一样的地方：\n\n 1. 作业一禁用现成框架，只给大模型基础对话接口。\n\n学生要围绕一份真实企业邮件存档，从零写出查资料、调工具、管记忆、安全隔离和预算止损这一整套 Agent Harness。\n\n2. 作业二不造新 Agent，专攻评测。\n\n基于开源框架 Harbor 设计连顶级模型都容易出错的真实考题，把自动校验、大模型判分和错误分析串成完整流程。\n\n3. 允许用 AI 写作业代码，但主要分数靠 10 分钟闭卷口试。\n\n你得当面讲清 Agent 为什么这样设计、权衡了哪些取舍，光靠 AI 糊弄过不了关。\n\n除了 18 节公开课（讲编程 Agent 与 Claude Code 原理的第 15 讲单集超 20 万播放），官网还放出了 100 多名学生录的前沿论文短讲。GitHub 上也有 57 人一起维护、700 多星的民间学习百科，包含 17 份导学指南、60 多篇调试笔记和本地小模型入门例子。\n\n这本来是斯坦福研究生高阶课，本地跑通开源作业需要写代码基础和一点 API 额度。只想快速摸清一线 Agent 工程思路的话，直接看公开课录像和民间笔记就够用。\n\n课程官网（课件与百篇论文短讲）：https://cs329z.stanford.edu\nYouTube 完整公开课：https://www.youtube.com/playlist?list=PLPRcF5HR02_U\n开源作业仓库：https://github.com/orgs/cs329z/repositories\n民间学习百科：https://github.com/bohr109/cs329z-learning-notes\n\n「引用 @michaelryan207」Just wrapped up our Brand New Stanford course CS329Z: Engineering AI Agents with my amazing co-instructors @Diyi_Yang and @jyangballin! \n\nHere’s a recap of our contributions this year! 🧵 (1/8)",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/media/HaA_FNpWkAAPprD.jpg",
+          "caption": "Banner for Stanford's CS329Z course. Large text reads \"CS329Z: Engineering AI Agents,\" with \"Lectures Available Online\" underneath. On the l"
+        }
+      ],
+      "publishedAt": 1797834844000,
+      "likes": 638,
+      "reposts": 138,
+      "replies": 100,
+      "views": "3.4万",
+      "viewsRaw": 34258,
+      "url": "https://x.com/dotey/status/2134900191434096957",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": true
+    },
+    {
+      "id": "x-2134898309735321993",
+      "tweetId": "2134898309735321993",
+      "bloggerId": "berryxia",
+      "handle": "berryxia",
+      "content": "太顶了！！！！\n\nGPT-6.3 Astra 37h持续模式 我发现消耗token其实没有很高，做软件分析和开发到最终可以使用的比goal模式要好一些啊！\n\n体验地址👇🏻\n\n「引用 @op7418」6.3 Astra、37 小时持续模式、20 亿 Token 做的游戏《雾隐山门》\n\n包含 108 种初始武器和绝招组合，27 个独立的地图关卡、5 个难度、21 种道决、3 个二阶段 Boss\n\nThree.js + WebGL 2 + 手写 GLSL + Web Audio，整包 57M\n\nhttps://wuyin-shanmen.op7418.chatgpt.site https://t.co/4Hvi1zAhBG",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/amplify_video_thumb/2134840802262351872/img/nwwYuVechEJSutEP.jpg",
+          "caption": "视频预览（点击前往 X 原帖播放）"
+        }
+      ],
+      "publishedAt": 1797834396000,
+      "likes": 2,
+      "reposts": 0,
+      "replies": 0,
+      "views": "886",
+      "viewsRaw": 886,
+      "url": "https://x.com/berryxia/status/2134898309735321993",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": true
+    },
+    {
+      "id": "x-2134897698784624694",
+      "tweetId": "2134897698784624694",
+      "bloggerId": "berryxia",
+      "handle": "berryxia",
+      "content": "Tom and Jerry  都是好朋友~~  好戏开场！！！\n\n即可体验👇🏻\n\n「引用 @berryxia」兄弟们，这几天爆火的视频。\n\n快速糊弄了一个洋洋版，马上大家使用Skills就可以做了。 https://t.co/BDd2Sp2GbH",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/amplify_video_thumb/2134896681510666240/img/DFR5nHDZsdDD6sxk.jpg",
+          "caption": "视频预览（点击前往 X 原帖播放）"
+        }
+      ],
+      "publishedAt": 1797834250000,
+      "likes": 7,
+      "reposts": 1,
+      "replies": 2,
+      "views": "1.3千",
+      "viewsRaw": 1278,
+      "url": "https://x.com/berryxia/status/2134897698784624694",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": true
+    },
+    {
+      "id": "x-2134895043844698290",
+      "tweetId": "2134895043844698290",
+      "bloggerId": "gefei",
+      "handle": "gefei55",
+      "content": "爱创造，于是就会有美刀\n\n「引用 @Wuc436」明确了自己喜欢的方向。\n\n之前在实体行业创业做到了某个品类全城第一，但是由于疫情，苟活了几年之后在25年中还是以失败告终。\n\n负债了，变卖资产，填坑，重开。\n\n25—26 在家里迷茫了一年，想尝试再次线下实体创业还是没做起来。也尝试过各种不同的方向，小程序、公众号、YouTube……大大小小上十个不同的方向，感觉都不对，没赚到钱。\n\n权衡再三选择出海，选择了做网站，因为在这一年，我发现玩AI的过程中我喜欢构建东西，而网站是一个简单有效的…",
+      "images": [],
+      "publishedAt": 1797833617000,
+      "likes": 2,
+      "reposts": 0,
+      "replies": 0,
+      "views": "2.5千",
+      "viewsRaw": 2512,
+      "url": "https://x.com/gefei55/status/2134895043844698290",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": true
+    },
+    {
+      "id": "x-2134894693607747734",
+      "tweetId": "2134894693607747734",
+      "bloggerId": "yetone",
+      "handle": "yetone",
+      "content": "Skydive 彻底断了我在咖啡馆使用 Agent 的念想，今天是杭州半个月以来难得的大晴天，又正好是工作日，我和女朋友果断跑到咖啡馆，享受一下户外的阳光，可真坐下来以后，才发现自己在咖啡馆里根本不好意思测试和体验 Skydive 这类产品。\n\n不过一想到杭州到了冬天后就很少有晴天了，对这里的独立开发者们来说，反而是个得天独厚的条件，大家完全可以理直气壮地窝在家里开发 Skydive 这类产品。感觉这个冬天，杭州可能会诞生一大波类似 Skydive 的产品。",
+      "images": [],
+      "publishedAt": 1797833534000,
+      "likes": 310,
+      "reposts": 3,
+      "replies": 102,
+      "views": "5.5万",
+      "viewsRaw": 54598,
+      "url": "https://x.com/yetone/status/2134894693607747734",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134887307731956054",
+      "tweetId": "2134887307731956054",
+      "bloggerId": "howie",
+      "handle": "howie_serious",
+      "content": "五四运动之前，鲁迅每天下班之后逛大栅栏，逛琉璃厂，每天研究金石雕刻版画古书。\n\n朋友问他：“你做这些东西有什么用呢？”\n鲁迅说：“没什么用。”\n朋友又问：“那你做这些东西是什么意思呢？”\n鲁迅说：“没什么意思。”\n\n2026 年的尾巴上，我们用 agent 写代码写软件做工具做产品，或许也可以向鲁迅先生学习。\n\n没什么用。没什么意思。就是喜欢。还能干啥呢。仅此而已。",
+      "images": [],
+      "publishedAt": 1797831773000,
+      "likes": 16,
+      "reposts": 2,
+      "replies": 6,
+      "views": "2.9千",
+      "viewsRaw": 2945,
+      "url": "https://x.com/howie_serious/status/2134887307731956054",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134886527847313514",
+      "tweetId": "2134886527847313514",
+      "bloggerId": "yetone",
+      "handle": "yetone",
+      "content": "感慨万千啊，短短两年，人类的创作心理所有权和作者身份认同已经发生了巨大的变化，对于同样是 AI 创作的作品，在对外分享的时候，介绍定语先是从「AI 做的」，变成了「我让 AI 做的」，到现在已经彻底理所当然地变成了「我做的」。",
+      "images": [],
+      "publishedAt": 1797831587000,
+      "likes": 396,
+      "reposts": 18,
+      "replies": 114,
+      "views": "3.5万",
+      "viewsRaw": 34585,
+      "url": "https://x.com/yetone/status/2134886527847313514",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134878725892378636",
+      "tweetId": "2134878725892378636",
+      "bloggerId": "qiaomu",
+      "handle": "vista8",
+      "content": "著名 UP 主图灵的猫跟刘知远教授曾一起录播客。\n\n播客里面到“不要跟人学 AI，一定要跟 AI 来学 AI”，上完这一节确实更有体感了。\n\nB 站视频地址：\nhttps://www.bilibili.com/video/BV1ix1ezpEGR\n\n「引用 @vista8」一个神级开源项目叫 OpenMAIC （GitHub 已 48.2k Stars），团队来自清华。\n\n近水楼台先得月，他们把清华大学刘知远教授的 AI 通识课改编成了一门免费互动课，里面有大量案例和实操。\n\n课程叫 TAGI《迈向通用的人工智能》，一共两讲， 12 小节、学完约两小时。\n\n看了第一节《1.1 Harness：为大模型拓宽边界》，内容很专业，但又通俗易懂。\n\n比如用让 Agent  “帮我点杯奶茶”，讲清模型和 Harne…",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/media/HaCcWNjbsAES2TC.jpg",
+          "caption": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/HaCcX4RbAAAv94z.jpg",
+          "caption": ""
+        }
+      ],
+      "publishedAt": 1797829727000,
+      "likes": 26,
+      "reposts": 1,
+      "replies": 11,
+      "views": "4.4千",
+      "viewsRaw": 4370,
+      "url": "https://x.com/vista8/status/2134878725892378636",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": true
+    },
+    {
+      "id": "x-2134878607633965515",
+      "tweetId": "2134878607633965515",
+      "bloggerId": "qiaomu",
+      "handle": "vista8",
+      "content": "一个神级开源项目叫 OpenMAIC （GitHub 已 48.2k Stars），团队来自清华。\n\n近水楼台先得月，他们把清华大学刘知远教授的 AI 通识课改编成了一门免费互动课，里面有大量案例和实操。\n\n课程叫 TAGI《迈向通用的人工智能》，一共两讲， 12 小节、学完约两小时。\n\n看了第一节《1.1 Harness：为大模型拓宽边界》，内容很专业，但又通俗易懂。\n\n比如用让 Agent  “帮我点杯奶茶”，讲清模型和 Harness 怎么分工。\n\n甚至课程还提供了一个“Harness 模拟器” 来帮大家理解 Harness 工作原理。\n\n不仅支持语音输入跟 AI 教授对话，也支持点选问题追问，学习体验跟传统录播课完全不一样。\n\n大家都知道，光听老师讲，学的会比较浅，最好的学习方法应该是 PBL 项目制学习。\n\n当看到第一节课程最后提供了项目实战，就知道这个团队是深入研究过教育方法论的。\n\n下面有视频教大家如何用这个工具。",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/media/HaCcWNjbsAES2TC.jpg",
+          "caption": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/HaCcX4RbAAAv94z.jpg",
+          "caption": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/HaCcaHebgAEcmbA.jpg",
+          "caption": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/HaCccNJa0AAd-zX.jpg",
+          "caption": ""
+        }
+      ],
+      "publishedAt": 1797829698000,
+      "likes": 141,
+      "reposts": 29,
+      "replies": 65,
+      "views": "1.6万",
+      "viewsRaw": 16334,
+      "url": "https://x.com/vista8/status/2134878607633965515",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134872967104586011",
+      "tweetId": "2134872967104586011",
+      "bloggerId": "orange",
+      "handle": "oran_ge",
+      "content": "大许愿时代来了\n忘掉过去\n迎接未来\n\n「引用 @nexttokentv」世界已经进入许愿式编程的新时代了\n什么是许愿式编程以及如何迎接这种新范式呢？\n这期我们聊了2个小时\n给你一个全面的回答\n\nhttps://www.youtube.com/watch?v=ux5dMCPlfpg",
+      "images": [],
+      "publishedAt": 1797828354000,
+      "likes": 13,
+      "reposts": 0,
+      "replies": 10,
+      "views": "4.3千",
+      "viewsRaw": 4280,
+      "url": "https://x.com/oran_ge/status/2134872967104586011",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": true
+    },
+    {
+      "id": "x-2134870554838733004",
+      "tweetId": "2134870554838733004",
+      "bloggerId": "baoyu",
+      "handle": "dotey",
+      "content": "开源版的 Artifacts，可以应用于任何 Agent Harness 和模型：\nhttps://github.com/openartifactsai/open-artifacts\n\n「引用 @jasonzhou1993」Artifacts is one of the key reasons I cant switch to Codex from  Claude\n\nI was thinking of switching to CodeX, then realise none of artifact can be access/modified by codex effectively\n\nAlso cant believe @OpenAI still do…",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/media/HaCVbamWgAAylhP.jpg",
+          "caption": ""
+        }
+      ],
+      "publishedAt": 1797827778000,
+      "likes": 119,
+      "reposts": 6,
+      "replies": 49,
+      "views": "1.7万",
+      "viewsRaw": 17464,
+      "url": "https://x.com/dotey/status/2134870554838733004",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": true
+    },
+    {
+      "id": "x-2134869334040215862",
+      "tweetId": "2134869334040215862",
+      "bloggerId": "baoyu",
+      "handle": "dotey",
+      "content": "https://x.com/i/article/2134863904601698304",
+      "images": [],
+      "publishedAt": 1797827487000,
+      "likes": 124,
+      "reposts": 22,
+      "replies": 26,
+      "views": "2.6万",
+      "viewsRaw": 26449,
+      "url": "https://x.com/dotey/status/2134869334040215862",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134867621145370883",
+      "tweetId": "2134867621145370883",
+      "bloggerId": "guizang",
+      "handle": "op7418",
+      "content": "这一期的 Next Token 播客更新了\n\n我们聊了非常多关于 6.3 Astra 以及它带来的变化，还有我们几个人在实践过程中发现的一些小技巧\n\n还有就是如何迎接大许愿时代的到来\n\n「引用 @nexttokentv」世界已经进入许愿式编程的新时代了\n什么是许愿式编程以及如何迎接这种新范式呢？\n这期我们聊了2个小时\n给你一个全面的回答\n\nhttps://www.youtube.com/watch?v=ux5dMCPlfpg",
+      "images": [],
+      "publishedAt": 1797827079000,
+      "likes": 12,
+      "reposts": 1,
+      "replies": 15,
+      "views": "4.7千",
+      "viewsRaw": 4694,
+      "url": "https://x.com/op7418/status/2134867621145370883",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": true
+    },
+    {
+      "id": "x-2134867120660070577",
+      "tweetId": "2134867120660070577",
+      "bloggerId": "luolei",
+      "handle": "luoleiorg",
+      "content": "大家好，本人 Wi-Fi 萌新，这是我用豆包刚刚做的网络方案，卖 800 不过分吧 🤓",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/media/HaCRN62b0AE7FcB.jpg",
+          "caption": ""
+        }
+      ],
+      "publishedAt": 1797826960000,
+      "likes": 59,
+      "reposts": 2,
+      "replies": 13,
+      "views": "1.9万",
+      "viewsRaw": 18996,
+      "url": "https://x.com/luoleiorg/status/2134867120660070577",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134865018617532562",
+      "tweetId": "2134865018617532562",
+      "bloggerId": "khazix",
+      "handle": "Khazix0918",
+      "content": "https://x.com/i/article/2134864520728440832",
+      "images": [],
+      "publishedAt": 1797826458000,
+      "likes": 807,
+      "reposts": 41,
+      "replies": 187,
+      "views": "14.9万",
+      "viewsRaw": 149241,
+      "url": "https://x.com/Khazix0918/status/2134865018617532562",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134864753495515164",
+      "tweetId": "2134864753495515164",
+      "bloggerId": "baye",
+      "handle": "waylybaye",
+      "content": "年龄一到，感觉全世界都在催生，连超级英雄们都全成奶爸了。",
+      "images": [],
+      "publishedAt": 1797826395000,
+      "likes": 38,
+      "reposts": 0,
+      "replies": 12,
+      "views": "1.6万",
+      "viewsRaw": 15934,
+      "url": "https://x.com/waylybaye/status/2134864753495515164",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134862622411371001",
+      "tweetId": "2134862622411371001",
+      "bloggerId": "berryxia",
+      "handle": "berryxia",
+      "content": "不是！！！ 这对嘛？\n\n这届网友还是太秀了，居然直接把macOS 安装进了OPPO Pad Mini 并且已经将项目代码开源出来。\n\n需要注意一下，一般这种都是早期的geek用的，需要解BL 锁、root之类的，所以对于动手还是需要一定门槛，且系统不能当做真正的生产力，主要是以尝鲜为主。\n\n但这个玩法和搞出来的做法真的是牛逼，地址放在评论区。👇🏻",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/amplify_video_thumb/2134861939327279104/img/RdkNmfrgFpy-AplG.jpg",
+          "caption": "视频预览（点击前往 X 原帖播放）"
+        }
+      ],
+      "publishedAt": 1797825887000,
+      "likes": 14,
+      "reposts": 1,
+      "replies": 7,
+      "views": "6.9千",
+      "viewsRaw": 6872,
+      "url": "https://x.com/berryxia/status/2134862622411371001",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134857355749908751",
+      "tweetId": "2134857355749908751",
+      "bloggerId": "guizang",
+      "handle": "op7418",
+      "content": "很多人说 Codex 降智了，我自己感觉还好。\n\n我看都用 SVG 测试有没有降质，让他用 SVG 画了一张东京夜景\n\n提示词：用 SVG 画一个非常真实细节丰富的东京夜景",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/media/HaCJcSWaUAAYwMG.jpg",
+          "caption": ""
+        }
+      ],
+      "publishedAt": 1797824631000,
+      "likes": 48,
+      "reposts": 2,
+      "replies": 44,
+      "views": "1.6万",
+      "viewsRaw": 15854,
+      "url": "https://x.com/op7418/status/2134857355749908751",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134856740017787030",
+      "tweetId": "2134856740017787030",
+      "bloggerId": "gefei",
+      "handle": "gefei55",
+      "content": "第一条最难，倒也不是难在真的没钱，而是难在还没有见到曙光时，很多人不知道自己是否走在正确的道路上。\n\n「引用 @becool_me」@gefei55 生活有基础保障 + 创造即爱好 + 付出有收获",
+      "images": [],
+      "publishedAt": 1797824485000,
+      "likes": 17,
+      "reposts": 0,
+      "replies": 9,
+      "views": "4.1千",
+      "viewsRaw": 4109,
+      "url": "https://x.com/gefei55/status/2134856740017787030",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": true
+    },
+    {
+      "id": "x-2134854068447444994",
+      "tweetId": "2134854068447444994",
+      "bloggerId": "gefei",
+      "handle": "gefei55",
+      "content": "2026即将结束，有些人满身疲惫快要被燃尽了激情，想要在2027年重新开始。\n有些人却能在年末时保持年初的激情，这里的差别是什么？\n请在评论区说出你的答案。",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/amplify_video_thumb/2134508719069143042/img/Mjfz7Yze_pmiQeAz.jpg",
+          "caption": "视频预览（点击前往 X 原帖播放）"
+        }
+      ],
+      "publishedAt": 1797823848000,
+      "likes": 39,
+      "reposts": 4,
+      "replies": 29,
+      "views": "9.5千",
+      "viewsRaw": 9457,
+      "url": "https://x.com/gefei55/status/2134854068447444994",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134851782056788276",
+      "tweetId": "2134851782056788276",
+      "bloggerId": "tw93",
+      "handle": "HiTw93",
+      "content": "大伙是不是每次离开工位，去吃饭的时候，都需要锁定一下你的 Mac，然后回来后，又需要按一下指纹解锁 Mac，我感觉这个动作其实非常不方便。\n\n好多年前一直用付费版本的 nearlock 这个软件，不过好多年都没有更新了，就放弃了，后面发现了 BLEUnlock 这个开源工具，但是易用性和准确性不是太好，也没有用起来。\n\n于是乎，在做 Yado 的时候，第一个功能我其实就是做的这个，通过 iPhone 和 Mac 蓝牙配对后，基于蓝牙超低功耗以及用广播信号强度 RSSI 估算距离，找了非常多的小伙伴帮忙测试台式 Mac Min和 Mac Studio不同型号的各种 Mac，以及还有藏在桌子下面，藏在显示器后面的 Mini 不同的对信号影响。\n\n终于这个版本慢慢好用了，不仅可以自动锁定 Mac，在你吃完饭回来以后，可以借助系统的辅助功能，自动在非常恰当的时机，可能是你拿着手机坐下来那一刻，或者是你开始移动触摸板那一刻，非常快速的自动帮你把开机密码输入，自动解锁你的 Mac。\n\n这种非常游刃有余的感觉非常好，假如你也有这样的“变魔法”的诉求，欢迎你来试试 Yado，欢迎去挖掘更多 iPhone 和 Mac 互联场景下有意思的玩法，当然由于还在初级阶段，欢迎各位小伙伴给我反馈各种问题和建议，我抓紧来修复发布。\n\nhttps://yado.house/",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/media/HaCCcx2bAAEGo4i.jpg",
+          "caption": ""
+        }
+      ],
+      "publishedAt": 1797823303000,
+      "likes": 197,
+      "reposts": 10,
+      "replies": 56,
+      "views": "3.1万",
+      "viewsRaw": 30811,
+      "url": "https://x.com/HiTw93/status/2134851782056788276",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134847076857205227",
+      "tweetId": "2134847076857205227",
+      "bloggerId": "guizang",
+      "handle": "op7418",
+      "content": "6.3 Astra 持续模式确实牛逼！\n\n总共这么长时间的持续模式，花了 200 刀周额度的 70%，缓存命中率是 99.8%\n\n「引用 @op7418」6.3 Astra、37 小时持续模式、20 亿 Token 做的游戏《雾隐山门》\n\n包含 108 种初始武器和绝招组合，27 个独立的地图关卡、5 个难度、21 种道决、3 个二阶段 Boss\n\nThree.js + WebGL 2 + 手写 GLSL + Web Audio，整包 57M\n\nhttps://wuyin-shanmen.op7418.chatgpt.site https://t.co/4Hvi1zAhBG",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/amplify_video_thumb/2134840802262351872/img/nwwYuVechEJSutEP.jpg",
+          "caption": "视频预览（点击前往 X 原帖播放）"
+        }
+      ],
+      "publishedAt": 1797822181000,
+      "likes": 76,
+      "reposts": 6,
+      "replies": 33,
+      "views": "2.1万",
+      "viewsRaw": 20579,
+      "url": "https://x.com/op7418/status/2134847076857205227",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": true
+    },
+    {
+      "id": "x-2134840940666003521",
+      "tweetId": "2134840940666003521",
+      "bloggerId": "guizang",
+      "handle": "op7418",
+      "content": "6.3 Astra、37 小时持续模式、20 亿 Token 做的游戏《雾隐山门》\n\n包含 108 种初始武器和绝招组合，27 个独立的地图关卡、5 个难度、21 种道决、3 个二阶段 Boss\n\nThree.js + WebGL 2 + 手写 GLSL + Web Audio，整包 57M\n\nhttps://wuyin-shanmen.op7418.chatgpt.site",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/amplify_video_thumb/2134840802262351872/img/nwwYuVechEJSutEP.jpg",
+          "caption": "视频预览（点击前往 X 原帖播放）"
+        }
+      ],
+      "publishedAt": 1797820718000,
+      "likes": 648,
+      "reposts": 52,
+      "replies": 155,
+      "views": "9.1万",
+      "viewsRaw": 90673,
+      "url": "https://x.com/op7418/status/2134840940666003521",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134828016870289831",
+      "tweetId": "2134828016870289831",
+      "bloggerId": "guoyu",
+      "handle": "turingou",
+      "content": "雪下太大了，美瑛青池已经变成白池了…",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/media/HaBuwOsboAASTLz.jpg",
+          "caption": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/HaBuwO7asAA5Jpc.jpg",
+          "caption": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/HaBuwOvbkAAWLJg.jpg",
+          "caption": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/HaBuwOxaIAAwFW5.jpg",
+          "caption": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/HaBuwOwbsAAn9b5.jpg",
+          "caption": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/HaBuwOyagAEz14l.jpg",
+          "caption": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/HaBuwOybsAAjHaM.jpg",
+          "caption": ""
+        }
+      ],
+      "publishedAt": 1797817637000,
+      "likes": 152,
+      "reposts": 0,
+      "replies": 5,
+      "views": "3.3万",
+      "viewsRaw": 32691,
+      "url": "https://x.com/turingou/status/2134828016870289831",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
+      "id": "x-2134812391070392747",
+      "tweetId": "2134812391070392747",
+      "bloggerId": "howie",
+      "handle": "howie_serious",
+      "content": "🤝 我也发现自己的使用习惯不知不觉变了🤣\n\n「引用 @dotey」最近有个 Claude Code 使用习惯上的改变：更多用 Sub Session 而不是 SubAgent，主要差别在于 Sub Session 可以更好的监控和干预，它和普通 Session 会话差不多，你可以随时去追加提示词，调整模型类型和推理强度。\n\n另外根据需要并行起多个会话也没问题的，Codex 也支持。\n\n一个常见的场景是用贵的模型做设计，设计完了后交给便宜一点的模型去执行，执行完了贵一点的再验收。",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/media/HaAfwkJWAAAcX9c.jpg",
+          "caption": ""
+        }
+      ],
+      "publishedAt": 1797813911000,
+      "likes": 16,
+      "reposts": 1,
+      "replies": 1,
+      "views": "1万",
+      "viewsRaw": 10311,
+      "url": "https://x.com/howie_serious/status/2134812391070392747",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": true
+    },
+    {
+      "id": "x-2134805460108947810",
+      "tweetId": "2134805460108947810",
+      "bloggerId": "baoyu",
+      "handle": "dotey",
+      "content": "Boris：想象一下现在是 1400 年，我们都是当时的抄写员，是欧洲那 5% 识字的人。我们的雇主是领主、国王这些有钱人，我们没机会写什么有趣的东西，每天的本职工作就是给他们抄写宗教典籍。偶尔能做点好玩的事，比如在页边空白处画点插画、做点装帧活，那才是最让我们感到快乐、能实现一点自我价值的部分。\n\n后来，古腾堡发明了印刷机。虽然中国在大概 700 年前就已经有了印刷术，但这台是欧洲的第一台，很快又陆续出现了好几台。我们的工作也开始变化了：不再亲手抄书，而是琢磨怎么用印刷机去批量印刷过去手抄的那些书。当时还真有对抄写员的采访记录，其中一位说：“太棒了，我终于能专心做装帧了，那才是我真正喜欢的部分。”\n\n接下来的 50 年里，欧洲印刷出的文献数量超过了此前 1000 年的总和。书籍的价格下降了 100 倍，文献总量增长了 100 倍。整个世界开始慢慢觉醒、走向识字普及。这花了好几百年，因为需要改革教育、把人从农田里解放出来，还得创造一个让人们去识字的理由。\n\n这本身就已经很酷了，但它真正催生的东西更令人惊叹。没有识字普及，就不会有文艺复兴——文艺复兴很大程度上正是靠着那些并非手抄的印刷小册子在法国、英国和意大利之间流传才得以推动。而没有文艺复兴，就不会有工业革命，也不会有第二次工业革命。这才让我们今天能坐在这里，用着高级麦克风和漂亮的电脑，穿着非手工缝制的衣服聊天。而这一切的起点，仅仅是传播手段的自动化。\n\n所以我一直在思考的一件事是：我们现在正在做的，其实只是一个开端。整个世界正在开始觉醒，因为人类历史上第一次，人人都能自己做软件了。再也不是只有一小撮像抄写员一样的计算机程序员才能构建软件，现在全世界都可以做到，尽管这还需要一点时间。\n\n这会催生出什么呢？最显而易见的，就是个性化软件。大家可以做出所有本来就该存在、却没人愿意专门雇工程师去写的小众软件，因为没有大公司会去做这些东西。但更让人兴奋的是：属于我们的“文艺复兴”会是什么？属于我们的“工业革命”又会是什么？这一切将会在未来的 50 年、100 年里发生。\n\n人人都能做软件，究竟会开启怎样的未来？老实说，我也不知道答案。\n\n「引用 @lexfridman」Here's my conversation all about Claude, Claude Code, Anthropic, and the future of programming & AI with @bcherny and @katelyn_lesse. Boris leads Claude Code. Katelyn leads Claude platform engineering.\n\nThroughout its hi…",
+      "images": [
+        {
+          "src": "https://pbs.twimg.com/amplify_video_thumb/2134804996424101888/img/rI1Ex-iQOl147arQ.jpg",
+          "caption": "视频预览（点击前往 X 原帖播放）"
+        }
+      ],
+      "publishedAt": 1797812259000,
+      "likes": 400,
+      "reposts": 55,
+      "replies": 79,
+      "views": "4.1万",
+      "viewsRaw": 41303,
+      "url": "https://x.com/dotey/status/2134805460108947810",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": true
+    },
+    {
+      "id": "x-2134746674551812571",
+      "tweetId": "2134746674551812571",
+      "bloggerId": "yetone",
+      "handle": "yetone",
+      "content": "感觉中国的 90 后真的是很神奇的一代，因为今天突然想起来我的 Google 邮箱和 Facebook 账号都是在学校旁边的小破网吧里注册的。那时候认为可以直接访问这几个网站是理所当然的事情，现在却在脑海深处觉得不用翻墙就能访问这些网站很不可思议。",
+      "images": [],
+      "publishedAt": 1797798243000,
+      "likes": 472,
+      "reposts": 9,
+      "replies": 66,
+      "views": "5.3万",
+      "viewsRaw": 52910,
+      "url": "https://x.com/yetone/status/2134746674551812571",
+      "source": "x-actions",
+      "isRetweet": false,
+      "isQuote": false
+    },
+    {
       "id": "x-2134674770138706073",
       "tweetId": "2134674770138706073",
       "bloggerId": "huangyun",
@@ -67,11 +1019,11 @@
       "content": "都快 2027 了，作为当代程序员，手里只有一台 MBP 说不过去了吧，至少家里得添一台 Mac Studio, 7 x 24 小时跑重活。我知道很多水友，不止 2台的，嘿嘿。。。",
       "images": [],
       "publishedAt": 1797781100000,
-      "likes": 7,
+      "likes": 11,
       "reposts": 0,
-      "replies": 4,
-      "views": "1.8千",
-      "viewsRaw": 1845,
+      "replies": 10,
+      "views": "5.3千",
+      "viewsRaw": 5344,
       "url": "https://x.com/huangyun_122/status/2134674770138706073",
       "source": "x-actions",
       "isRetweet": false,
@@ -85,11 +1037,11 @@
       "content": "299 答疑群以后不卖了，两年卖了一万零几百单\n\n这个产品的生命周期结束了",
       "images": [],
       "publishedAt": 1797781088000,
-      "likes": 36,
+      "likes": 77,
       "reposts": 0,
       "replies": 2,
-      "views": "7千",
-      "viewsRaw": 6984,
+      "views": "2.2万",
+      "viewsRaw": 21956,
       "url": "https://x.com/dontbesilent/status/2134674722243957074",
       "source": "x-actions",
       "isRetweet": false,
@@ -103,11 +1055,11 @@
       "content": "https://x.com/i/article/2134664875213471744",
       "images": [],
       "publishedAt": 1797779436000,
-      "likes": 15,
-      "reposts": 4,
-      "replies": 3,
-      "views": "2.5千",
-      "viewsRaw": 2512,
+      "likes": 35,
+      "reposts": 8,
+      "replies": 4,
+      "views": "4.8千",
+      "viewsRaw": 4834,
       "url": "https://x.com/berryxia/status/2134667792989430224",
       "source": "x-actions",
       "isRetweet": false,
@@ -121,11 +1073,11 @@
       "content": "Elad Gil 的这篇长文《AI 10X acceleration in 2027》值得看三遍。他在 Web 时代，抓住了 Twitter, Youtube ; AI 时代，又投资了几乎所有 SOTA 大模型公司\n\nElon Musk, Li-FeiFei 众多 AI 明星大佬也纷纷在文章下发表赞同的声音\n\n2026年，全人类分布在 3 层 AI 应用世界里。最里头那层只有 0.0001% 的人见过。MythOS 不过是最简单的一道坎，细思极恐了吧\n\n文章很长，我逐字读下来，有 2条感受很深：\n1/ Agentic Swarm,  智能硅基农场\n2/ 快速试错，别犟\n\n---以下是总结，TLDR;---\n\n1/ 2027 年所有人都该具备的核心底层策略：站队“指数级”，用好时间差\n\n1、立刻挤进“1% 的 AI-Native 阵营”\n\n- 未来 2 到 5 年，线性个体和组织将彻底无法与指数级个体和组织竞争。不要停留在只用聊天框提效的 99% 里，要激进地采用前沿 AI 工具重构研发、生产与科学探索。\n\n- 许多行业正处于突然一下子就跑通了（Stacking S Curves）的临界点，谁在临界点翻转时最先采用，谁就能通吃市场。\n\n2、把“资本”直接转化为“劳动力”\n\n- 历史上第一次，钱可以直接变成 Token，Token 就是智能，钱可以直接变成劳动力。\n\n- 在众多行业中，融资能力和算力规模会带来规模滋生规模的滚雪球效应，要善用资本与算力杠杆整合细分市场。\n\n2/ 给创业者与产品人的 5 条实战策略\n\n1、更快地放弃，绝对不要死磕（Give up faster）\n\n- AI 时代市场高度开放、能力全新，好方向应该很快起量。如果迟迟跑不出高速增长，说明你做的东西不对。\n\n- 抛弃坚持死磕终会成功的旧鸡汤，果断止损、迅速切换下一个方向。\n\n2、预判“大融合（The Great Convergence）”带来的跨界绞杀\n\n- 未来 2 到 3 年，看似不相关的领域会撞在同一块蛋糕上，例如写代码、网络安全与知识工作之间的边界，以及搜索、消费级 Agent、内容网站与电商之间的边界都在模糊。\n\n- 做壁垒时不能只盯传统同行，要防范跨界合流与吞并。\n\n3、从“人类体验”升级为迎合“AI 审美（AI Taste）”\n\n- 未来大量软件工具、数据库、服务甚至消费决策，将由 Agent 替人类挑选，产品设计不能只看人类习惯。\n\n- 决策偏好需要覆盖人类觉得好用、对人类有价值且 AI 极易调用，以及 Agent 为其他 Agent 打造的原生工具这 3 种场景。\n\n4、从单一 Agent 跃迁到“智能体集群（Agentic Swarms）”\n\n- 2027 年的拐点是默认调用成百上千个并行协作的 Agent（虚拟部门），去攻克需要系统思维和复杂流程管理的任务，而不是停留在单点聊天实习生思维。\n\n5、管好对外叙事与 PR 包装\n\n- AI 圈极不擅长公关，比如把多智能体叫 Swarm（蜂群），听起来像失控的马蜂窝，极易招致公众恐慌与监管打击。\n\n- 对外应改用更具协作感的词汇（如 Agentic Teams、Departments、Collaborators），主动降低社会阻力。\n\n3/ 给企业经营者的组织改造策略\n\n1、围绕“AI 电力线”重构组织，而非外挂工具\n\n- 组织形态方面，像电气化时代重构工厂流水线一样改造企业：缩减团队人数，拆分为更小、更灵活的单元（Smaller teams, more shards），同时建立新的信息同步机制。\n\n- 管理机制方面，从传统依赖 Roadmaps（路线图）转向以 Evals（评测体系）为核心驱动研发与业务。\n\n- 算力人力化方面，学会按需随时拉起或解散虚拟 Agent 部门。\n\n2、把“补安全债”和“Agent 治理”提上最高优先级\n\n- 过去 30 年软件行业欠下巨额安全债，而最新大模型让任何个人都拥有了几年前国家级黑客的攻击能力，叠加 Agent 集群后攻击会成倍爆发。\n\n- 必须用 AI 防御集群对抗 AI 攻击集群，同时在企业内部建立 Agent 治理与安全护栏（Internal Guardrails）。\n\n- 加强隐私与核心数据防护，因为 Agent 集群让全网深度挖掘隐秘信息的成本趋近于零。\n\n4/ 文章点名的 7 大高潜力行动方向（2027+ 机会清单）\n\n1、AI 原生网络安全（Cyber AI Native）\n\n- 攻防全面升级，防御侧营收将大幅增长，2027 年预计跑出首个大型 AI 原生网安公司。\n\n2、企业级 Agent 治理与护栏（Governance of Agents）\n\n- 作为独立的新安全品类，2027 年将迎来首批成熟产品。\n\n3、传统企业 AI 改造与并购整合\n\n- 直接收购传统公司，用 AI 重构其工业流水线（如文中提到的 Long Lake）。\n\n- 帮大企业落地 AI 转型与变革管理（如 Brain Co、Cognition）。\n\n4、物理世界建造与系统工程（Real World Builds）\n\n- 建筑、工程规划、复杂流程管理、数据中心极速建设等需要强系统思维的实体领域将加速采用 AI。\n\n5、垂直整合的 AI 生物医药与个人生物黑客（Biohacking）\n\n- 长期来看（10 年），头部药企将是全流程 AI 垂直整合的新势力，从分子筛选到 IND 申报全在计算端完成，大幅提前排除 ADMET 等临床失败风险；但要注意医药受强监管影响，颠覆周期长于软件。\n\n- 开源生物模型加定制合成会催生庞大的个人生物黑客需求（如个性化抗癌方案、多肽类抗衰和医美等），同时需关注基因合成仪、PCR 设备等生物安全合规卡点。\n\n6、软硬件协同设计（HW/SW Co-design）与机器人\n\n- AI 把底层内核和固件开发从 1 年压缩到几天，芯片可替代性增强，软硬件协同迭代与机器人领域加速突破。\n\n7、AI 驱动的量化金融与开源模型生态\n\n- 头部量化机构（如 Jane Street）率先受益，并最终走向算力与智能的规模竞争。\n\n- 开源与开放权重模型虽落后前沿 2 到 3 个季度，但仍是创业公司部署的核心底座，同时需盯防 2027 年针对开源与数据中心的监管风险。\n\n5/ 给投资人、顶级机构与政策层的策略建议\n\n1、投资铁律与避坑指南\n\n- 坚持为指数级公司付指数级估值，为线性公司付线性估值。\n\n- 目前市场正在重演 2020 到 2021 年的错误，给大量本质线性增长的公司开出指数级高价，务必严防接盘。\n\n2、SOTA 实验室的扩张动作\n\n- 针对掌握提前访问权的 0.0001% 核心圈层，建议按学科设立 Fellows（访问学者）计划，尽早引入物理、数学、生物等领域的资深科学家协同产出突破。\n\n3、国家与地区的战略卡位\n\n- 想清楚自己在全球 AI 分工中的生态位：能源廉价充裕的地区主攻数据中心基建，特定专业人才富集的地区切入高阶数据标注或网络安全。\n\n4、心态与舆论应对\n\n- 2027 年网络攻击与极端案例大概率会被部分媒体和反进步势力刻意放大，类似当年对核能的舆论打压。\n\n- 在严控真实风险的同时，穿透噪音、保持对未来 10 年科技红利的坚定乐观。\n\n「引用 @eladgil」So much is happening in AI. Some random musings, many probably wrong https://x.com/i/article/2133660391771426816",
       "images": [],
       "publishedAt": 1797777375000,
-      "likes": 5,
-      "reposts": 0,
+      "likes": 13,
+      "reposts": 5,
       "replies": 2,
-      "views": "1.6千",
-      "viewsRaw": 1590,
+      "views": "5千",
+      "viewsRaw": 5002,
       "url": "https://x.com/huangyun_122/status/2134659147698458888",
       "source": "x-actions",
       "isRetweet": false,
@@ -144,11 +1096,11 @@
         }
       ],
       "publishedAt": 1797771782000,
-      "likes": 11,
+      "likes": 23,
       "reposts": 0,
       "replies": 1,
-      "views": "1.4千",
-      "viewsRaw": 1380,
+      "views": "2.1千",
+      "viewsRaw": 2139,
       "url": "https://x.com/howie_serious/status/2134635686880047462",
       "source": "x-actions",
       "isRetweet": false,
@@ -167,11 +1119,11 @@
         }
       ],
       "publishedAt": 1797769730000,
-      "likes": 67,
-      "reposts": 0,
-      "replies": 21,
-      "views": "8.2千",
-      "viewsRaw": 8175,
+      "likes": 91,
+      "reposts": 1,
+      "replies": 26,
+      "views": "1.2万",
+      "viewsRaw": 12440,
       "url": "https://x.com/HiTw93/status/2134627084257636795",
       "source": "x-actions",
       "isRetweet": false,
@@ -185,11 +1137,11 @@
       "content": "今天参加启师傅 AI 客厅两周年活动，全程有过半在认真听讲。好多收获：\n\n1、良渚街道办的领导，口才真不错。感觉到了一种新型社区的未来感。\n\n2、纯想的分享很炸裂。纯想完美衔接了俊元在小珺采访里，想说又没说的部分。当 personal agent network 逐步成型，每个人的意图，都可以通过 agent 疯狂匹配。所有灰色地带，所有法律尚未立法的地方，所有大厂恐惧的地方，就都是 personal agent 创业公司的机会。十倍变化的 2027 年里，有太多可以去做的事。纯想一扫北京 AI 创业圈的大睡理论，直接指出：相信不绝对，绝对不相信。一定要绝对相信。做可爱信，干翻微信。\n\n3、少楠的分享很深刻。当所有人为天才等于 1% 的灵感 + 99% 的 tokens 点赞时，少楠通过亲身实践指出：做梦吧，兄弟们。1% 的灵感背后，是至少 20 年的时间积累。有人在意的地方，才有注意力。30 分钟通过 Astra 6.3 做出的东西，少了你的注意，也就很难有他人的注意。面对 tokens 燃烧派，少楠一剑封喉：审美来自经历，生命的原子单位是事件，如果你人生的事件太少，经历太匮乏，那么烧 tokens 越多，人就越容易瞬间燃尽，渣都不剩。\n\n4、姜 Dora 把圆桌变成了脱口秀，气场十足。我记住的只有两个点：要活人感，要把 AI 当妈妈。头疼，想不起来其他观点。少楠好像也说话了，但在 Dora 强大的气场下，我居然记不起少楠在本场圆桌说的任何一句话。姜 Dora 好像还有一句金句：有质量的沟通，同时通过空气传达的。这个非常赞。大家多点线下交流，空气里，有唾沫，有情绪，有羞耻，有每个人的姿势表情。这些空气里的东西，通过视频或录音，很容易失真。\n\n5、上午第二场圆桌是余一、姬十三和纯想。余一和十三一扫前面的人性派，直接接上了纯想的绝对相信指导思想。余一说，她突然意识到，Manus 是一群相信 AI 的疯子，中午一两点都不吃饭，沉浸在给 agent 派活里不可自拔，生动刻画了废寝忘食的当代进行版。姬十三更狂野，直言大家多保养好身体，保持好身体的鲜嫩，坐等 AI for Science 的疯狂进展，就真有机会不看红果，也能筑基了。这场圆桌，纯想只淡淡提及，波塞冬之吻、小便池、炒菜的锅铲，在 AI 的疯狂研究下，都在快速进展。这些沉默的物件，多少年没更新了。终于等来了 Astra 等 AI 能力，让后续我们每一个人上厕所和炒菜，都可以更自如轻松。\n\n6、中午去启师傅预定的豪华包厢吃饭，结果等来等去，就六一、余一和我等四人。四个人吃了一大桌，旁边服务员都惊呆了。余一给我演示了 Manus 团队如何用 Manus 协作。我看完后，沉默了（怎么 Manus 把我想做的，都已经上线了啊）。\n\n7、下午第一场是 Eve 王大天的分享。非常体系化讲了增长、UGC、Onboarding、A/B Test 等话题。我听完后，感觉太神奇了。为啥 Eve 居然好像知道 YouMind 刚经历过的一切。太实在了，分享太及时。并不是所有产品都适合 UGC，听来的方法，一定要去回溯方法有效的 Timing 是什么。领悟出不变的东西，才有机会在变化的时代去做好增长。\n\n8、下午第二场是玉伯的分享。依旧有点小紧张，不过比之前很多场合好了很多。主要讲解了 YouMind 过往一年里，学会的可复制的增长三板斧：SEO、社媒、广告。以及近期才领悟到的不可复制的增长三板斧：留存、口碑、网络效应。讲的过程中，心里略发虚。因为很多道理，YouMind 也尚未完全落到实处。分享出来，是给自己一个督促：赶紧去完全做到。\n\n9、下午第三场是子皓的分享。听着我如痴如醉。子皓是非常典型的一个产品人，对交互的理解非常有深度。我们不自觉地以为唤醒是自然交互，子皓非常敏锐点出：为啥要唤起呀。一个好的 personal agent 硬件，应该无需唤醒，它能近乎实时感知到的你的意图，最好当你想开口说时，发现 agent 已经帮你做好了。子皓的分享，重新燃起了我对 AI 随身硬件的期待。如今市面上，除了手机，没有一个硬件让我想随时带着。\n\n10、接着是下午第一场圆桌。有点累了，只记得圆桌最后环节，六一跟大家说：一定要学会，把赚的钱，再花出去。太有道理了。\n\n后来去展区转了一圈，在 FateTell 展台，抽得了一个上吉签。很喜欢签里的一句话：身似菩提心似镜，长安一道放春回。\n\n昨日的大雪，化作了今日的放晴。感谢余一和启师傅。",
       "images": [],
       "publishedAt": 1797769530000,
-      "likes": 299,
-      "reposts": 20,
-      "replies": 49,
-      "views": "2.8万",
-      "viewsRaw": 27530,
+      "likes": 507,
+      "reposts": 39,
+      "replies": 62,
+      "views": "5.8万",
+      "viewsRaw": 58315,
       "url": "https://x.com/lifesinger/status/2134626243232534726",
       "source": "x-actions",
       "isRetweet": false,
@@ -203,11 +1155,11 @@
       "content": "重要的话要说三遍，做 AI 的核心是 IP，做 AI 的核心是 IP，做 AI 的核心一定是 IP\n\n没有 IP 的情况下，客户的数量极其有限。所谓的 AI 改造、所谓的 FDE，最后一定一定是外包\n\n而且你这个外包比当年的小程序外包更差，因为老板们对 AI 没有概念。 你们一开始聊的时候需求是 A，等你做的时候变成了 B，等你收尾款的时候需求变成了 C\n\n只有 IP 才能筛选客户，才能把流量扩大，你才有机会不碰需求实现本身\n\n你可以跟老板们成立一个新公司，你可以大刀阔斧去改新公司的组织架构，因为你就是新老板，没有人管你\n\n你有机会的话，也可以真正做 AI 提效。当 AI 可以生产 1000 篇公众号、1 万个抖音短视频的时候，你可以重新思考基于无限产能的商业模式是什么\n\n你也可以做贴牌，做联运等等等等\n\n而这一切的前提是 IP，并且最好不止一个 IP\n\n（已经在认真思考做 MCN 了）",
       "images": [],
       "publishedAt": 1797767194000,
-      "likes": 243,
-      "reposts": 19,
+      "likes": 376,
+      "reposts": 31,
       "replies": 3,
-      "views": "1.5万",
-      "viewsRaw": 14725,
+      "views": "3.7万",
+      "viewsRaw": 37296,
       "url": "https://x.com/dontbesilent/status/2134616444348584422",
       "source": "x-actions",
       "isRetweet": false,
@@ -254,11 +1206,11 @@
         }
       ],
       "publishedAt": 1797761170000,
-      "likes": 156,
-      "reposts": 0,
-      "replies": 4,
-      "views": "3.7万",
-      "viewsRaw": 37010,
+      "likes": 220,
+      "reposts": 1,
+      "replies": 5,
+      "views": "5.6万",
+      "viewsRaw": 55616,
       "url": "https://x.com/turingou/status/2134591176972148742",
       "source": "x-actions",
       "isRetweet": false,
@@ -303,8 +1255,8 @@
       "likes": 0,
       "reposts": 0,
       "replies": 0,
-      "views": "600",
-      "viewsRaw": 600,
+      "views": "872",
+      "viewsRaw": 872,
       "url": "https://x.com/wshuyi/status/2134587051622449648",
       "source": "x-actions",
       "isRetweet": false,
@@ -318,11 +1270,11 @@
       "content": "黎曼猜想被攻破 1 个月之后，BSD 猜想也在今天被攻破了\n最难的 P与NP问题，不会也在今年被攻破吧？",
       "images": [],
       "publishedAt": 1797759365000,
-      "likes": 23,
+      "likes": 30,
       "reposts": 0,
       "replies": 4,
-      "views": "1.2万",
-      "viewsRaw": 12163,
+      "views": "1.6万",
+      "viewsRaw": 16371,
       "url": "https://x.com/oran_ge/status/2134583606156906588",
       "source": "x-actions",
       "isRetweet": false,
@@ -341,11 +1293,11 @@
         }
       ],
       "publishedAt": 1797758405000,
-      "likes": 32,
+      "likes": 54,
       "reposts": 2,
-      "replies": 40,
-      "views": "9.7千",
-      "viewsRaw": 9711,
+      "replies": 53,
+      "views": "1.3万",
+      "viewsRaw": 13466,
       "url": "https://x.com/op7418/status/2134579582925991951",
       "source": "x-actions",
       "isRetweet": false,
@@ -382,11 +1334,11 @@
       "content": "We turn on the agent's \"deep thinking mode\", then turn off our own.",
       "images": [],
       "publishedAt": 1797752388000,
-      "likes": 68,
-      "reposts": 5,
+      "likes": 72,
+      "reposts": 7,
       "replies": 0,
-      "views": "7.3千",
-      "viewsRaw": 7272,
+      "views": "9.1千",
+      "viewsRaw": 9070,
       "url": "https://x.com/lijigang/status/2134554344548864195",
       "source": "x-actions",
       "isRetweet": false,
@@ -400,11 +1352,11 @@
       "content": "人与人之间，就是只有一个 conversation 的大模型。虽然你可以通过反复对话来测试能力与边界，但是等你反应过来的时候，这个人已经被你聊崩了，这个 conversation 的上下文已经乱套了。三国的吕蒙说「士别三日，当刮目相看」，这句话的意思是：这世间绝大多数人都做不到「士别三日，当刮目相看」，他们通常会参考以往的上下文看你。",
       "images": [],
       "publishedAt": 1797747466000,
-      "likes": 32,
+      "likes": 39,
       "reposts": 0,
       "replies": 5,
-      "views": "4.5千",
-      "viewsRaw": 4471,
+      "views": "6千",
+      "viewsRaw": 5972,
       "url": "https://x.com/dontbesilent/status/2134533699660398666",
       "source": "x-actions",
       "isRetweet": false,
@@ -450,11 +1402,11 @@
         }
       ],
       "publishedAt": 1797746300000,
-      "likes": 32,
-      "reposts": 0,
-      "replies": 1,
-      "views": "1.8万",
-      "viewsRaw": 18415,
+      "likes": 44,
+      "reposts": 1,
+      "replies": 2,
+      "views": "2.4万",
+      "viewsRaw": 23922,
       "url": "https://x.com/yetone/status/2134528810561442151",
       "source": "x-actions",
       "isRetweet": false,
@@ -473,11 +1425,11 @@
         }
       ],
       "publishedAt": 1797744867000,
-      "likes": 53,
-      "reposts": 2,
-      "replies": 9,
-      "views": "1.6万",
-      "viewsRaw": 16248,
+      "likes": 64,
+      "reposts": 3,
+      "replies": 12,
+      "views": "2.2万",
+      "viewsRaw": 21778,
       "url": "https://x.com/dontbesilent/status/2134522801243742488",
       "source": "x-actions",
       "isRetweet": false,
@@ -555,11 +1507,11 @@
         }
       ],
       "publishedAt": 1797737727000,
-      "likes": 1718,
-      "reposts": 42,
-      "replies": 344,
-      "views": "13.1万",
-      "viewsRaw": 131268,
+      "likes": 2009,
+      "reposts": 47,
+      "replies": 389,
+      "views": "16万",
+      "viewsRaw": 160005,
       "url": "https://x.com/Khazix0918/status/2134492850587087014",
       "source": "x-actions",
       "isRetweet": false,
@@ -596,11 +1548,11 @@
       "content": "搭好能10倍加速的硅基数字员工\n然后过好线性的碳基生活",
       "images": [],
       "publishedAt": 1797734814000,
-      "likes": 33,
+      "likes": 39,
       "reposts": 1,
       "replies": 0,
-      "views": "5.2千",
-      "viewsRaw": 5241,
+      "views": "6.5千",
+      "viewsRaw": 6458,
       "url": "https://x.com/oran_ge/status/2134480633057710131",
       "source": "x-actions",
       "isRetweet": false,
@@ -619,11 +1571,11 @@
         }
       ],
       "publishedAt": 1797733629000,
-      "likes": 180,
-      "reposts": 19,
-      "replies": 47,
-      "views": "3.5万",
-      "viewsRaw": 34996,
+      "likes": 201,
+      "reposts": 24,
+      "replies": 55,
+      "views": "4万",
+      "viewsRaw": 40038,
       "url": "https://x.com/oran_ge/status/2134475662635516392",
       "source": "x-actions",
       "isRetweet": false,
@@ -660,11 +1612,11 @@
       "content": "Tuwa 的用户多到风控终于识别到诈骗电话了，有个非洲的用户冒充美国人，用克隆语音打电话找美国人要钱😂😂",
       "images": [],
       "publishedAt": 1797728387000,
-      "likes": 74,
+      "likes": 78,
       "reposts": 0,
       "replies": 5,
-      "views": "2.9万",
-      "viewsRaw": 29098,
+      "views": "3.4万",
+      "viewsRaw": 33920,
       "url": "https://x.com/turingou/status/2134453677247340895",
       "source": "x-actions",
       "isRetweet": false,
@@ -678,11 +1630,11 @@
       "content": "我还是头一次看到有人评价中国人，说他们不会在背后捅你一刀😂😂😂\n\n「引用 @levelsio」🇨🇳 100% accurate in my experience\n\nChina is so much nicer for me to visit than Japan partly because Chinese are usually very direct and open in daily life\n\nThey have little to hide, aren't sneakily backstabbing you, and …",
       "images": [],
       "publishedAt": 1797727670000,
-      "likes": 123,
+      "likes": 133,
       "reposts": 2,
       "replies": 8,
-      "views": "3.9万",
-      "viewsRaw": 38948,
+      "views": "4.5万",
+      "viewsRaw": 45090,
       "url": "https://x.com/turingou/status/2134450671470694626",
       "source": "x-actions",
       "isRetweet": false,
@@ -724,11 +1676,11 @@
         }
       ],
       "publishedAt": 1797700405000,
-      "likes": 16,
+      "likes": 18,
       "reposts": 0,
-      "replies": 12,
-      "views": "7.7千",
-      "viewsRaw": 7707,
+      "replies": 13,
+      "views": "8.2千",
+      "viewsRaw": 8234,
       "url": "https://x.com/huangyun_122/status/2134336313247822127",
       "source": "x-actions",
       "isRetweet": false,
@@ -806,11 +1758,11 @@
       "content": "壁垒：竞争对手要花多少钱，才能做出和你一样的产品。\n\n护城河：竞争对手做出了和你一样的产品，甚至免费，你的用户为什么还愿意付费给你。\n\n前者是复制成本，后者是不可替代性。\n\nAI 时代最残酷的地方在于，很多创业者以为自己在挖护城河，其实只是在筑壁垒。而模型厂商每天都在开着推土机前进，壁垒在推土机面前各种轰然倒塌中。",
       "images": [],
       "publishedAt": 1797691009000,
-      "likes": 99,
-      "reposts": 9,
+      "likes": 102,
+      "reposts": 11,
       "replies": 27,
-      "views": "1.3万",
-      "viewsRaw": 12967,
+      "views": "1.4万",
+      "viewsRaw": 14193,
       "url": "https://x.com/lifesinger/status/2134296900601798828",
       "source": "x-actions",
       "isRetweet": false,
@@ -873,8 +1825,8 @@
       "likes": 7,
       "reposts": 2,
       "replies": 3,
-      "views": "3.2千",
-      "viewsRaw": 3203,
+      "views": "3.3千",
+      "viewsRaw": 3281,
       "url": "https://x.com/wshuyi/status/2134275068025086252",
       "source": "x-actions",
       "isRetweet": false,
@@ -893,11 +1845,11 @@
         }
       ],
       "publishedAt": 1797685790000,
-      "likes": 347,
-      "reposts": 26,
-      "replies": 55,
-      "views": "5.1万",
-      "viewsRaw": 50588,
+      "likes": 374,
+      "reposts": 29,
+      "replies": 61,
+      "views": "5.7万",
+      "viewsRaw": 57030,
       "url": "https://x.com/HiTw93/status/2134275010726596762",
       "source": "x-actions",
       "isRetweet": false,
@@ -978,8 +1930,8 @@
       "likes": 30,
       "reposts": 0,
       "replies": 9,
-      "views": "4.3千",
-      "viewsRaw": 4336,
+      "views": "4.8千",
+      "viewsRaw": 4778,
       "url": "https://x.com/lifesinger/status/2134265842611458100",
       "source": "x-actions",
       "isRetweet": false,
@@ -1003,10 +1955,10 @@
       ],
       "publishedAt": 1797682381000,
       "likes": 32,
-      "reposts": 0,
+      "reposts": 1,
       "replies": 13,
-      "views": "6.5千",
-      "viewsRaw": 6489,
+      "views": "7.1千",
+      "viewsRaw": 7061,
       "url": "https://x.com/howie_serious/status/2134260712826663368",
       "source": "x-actions",
       "isRetweet": false,
@@ -1069,8 +2021,8 @@
       "likes": 8,
       "reposts": 0,
       "replies": 2,
-      "views": "4千",
-      "viewsRaw": 3973,
+      "views": "4.4千",
+      "viewsRaw": 4366,
       "url": "https://x.com/AlchainHust/status/2134242901588914347",
       "source": "x-actions",
       "isRetweet": false,
@@ -1221,29 +2173,6 @@
       "isQuote": true
     },
     {
-      "id": "x-2134203597965693159",
-      "tweetId": "2134203597965693159",
-      "bloggerId": "berryxia",
-      "handle": "berryxia",
-      "content": "AI时代Apple 躺赢！！！\n\nApple只做对了一件事儿，就是好好做好自己的最擅长的生意，造好Mac就行了。\n\n果不其然没用进行高额的算力投入，烧钱。只是在打造自己的产品，让每个大模型厂商、用户都离不开的产品。\n\n这不老马给每台Grok Build 配了一台Mac，真是尼玛豪恨。\n\n而这一切的最大赢家都是Apple，包括前阵子OpenAI、A社都是买了数万台Mac 迷你和Studio 做Computer use训练。\n\n「引用 @build」We gave Grok Build a Mac.\n\nCloud Agents can now run in parallel across every OS. They can build iOS apps in Xcode, test them in the Simulator, and record demos for your PRs. https://t.co/NonFVXxPcI",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/amplify_video_thumb/2133987275319255040/img/UnpLwHVrXLEW6vPa.jpg",
-          "caption": "视频预览（点击前往 X 原帖播放）"
-        }
-      ],
-      "publishedAt": 1797668763000,
-      "likes": 4,
-      "reposts": 0,
-      "replies": 3,
-      "views": "3千",
-      "viewsRaw": 3050,
-      "url": "https://x.com/berryxia/status/2134203597965693159",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": true
-    },
-    {
       "id": "x-2134194673623224419",
       "tweetId": "2134194673623224419",
       "bloggerId": "baoyu",
@@ -1282,8 +2211,8 @@
       "likes": 7,
       "reposts": 1,
       "replies": 3,
-      "views": "1.7千",
-      "viewsRaw": 1657,
+      "views": "1.8千",
+      "viewsRaw": 1753,
       "url": "https://x.com/wshuyi/status/2134192614928982250",
       "source": "x-actions",
       "isRetweet": false,
@@ -1326,29 +2255,6 @@
       "isQuote": true
     },
     {
-      "id": "x-2134159666628452490",
-      "tweetId": "2134159666628452490",
-      "bloggerId": "qiaomu",
-      "handle": "vista8",
-      "content": "全部搞定了，两种 Mac 版、Windows 版本、Linux 版。\n\nMac 终端输入指令安装\nbrew install --cask joeseesun/tap/sip\n\n还专门改造了剪藏插件，原生打通任意内容剪藏阅读。\n\n「引用 @vista8」AllinOne 阅读软件 Sip 升级预告：\n\n1.  设计新增精美新手引导、每日 AI 资讯播报。\n\n2. 增加 Reddit /Ted/B站 订阅，支持本地音视频转写\n\n3. 强化英语单词学习：句子语法分析、字幕单词收藏学习。\n\n4.  订阅内容可根据阅读行为、喜好自动推荐\n\n还有 X 书签同步、MCP强化等等。\n\n下载地址见评论区",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/media/HZ4OmtLbwAAGQHr.jpg",
-          "caption": ""
-        }
-      ],
-      "publishedAt": 1797658289000,
-      "likes": 42,
-      "reposts": 4,
-      "replies": 18,
-      "views": "7千",
-      "viewsRaw": 7004,
-      "url": "https://x.com/vista8/status/2134159666628452490",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": true
-    },
-    {
       "id": "x-2134157062204756439",
       "tweetId": "2134157062204756439",
       "bloggerId": "orange",
@@ -1385,52 +2291,6 @@
       "isQuote": true
     },
     {
-      "id": "x-2134150614682923480",
-      "tweetId": "2134150614682923480",
-      "bloggerId": "guizang",
-      "handle": "op7418",
-      "content": "OpenAI 的 Skydive 上线了 Windows\n\n而且这次 Plus 用户和 Business 基础版的用户每周可以免费体验 Skydive 一个小时。\n\n活动会持续到 1 月 2 号，一直担心额度消耗没有体验的朋友可以试试",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/amplify_video_thumb/2134039580378849280/img/UJXfKiViZaP3b3XC.jpg",
-          "caption": "视频预览（点击前往 X 原帖播放）"
-        }
-      ],
-      "publishedAt": 1797656131000,
-      "likes": 51,
-      "reposts": 4,
-      "replies": 51,
-      "views": "1.8万",
-      "viewsRaw": 17943,
-      "url": "https://x.com/op7418/status/2134150614682923480",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
-    },
-    {
-      "id": "x-2134149739042193747",
-      "tweetId": "2134149739042193747",
-      "bloggerId": "berryxia",
-      "handle": "berryxia",
-      "content": "兄弟们，真的是属于呕心沥血制作！记得戴耳机！\n\n花了巨量时间和调整，才做出这个我目前最喜欢的第一个反战争的音乐MV！\n\n希望可以随手转给大家听听和反馈意见😄\n\n谨以此片悼念，在战火中逝去的人，愿世间再无战火。❤️\n\n《幸好事与愿违》｜原创音乐 MV ，Seedance 2.6 /HappyWan/Suno、Renoise等参演！\n\n故事背景：\n\n两个王国迎来和平的那一天，第三个国家却灭亡了。\n\n那个国家没有疆界，只有两位国民。\n\n一个披上了婚纱，一个坐在钢琴前，为这场结束十年战火的婚礼弹奏《和平颂》。\n\n有那么一秒，他竟卑鄙地希望战争再久一点。\n\n直到窗外传来一个孩子的声音。\n\n“妈妈，爸爸明天就能回家了。”\n\n他想多留住她的那一天，恰好是那个孩子等了许多年的明天。\n\n于是他低头继续弹奏。\n\n而她隔着洁白的头纱，轻轻哼起了那段被他亲手删去的旋律。\n\n原来，她还记得。\n\n世人听见的是一首和平颂，只有他们知道，那是一个已经灭亡的国家，最后的国歌。\n\n这一生，他从未如此虔诚地许愿，又如此庆幸，神明没有听见。",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/amplify_video_thumb/2134148675513540608/img/krpgsmfcrF3jlwGO.jpg",
-          "caption": "视频预览（点击前往 X 原帖播放）"
-        }
-      ],
-      "publishedAt": 1797655923000,
-      "likes": 20,
-      "reposts": 0,
-      "replies": 13,
-      "views": "1.5千",
-      "viewsRaw": 1452,
-      "url": "https://x.com/berryxia/status/2134149739042193747",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
-    },
-    {
       "id": "x-2134148078739579014",
       "tweetId": "2134148078739579014",
       "bloggerId": "orange",
@@ -1444,29 +2304,6 @@
       "views": "4.8千",
       "viewsRaw": 4815,
       "url": "https://x.com/oran_ge/status/2134148078739579014",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": true
-    },
-    {
-      "id": "x-2134143876999098520",
-      "tweetId": "2134143876999098520",
-      "bloggerId": "qiaomu",
-      "handle": "vista8",
-      "content": "Astra 6.3 生成视频能力变强，Sip 也全面接入。\n\n一键把任意文章变成视频。\n\n另外，增加了每日简报，可以生成播客或视频学习。\n\n除此之外：\n\n1. 新增原生 Chrome 插件，一键发送任意文章到 Sip 阅读\n2. 所有 X 点击的收藏，自动同步到 Sip\n\n下午更新新版\n\n「引用 @vista8」另外，整个项目使用 @native_shell 开发，已同步更新最新的v0.10.1 版本\n\n这个开发框架最近超级流行，感兴趣的可以玩玩。",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/amplify_video_thumb/2134143033629417472/img/ra3Jqd6-Wwsq_PAY.jpg",
-          "caption": "视频预览（点击前往 X 原帖播放）"
-        }
-      ],
-      "publishedAt": 1797654525000,
-      "likes": 20,
-      "reposts": 1,
-      "replies": 15,
-      "views": "4.2千",
-      "viewsRaw": 4207,
-      "url": "https://x.com/vista8/status/2134143876999098520",
       "source": "x-actions",
       "isRetweet": false,
       "isQuote": true
@@ -1488,29 +2325,6 @@
       "source": "x-actions",
       "isRetweet": false,
       "isQuote": false
-    },
-    {
-      "id": "x-2134138622983192942",
-      "tweetId": "2134138622983192942",
-      "bloggerId": "berryxia",
-      "handle": "berryxia",
-      "content": "我用我的产品Skills给我的「万物入画」做了一个宣传片！\n来个大集锦，可以看到不同的画风的展示~~\n\n大家可以自己DIY做出更多好玩的，我也会继续迭代更多风格和Case 记得去Github看就行了！~\n\n「引用 @berryxia」兄弟们！爆肝两晚，它终于来了，直接开源！\n\n测试了 7 个视频模型，生图加视频烧掉了 25,379 积分，光一只猪就拍了 3 个版本😂\n\n终于把这套中国传统工艺微距动画，做成了一个开箱即用的 Skill，取名「万物入画」。\n\n特别喜欢下面这只企鹅，注意看第 14 秒，鳍尖已经变成了刺绣，鳍根还保留着青花瓷的釉光。\n\n为了这个效果，前后折腾了好几个版本。\n\n我们还测试了十二生肖、新春贺岁、校园吉祥物、城市文旅、品牌定制等各种场景。\n\n最后…",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/amplify_video_thumb/2134138216802660352/img/-Xkf4y5zehiTQziF.jpg",
-          "caption": "视频预览（点击前往 X 原帖播放）"
-        }
-      ],
-      "publishedAt": 1797653272000,
-      "likes": 34,
-      "reposts": 6,
-      "replies": 4,
-      "views": "3.6千",
-      "viewsRaw": 3611,
-      "url": "https://x.com/berryxia/status/2134138622983192942",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": true
     },
     {
       "id": "x-2134132627342868947",
@@ -1546,39 +2360,12 @@
       "likes": 35,
       "reposts": 3,
       "replies": 5,
-      "views": "7.1千",
-      "viewsRaw": 7104,
+      "views": "7.5千",
+      "viewsRaw": 7454,
       "url": "https://x.com/AlchainHust/status/2134127176396284058",
       "source": "x-actions",
       "isRetweet": false,
       "isQuote": true
-    },
-    {
-      "id": "x-2134126435975790669",
-      "tweetId": "2134126435975790669",
-      "bloggerId": "qiaomu",
-      "handle": "vista8",
-      "content": "最近很多朋友觉得 Codex Persistent 模式很好用。\n\n这个模型需要主动开启，在设置中搜索pers，找到模块开启。\n\n然后在对话框中输入 /per  会自动补全进入这个模式。\n\n据说 token 消耗其实并不多，但 AI 探索发散空间更大，效果不赖。",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/media/HZ3tnrEaAAArOCF.jpg",
-          "caption": ""
-        },
-        {
-          "src": "https://pbs.twimg.com/media/HZ3wifqbwAA38gH.jpg",
-          "caption": ""
-        }
-      ],
-      "publishedAt": 1797650367000,
-      "likes": 16,
-      "reposts": 0,
-      "replies": 29,
-      "views": "7.7千",
-      "viewsRaw": 7678,
-      "url": "https://x.com/vista8/status/2134126435975790669",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
     },
     {
       "id": "x-2134120050345079063",
@@ -1590,9 +2377,9 @@
       "publishedAt": 1797648844000,
       "likes": 7,
       "reposts": 0,
-      "replies": 9,
-      "views": "2.8千",
-      "viewsRaw": 2809,
+      "replies": 10,
+      "views": "3千",
+      "viewsRaw": 3016,
       "url": "https://x.com/AlchainHust/status/2134120050345079063",
       "source": "x-actions",
       "isRetweet": false,
@@ -1614,8 +2401,8 @@
       "likes": 2,
       "reposts": 0,
       "replies": 2,
-      "views": "6.9千",
-      "viewsRaw": 6949,
+      "views": "7.3千",
+      "viewsRaw": 7283,
       "url": "https://x.com/AlchainHust/status/2134116972195664273",
       "source": "x-actions",
       "isRetweet": false,
@@ -1643,52 +2430,6 @@
       "source": "x-actions",
       "isRetweet": false,
       "isQuote": true
-    },
-    {
-      "id": "x-2134110434987024685",
-      "tweetId": "2134110434987024685",
-      "bloggerId": "qiaomu",
-      "handle": "vista8",
-      "content": "一款免费、免注册、主打内置 AI Agent 的桌面浏览器 Kaze。\n\n直接复用登录状态去自动操作网页、导出数据或发内容。\n\n来自 卡比卡比 @jakevin 作品，前几天看他线下演示，实在太强了。\n\n完全基于 Chromium，做了相当多 Agent 友好的优化，能自动根据你的网页浏览行为生成 Skill。\n\n用上就是赚到，开源地址见评论区",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/media/HZ3hJ3JbgAEJzyD.jpg",
-          "caption": ""
-        }
-      ],
-      "publishedAt": 1797646552000,
-      "likes": 77,
-      "reposts": 4,
-      "replies": 56,
-      "views": "1万",
-      "viewsRaw": 10340,
-      "url": "https://x.com/vista8/status/2134110434987024685",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
-    },
-    {
-      "id": "x-2134109507827511644",
-      "tweetId": "2134109507827511644",
-      "bloggerId": "baoyu",
-      "handle": "dotey",
-      "content": "Antigravity 新的编排模式（Orchestrator）不错的，让更聪明的推理模型负责读代码、定计划和验收，让轻量高速模型负责搜文件、改代码、跑构建与测试。\n\n如果你不想一直开 Orchestrator，也可以主对话直接选 Gemini 4 Neon，在提示词里明确要求它把子任务委派给指定使用 Helium 的 Subagent。\n\n官方介绍：\n> 在单次执行轨迹的推进过程中，Orchestrator 在 Carbon 和 Gemini 4 Hydrogen 之间采用动态、双向的协同方式。例如，Carbon 可以先在只读阶段探索依赖关系、厘清模糊之处，并构建带有明确重规划触发条件的具体计划。随后由 Hydrogen 接手，负责编写修改、更新软件包并运行测试。如果 Hydrogen 遇到阻碍，会将控制权交还给 Carbon，由其检查状态、修复计划并恢复执行。这使 Orchestrator 在实现接近 Carbon 的任务成功率的同时，速度更快、配额利用效率更高。在 Terminal-Bench 4.1 测试中，Orchestrator 达到了接近 Carbon 的任务成功率，同时平均减少 24% 的配额消耗，完成速度提升 19%。\n\nhttps://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/amplify_video_thumb/2134109480501538817/img/cOt4FfhAimZS51O8.jpg",
-          "caption": "视频预览（点击前往 X 原帖播放）"
-        }
-      ],
-      "publishedAt": 1797646331000,
-      "likes": 167,
-      "reposts": 12,
-      "replies": 89,
-      "views": "2.8万",
-      "viewsRaw": 27665,
-      "url": "https://x.com/dotey/status/2134109507827511644",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
     },
     {
       "id": "x-2134105169587789824",
@@ -1730,75 +2471,6 @@
       "source": "x-actions",
       "isRetweet": false,
       "isQuote": true
-    },
-    {
-      "id": "x-2134089113523355815",
-      "tweetId": "2134089113523355815",
-      "bloggerId": "baoyu",
-      "handle": "dotey",
-      "content": "我家 7 岁的娃跟 ChatGPT 聊天做了个网页游戏，想给 同学玩，自己找 Amazon Alexa 请教了，Alexa 告诉他要发布到 App Store，他找我帮忙，他那游戏只能网页玩我确实没办法给他放到 App Store。\n\n当时也隐隐觉得现在真的是开发游戏的人比玩游戏的人还多，也许需要有平台专门给大家放 AI 做的游戏，满足一下发布游戏的快乐，可能比玩游戏还让人上瘾。\n\n「引用 @zkyo」TapTap Play 终于可以公布了，一个没有广告，完全由AI打造的游戏平台，每个人即是玩家，又是创作者。\nhttps://play.taptap.com/g/m84upc-caravan-atlas\n这是我之前说过，我想做一款马车版的欧卡的一个梦想，在平台上实现了。\n这段时间一边搭建平台，一边用AI做了不少游戏，希望你喜欢：\nhttps://play.taptap.com/@zkyo",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/media/HZ3OtYfW4AAtroZ.jpg",
-          "caption": ""
-        }
-      ],
-      "publishedAt": 1797641468000,
-      "likes": 51,
-      "reposts": 1,
-      "replies": 76,
-      "views": "1.7万",
-      "viewsRaw": 17054,
-      "url": "https://x.com/dotey/status/2134089113523355815",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": true
-    },
-    {
-      "id": "x-2134088002146378178",
-      "tweetId": "2134088002146378178",
-      "bloggerId": "berryxia",
-      "handle": "berryxia",
-      "content": "快男来了！！\n\n为啥这么说？\n\n1. 速度真的快，很爽！ 2. 额度消耗巨快，一用一个不吱声！\n\n普通plus 用户别浪费额度了🤣\n\nSkydive 支持Windows用户且Plus 也可以用了～",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/amplify_video_thumb/2134027753586356224/img/Yvv846a7awkUhj6m.jpg",
-          "caption": "视频预览（点击前往 X 原帖播放）"
-        }
-      ],
-      "publishedAt": 1797641203000,
-      "likes": 4,
-      "reposts": 0,
-      "replies": 5,
-      "views": "1.7千",
-      "viewsRaw": 1720,
-      "url": "https://x.com/berryxia/status/2134088002146378178",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
-    },
-    {
-      "id": "x-2134087882340266456",
-      "tweetId": "2134087882340266456",
-      "bloggerId": "qiaomu",
-      "handle": "vista8",
-      "content": "你如果希望网站更好被 AI 爬虫抓取，获取 GEO 流量。\n\n给大家分享一个超简单优化提示词：\n\n“用 AgentReady 标准网站设计并优化”",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/media/HZ3NeR1bYAAEBAt.jpg",
-          "caption": ""
-        }
-      ],
-      "publishedAt": 1797641175000,
-      "likes": 152,
-      "reposts": 13,
-      "replies": 64,
-      "views": "1.3万",
-      "viewsRaw": 13206,
-      "url": "https://x.com/vista8/status/2134087882340266456",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
     },
     {
       "id": "x-2134082579318157813",
@@ -1856,87 +2528,6 @@
       "isQuote": false
     },
     {
-      "id": "x-2134079752650502547",
-      "tweetId": "2134079752650502547",
-      "bloggerId": "baoyu",
-      "handle": "dotey",
-      "content": "最近“解决了 JEPA”的热度很大，这是又一篇“彻底解决了 JEPA”，不过只是个英文双关：“我们从每个角度彻底解决了 JEPA，字面意义上的 360 度”。\n\n它针对的是 360 度全景图的视觉识别，刚登上 Hugging Face 当日论文榜首，本身有实用价值，但别误以为真把 JEPA 这条技术路线给攻克了。\n\n之前浙大博士生孙俊涵在 X 上发帖称“我已经彻底解决了 JEPA”，随后群聊里传出“只用 1800 万参数、纯看画面就能直接控制真机器人”的视频和说法，但至今没有放出论文与代码。\n\n连 Yann LeCun 都跑去围观，但随后提醒大家先等证据。\n\n还是让子弹飞一会。\n\n「引用 @Sofilyzia_1」We've completely solved JEPA from every possible angle.\n\nLiterally. All 360°.\n\nCode and weights are now public.",
-      "images": [],
-      "publishedAt": 1797639236000,
-      "likes": 30,
-      "reposts": 2,
-      "replies": 38,
-      "views": "1.6万",
-      "viewsRaw": 16475,
-      "url": "https://x.com/dotey/status/2134079752650502547",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": true
-    },
-    {
-      "id": "x-2134058340938617320",
-      "tweetId": "2134058340938617320",
-      "bloggerId": "orange",
-      "handle": "oran_ge",
-      "content": "天才=1%的灵感+99%的token\n越来越成为一种新共识\n99% 的 token，取代了 99% 的努力\n\n努力在今天已经是个非常糟糕的 benchmark\n他意味着你还在用碳基的运作方式在和硅基比赛\n硅基已经有了持续模式，可以连续工作 24 小时\n硅基还能一次开 128 个分身搞定复杂问题\n你怎么可能拼得过？",
-      "images": [],
-      "publishedAt": 1797634132000,
-      "likes": 97,
-      "reposts": 11,
-      "replies": 1,
-      "views": "9千",
-      "viewsRaw": 9038,
-      "url": "https://x.com/oran_ge/status/2134058340938617320",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
-    },
-    {
-      "id": "x-2134056509994926221",
-      "tweetId": "2134056509994926221",
-      "bloggerId": "orange",
-      "handle": "oran_ge",
-      "content": "AGI 的一个很重要的标志就是\n当人类发现我们把决策让渡给 AI 的时候，所产生的结果比人类的决策更好\n我觉得这个界限在 2026 年末已经到了\n\n「引用 @OpenAI」We believe in the importance of preserving human understanding as we develop frontier AI.\n\nEven today, it's not always easy for researchers to determine what choices Codex made.\n\nWe're sharing early findings on human ove…",
-      "images": [],
-      "publishedAt": 1797633695000,
-      "likes": 49,
-      "reposts": 3,
-      "replies": 0,
-      "views": "7.9千",
-      "viewsRaw": 7870,
-      "url": "https://x.com/oran_ge/status/2134056509994926221",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": true
-    },
-    {
-      "id": "x-2134018767328100826",
-      "tweetId": "2134018767328100826",
-      "bloggerId": "baoyu",
-      "handle": "dotey",
-      "content": "Gemini Helium 用来做翻译相当不错，便宜速度快质量好。配合 Antigravity + Open Artifacts 只要把 URL 给它让它翻译就可以。\n\n翻译效果：\n\nhttps://openartifacts.net/a/fv9gtnyui6wy9vlwesa0\n\nhttps://openartifacts.net/a/8idvr0tuqsexdk089api\n\n「引用 @dotey」Google 发布 Gemini Helium 接替 Hydrogen：API 价格不变、分数更高、Token 更省，Gemini App 免费用户也能用到\n\nGoogle 12 月 18 日发布 Gemini Helium，接替一个多月前的 Gemini 4 Hydrogen，定位还是 Gemini 家族里便宜、快、适合大批量调用的那一档。Google 发布时拿来比的是 Claude Sonnet 5.5 和 GPT-6.1 Terr…",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/media/HZ2N2VfXEAAArTi.jpg",
-          "caption": ""
-        },
-        {
-          "src": "https://pbs.twimg.com/media/HZ2ONWfXEAA94hj.jpg",
-          "caption": ""
-        }
-      ],
-      "publishedAt": 1797624696000,
-      "likes": 90,
-      "reposts": 7,
-      "replies": 30,
-      "views": "1.3万",
-      "viewsRaw": 12746,
-      "url": "https://x.com/dotey/status/2134018767328100826",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": true
-    },
-    {
       "id": "x-2133996699052077311",
       "tweetId": "2133996699052077311",
       "bloggerId": "dontbesilent",
@@ -1950,24 +2541,6 @@
       "views": "8.5千",
       "viewsRaw": 8531,
       "url": "https://x.com/dontbesilent/status/2133996699052077311",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
-    },
-    {
-      "id": "x-2133981150892728435",
-      "tweetId": "2133981150892728435",
-      "bloggerId": "baoyu",
-      "handle": "dotey",
-      "content": "Anthropic 开源编程语言 Rattle：代码的正确性一路证明到机器码，研究预览版不建议生产使用\n\nAnthropic 刚刚被发现在 GitHub 开源了一门新编程语言 Rattle。它的写法和 Rust 很像，不同的是每个函数可以写上“承诺”：输入要满足什么条件，输出保证是什么。编译器会检查这些承诺对所有输入都成立，一直检查到最后生成的 x86 机器码。\n\n项目标的是“研究预览”。README 开头写着不维护、不接受贡献，也提醒没做过安全审计，别拿去做生产项目。\n\n【它要解决什么问题】\n\n平时判断代码对不对靠测试，但测试只覆盖你想到的那些输入。形式化验证走另一条路：像做数学题一样给程序写证明，证明它对所有输入都成立，再由机器检查证明有没有漏洞。\n\n这套方法过去很少有人用，因为写证明比写代码累得多。Anthropic 在 README 里说了现在做它的理由：以后大部分代码会由大模型来写，模型也会越来越会写证明，形式化验证是保证这些软件正确、安全的关键技术。仓库里附了两个 skill，专门给 AI 编程工具读，教它们写 Rattle 代码和证明。\n\n“证到机器码”是 Rattle 和多数验证工具的区别。很多工具只证明源代码对，编译器把源码翻成机器码时出了错，前面的证明就白做了。Rattle 的编译器后端每一步翻译都要证明没改变程序的意思。证明用的是 Anthropic 自己做的证明工具 AnTT，和数学家常用的 Lean 是同一类东西。\n\n【仓库里的演示】\n\n一个经过验证的 zlib 压缩库。正确性规格只有约 500 行，三种实现都证明满足这同一份规格，连手写的 AVX-512 汇编也证了。Anthropic 的初步测试里，整文件解压速度约是 libdeflate 的 1.5 倍，libdeflate 是这次对比里最快的未验证库。\n\n一个光线追踪渲染器，从实数上的物理公式（渲染方程）一路证到浮点数、SIMD 和多线程代码。在几百万个物体的大场景上，它和 Intel 的 Embree 速度持平，小场景要多花 20% 到 60% 的时间。\n\nAnTT 这边，Lean 的数学库 Mathlib 几乎整个翻译了过来，23 万多条定理只差 88 条，全部重新检查了一遍。上个月 Levent Alpöge 和 Claude 做的广义黎曼猜想 Lean 证明，也被翻译成 1.4GB 的证明重新检查，README 注明这份证明还没经过同行评审。\n\n还有一个 x86 处理器加 Linux 的形式化模型，能在上面启动 Linux 7.0，跑 GCC、Python、Java、nginx 和 Doom。Rattle 的所有证明最后都落在这个模型上。\n\n【网上流传的几个说法】\n\nX 上流传的介绍说“改完代码 100 毫秒出二进制，比 Rust 快 10 倍”，这在 README 里写的是目标（aims for），仓库没有给编译速度的实测数据。“优化后端能和 LLVM O3 比”也是 README 的说法，能对照的证据只有 zlib 和光线追踪两个例子。\n\n“能跑 Doom 的 x86 模型”是一个可以运行的处理器模型，它和真实 CPU 是否一致靠测试对照，没有证明。README 自己说这些例子对模型的检验很弱：故意把模型规则改错，很多例子照样跑通。Doom 在模型上画 70 帧要 15 分钟左右。\n\n【现在能用吗】\n\n能下载，Apache 2.0 开源，但门槛不低：只支持 x86-64 Linux，编译器要从源码自举构建，要好几个小时；跑一遍测试要 32GB 内存、100GB 硬盘。\n\nREADME 也列清了哪些部分是“信任”而没证明的：从源码到中间表示的编译前端；新写的 AnTT 内核，还没人逐行审过；处理器和 Linux 内核本身没有 bug。证明也不管运行时间、内存占用，以及靠测量耗时偷数据这类攻击。\n\n上个月 OpenAI 董事会主席 Bret Taylor 也发布了一门可验证的语言 Truss，思路相近：在代码里写合同，由编译器检查证明。Truss 的编译器只有部分规则用 Lean 审过，Rattle 把整个编译器后端纳入了证明，还配了一个能跑真实软件的 x86 模型。\n\n项目地址：https://github.com/anthropics/rattle",
-      "images": [],
-      "publishedAt": 1797615728000,
-      "likes": 62,
-      "reposts": 9,
-      "replies": 24,
-      "views": "1.5万",
-      "viewsRaw": 14512,
-      "url": "https://x.com/dotey/status/2133981150892728435",
       "source": "x-actions",
       "isRetweet": false,
       "isQuote": false
@@ -1989,54 +2562,8 @@
       "reposts": 0,
       "replies": 2,
       "views": "3千",
-      "viewsRaw": 2980,
+      "viewsRaw": 3034,
       "url": "https://x.com/huangyun_122/status/2133980238317228246",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": true
-    },
-    {
-      "id": "x-2133973009597936002",
-      "tweetId": "2133973009597936002",
-      "bloggerId": "guizang",
-      "handle": "op7418",
-      "content": "谷歌和 OpenAI 都在今天更新了自己的实时语音模型\n\n1. GPT 发布了 GPT Live 1.2：\n\n在 Live 1 的全双工音频基础上加上了实时视频，可以同时听、说、看\n\n用户在语音对话中可以打开摄像头或共享手机屏幕，模型能根据画面实时指导\n\n增加了推理和指令遵循能力，回答过程中的详略和讲话时机更容易控制\n\n新增了 15 种语言，已有的普通话和阿拉伯语口音也更加地道\n\nCodex 和 Dot 中会默认使用 GPT Live 1.2，而且打开实时视频时不会增加消耗，这个还挺好的\n\n2. 谷歌发布了 Gemini Live：\n\n从回答问题的语音助手变成了能办事的 Agent\n\n可以一边聊天一边让 Gemini 同时处理多项任务，对话不会中断\n\n同样支持打开摄像头或共享屏幕",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/amplify_video_thumb/2133972870506442752/img/E133ACtpxRLU4QAZ.jpg",
-          "caption": "视频预览（点击前往 X 原帖播放）"
-        }
-      ],
-      "publishedAt": 1797613787000,
-      "likes": 71,
-      "reposts": 3,
-      "replies": 51,
-      "views": "1.6万",
-      "viewsRaw": 16454,
-      "url": "https://x.com/op7418/status/2133973009597936002",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
-    },
-    {
-      "id": "x-2133964516430151778",
-      "tweetId": "2133964516430151778",
-      "bloggerId": "guizang",
-      "handle": "op7418",
-      "content": "谷歌发布了新的模型 Gemini Helium\n\n主要对标的是 GPT 的 terra 和 Claude sonnet\n\n是一个小模型，主打速度和效率\n\n「引用 @GoogleDeepMind」We’re dropping Gemini Helium.\n\nBuilt for speed and efficiency, it brings best-in-class intelligence across coding, reasoning, and complex workflows.",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/media/HZ1dagmbgAAvJY6.jpg",
-          "caption": ""
-        }
-      ],
-      "publishedAt": 1797611762000,
-      "likes": 36,
-      "reposts": 2,
-      "replies": 26,
-      "views": "8.8千",
-      "viewsRaw": 8799,
-      "url": "https://x.com/op7418/status/2133964516430151778",
       "source": "x-actions",
       "isRetweet": false,
       "isQuote": true
@@ -2054,11 +2581,11 @@
         }
       ],
       "publishedAt": 1797610877000,
-      "likes": 4503,
-      "reposts": 201,
-      "replies": 1377,
-      "views": "101.9万",
-      "viewsRaw": 1018510,
+      "likes": 4521,
+      "reposts": 202,
+      "replies": 1383,
+      "views": "103.1万",
+      "viewsRaw": 1030825,
       "url": "https://x.com/Khazix0918/status/2133960805859328155",
       "source": "x-actions",
       "isRetweet": false,
@@ -2077,11 +2604,11 @@
         }
       ],
       "publishedAt": 1797608700000,
-      "likes": 4052,
+      "likes": 4064,
       "reposts": 176,
-      "replies": 327,
-      "views": "33.2万",
-      "viewsRaw": 332209,
+      "replies": 329,
+      "views": "33.6万",
+      "viewsRaw": 335949,
       "url": "https://x.com/tianyi/status/2133951673626144982",
       "source": "x-actions",
       "isRetweet": false,
@@ -2104,11 +2631,11 @@
         }
       ],
       "publishedAt": 1797608031000,
-      "likes": 408,
+      "likes": 409,
       "reposts": 20,
       "replies": 20,
-      "views": "3.3万",
-      "viewsRaw": 33301,
+      "views": "3.4万",
+      "viewsRaw": 33868,
       "url": "https://x.com/tianyi/status/2133948867569987930",
       "source": "x-actions",
       "isRetweet": false,
@@ -2149,11 +2676,11 @@
       "content": "How do you stop an AI-written codebase from rotting when you ship fast?\n\nMole for Mac is now at v1.25, 32 releases in: 242K lines of Swift, 229K lines of test code, and 8,546 tests, a 94% test-to-production ratio. That is far more test coverage than I ever saw on big-company teams with dedicated QA.\n\nMy rule is simple: code written by AI should be tested by AI, not humans. Putting humans in the manual verification loop only slows everything down.\n\nHere are 7 habits that have kept this codebase clean, easy to change, and obedient over months of AI coding.\n\n1. Lock down architecture early with human judgment\n\nAI makes writing code cheap, but deciding layers, abstractions, and where things belong still needs an engineer's judgment. As soon as v1 runs, sit down with your best model, settle on the architecture, write it down in a living doc, and keep updating it as the app grows.\n\n2. Test the deceptive edge cases, not just the happy path\n\nv1.0 had 56 tests. v1.13 had 3,347. Today v1.25 has 8,546. The count itself is just a byproduct. What I actually care about is catching things that look fine on the surface but are quietly wrong: files changing right after a scan finishes, process checks failing, a command returning success when the app never actually updated, or an old async task coming back late and overwriting fresh results.\n\n3. Turn every real bug into a test and a rule\n\nWhen I fix a bug, I never stop at the patch. I add a regression test that fails on the old code, scan sibling code paths for the same mistake, and write down why the fix was needed in our rules. Out of 3,317 fix commits in Mole, 2,170 touched tests. Those scars from real users are the most valuable asset in the repo.\n\n4. Keep rules scoped by module and turn checks into skills\n\nTests remember inputs and outputs, not why you rejected an approach. So the repo carries 26 rule files recording boundaries, history, and off-limits areas: why certain files should rather be missed than auto-deleted, why two similar-looking components should stay separate, and which system data does not belong to Mole. To avoid bloating context, rules are split by module and loaded only when touching that area. Repeated workflows live as 8 project skills covering bug sweeps, leftover testing, weekly audits, and release verification for signing, notarization, and live update feeds.\n\n5. Say no to features nobody actually needs\n\nAI makes it dangerously easy to add a toggle, a fallback branch, or a background watcher in five minutes. That extra state is the number one cause of rot. In Mole, we stick to strict guardrails: no unnecessary background overhead, no new system privileges, and no extra settings when a sensible default works. Build from real user needs, not ideas that only feel clever to the developer.\n\n6. Treat CI and live release states as separate truths\n\nPassing local tests is not done. Our verify step checks consistency across 11 languages, generated site files, appcast feeds, Xcode project files, and deployment assets, then CI runs it all again on a clean cloud machine. At release time, local code, git commits, the signed installer, live CDN files, and what users actually receive are five different states. I verify each one separately. A single green check is an easy way to ship stale files.\n\n7. Stay hands-off on execution, strict on verification gates\n\nThe part I like most is that I barely touch the execution loop. AI runs the checks, hits failures, and fixes them on its own. My job is placing clear gates where it must prove a real result before moving on, and pruning stale rules so the checks evolve alongside the code.\n\nThis feels like the core skill for engineers in the AI era: keeping an AI-built codebase clean, extensible, and obedient six months or two years later, and building a solid base for multiple agents to work on it together. I miss the old joy of typing code by hand, and honestly, this craft is what brings the fun back.",
       "images": [],
       "publishedAt": 1797604955000,
-      "likes": 175,
+      "likes": 176,
       "reposts": 16,
-      "replies": 36,
+      "replies": 37,
       "views": "2万",
-      "viewsRaw": 19561,
+      "viewsRaw": 19865,
       "url": "https://x.com/HiTw93/status/2133935967753097295",
       "source": "x-actions",
       "isRetweet": false,
@@ -2195,11 +2722,11 @@
         }
       ],
       "publishedAt": 1797604014000,
-      "likes": 3,
+      "likes": 4,
       "reposts": 0,
-      "replies": 2,
-      "views": "2.2千",
-      "viewsRaw": 2222,
+      "replies": 3,
+      "views": "2.5千",
+      "viewsRaw": 2493,
       "url": "https://x.com/luoleiorg/status/2133932018652295334",
       "source": "x-actions",
       "isRetweet": false,
@@ -2245,31 +2772,8 @@
       "reposts": 56,
       "replies": 53,
       "views": "8万",
-      "viewsRaw": 79670,
+      "viewsRaw": 80210,
       "url": "https://x.com/tianyi/status/2133915917084213272",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": true
-    },
-    {
-      "id": "x-2133915728751583584",
-      "tweetId": "2133915728751583584",
-      "bloggerId": "guizang",
-      "handle": "op7418",
-      "content": "牛逼，太需要一个这样的 web 游戏平台了。\n\n其实有非常多 AI 做的好的网页游戏，但是散落在各个地方。\n\n我觉得如果能够用一些虚拟的方式，让大家的素材复用，并把大家的世界连起来就更好了\n\n我把自己做的提交上去试试\n\n「引用 @DashHuang」向大家介绍我们新做的小玩具——TapTap Play。\n\n完全由 AI 创作，不到一周的时间，就做完了整个平台和首批几百款游戏。\n\n像刷视频一样刷游戏。你看到的每一帧画面都是实时运行的，看到手痒了，随时可以接手开玩。不用下载，甚至连 Loading 都没有。\n\n所有推荐的游戏都没有广告，没有内购。让玩游戏这件事回归纯粹。\n\n手机、平板、电脑，全平台互通。云存档、好友、排行榜、成就、实时联机，这些基础设施我们都搭好了，创作者可以专心把游戏…",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/amplify_video_thumb/2133902379095597056/img/7Xoubrbq9A8A-tCg.jpg",
-          "caption": "视频预览（点击前往 X 原帖播放）"
-        }
-      ],
-      "publishedAt": 1797600130000,
-      "likes": 159,
-      "reposts": 20,
-      "replies": 40,
-      "views": "3.1万",
-      "viewsRaw": 31033,
-      "url": "https://x.com/op7418/status/2133915728751583584",
       "source": "x-actions",
       "isRetweet": false,
       "isQuote": true
@@ -2298,29 +2802,6 @@
       "isQuote": true
     },
     {
-      "id": "x-2133907709024243736",
-      "tweetId": "2133907709024243736",
-      "bloggerId": "dontbesilent",
-      "handle": "dontbesilent",
-      "content": "claude code 写的 skill 说 codex 没有子代理😂为什么\n\n幸亏我看了一眼",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/media/HZ0punla8AAjhxG.jpg",
-          "caption": ""
-        }
-      ],
-      "publishedAt": 1797598218000,
-      "likes": 7,
-      "reposts": 0,
-      "replies": 1,
-      "views": "5.3千",
-      "viewsRaw": 5252,
-      "url": "https://x.com/dontbesilent/status/2133907709024243736",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
-    },
-    {
       "id": "x-2133896601110479192",
       "tweetId": "2133896601110479192",
       "bloggerId": "wangshuyi",
@@ -2337,7 +2818,7 @@
       "reposts": 0,
       "replies": 0,
       "views": "1千",
-      "viewsRaw": 1024,
+      "viewsRaw": 1039,
       "url": "https://x.com/wshuyi/status/2133896601110479192",
       "source": "x-actions",
       "isRetweet": false,
@@ -2356,11 +2837,11 @@
         }
       ],
       "publishedAt": 1797586670000,
-      "likes": 79,
+      "likes": 81,
       "reposts": 11,
       "replies": 14,
-      "views": "9.9千",
-      "viewsRaw": 9928,
+      "views": "1万",
+      "viewsRaw": 10038,
       "url": "https://x.com/huangyun_122/status/2133859273990136130",
       "source": "x-actions",
       "isRetweet": false,
@@ -2374,11 +2855,11 @@
       "content": "非常推荐所有做产品开发的小伙伴一看，AI 时代的产品创新讲得非常好，以及一定一定要少看震惊体的 AI 自媒体，会干扰你的心境，会把你带偏，多自己去折腾、创造、实验、发现有意思的东西。\n\nhttps://www.youtube.com/watch?v=mfWsUDV12IM",
       "images": [],
       "publishedAt": 1797586043000,
-      "likes": 410,
+      "likes": 411,
       "reposts": 56,
       "replies": 33,
       "views": "3.9万",
-      "viewsRaw": 38573,
+      "viewsRaw": 39005,
       "url": "https://x.com/HiTw93/status/2133856642215334292",
       "source": "x-actions",
       "isRetweet": false,
@@ -2392,11 +2873,11 @@
       "content": "我现在主力模型是 Fable 5.2 high，稳如老狗。Neon xhigh 由于 Antigravity 最近 bug 太多几乎到了不可用的地步（无限问要不要 update_focus 之类的）。然后发现 GPT 6.3 Astra 越用越好用了，它需要调教，用 xhigh + fast mode，速度快，还几乎用不完。\n\n「引用 @waylybaye」在 Gemini 几次被全网看不起的时候，我没有取消订阅，一直默默付款支持着它。在 Claude 两次短暂被 GPT 追上，大家都说 A\\ 将死的时候，我也没有取消 Claude 订阅。在大家都放弃 GPT 的时候，我还继续订阅着 Codex。我是真的爱所有的 AI。",
       "images": [],
       "publishedAt": 1797575492000,
-      "likes": 182,
+      "likes": 185,
       "reposts": 7,
-      "replies": 78,
+      "replies": 79,
       "views": "4.6万",
-      "viewsRaw": 45630,
+      "viewsRaw": 46210,
       "url": "https://x.com/waylybaye/status/2133812387228872929",
       "source": "x-actions",
       "isRetweet": false,
@@ -2496,8 +2977,8 @@
       "likes": 29,
       "reposts": 0,
       "replies": 6,
-      "views": "4.2千",
-      "viewsRaw": 4199,
+      "views": "4.4千",
+      "viewsRaw": 4398,
       "url": "https://x.com/luoleiorg/status/2133791363141669005",
       "source": "x-actions",
       "isRetweet": false,
@@ -2516,11 +2997,11 @@
         }
       ],
       "publishedAt": 1797570009000,
-      "likes": 275,
+      "likes": 276,
       "reposts": 6,
-      "replies": 39,
-      "views": "4.3万",
-      "viewsRaw": 43233,
+      "replies": 40,
+      "views": "4.4万",
+      "viewsRaw": 43559,
       "url": "https://x.com/waylybaye/status/2133789392754098350",
       "source": "x-actions",
       "isRetweet": false,
@@ -2570,11 +3051,11 @@
         }
       ],
       "publishedAt": 1797565613000,
-      "likes": 26,
+      "likes": 25,
       "reposts": 2,
       "replies": 11,
       "views": "1.1万",
-      "viewsRaw": 11379,
+      "viewsRaw": 11457,
       "url": "https://x.com/luoleiorg/status/2133770954107220212",
       "source": "x-actions",
       "isRetweet": false,
@@ -2588,11 +3069,11 @@
       "content": "https://x.com/i/article/2133769243854557184",
       "images": [],
       "publishedAt": 1797565496000,
-      "likes": 2687,
-      "reposts": 291,
-      "replies": 193,
-      "views": "30.8万",
-      "viewsRaw": 307770,
+      "likes": 2732,
+      "reposts": 297,
+      "replies": 197,
+      "views": "31.9万",
+      "viewsRaw": 318960,
       "url": "https://x.com/Khazix0918/status/2133770464149623120",
       "source": "x-actions",
       "isRetweet": false,
@@ -2627,43 +3108,8 @@
       "reposts": 0,
       "replies": 12,
       "views": "1.3万",
-      "viewsRaw": 12540,
+      "viewsRaw": 12609,
       "url": "https://x.com/luoleiorg/status/2133762292043125200",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
-    },
-    {
-      "id": "x-2133738301668647318",
-      "tweetId": "2133738301668647318",
-      "bloggerId": "guoyu",
-      "handle": "turingou",
-      "content": "雪越下越大了❄️也许今天也去滑雪是个不错的主意",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/media/HZyPqgraoAAWNYk.jpg",
-          "caption": ""
-        },
-        {
-          "src": "https://pbs.twimg.com/media/HZyPqgqakAElfnX.jpg",
-          "caption": ""
-        },
-        {
-          "src": "https://pbs.twimg.com/media/HZyPqguaUAAsAmc.jpg",
-          "caption": ""
-        },
-        {
-          "src": "https://pbs.twimg.com/media/HZyPqgraYAAaYrG.jpg",
-          "caption": ""
-        }
-      ],
-      "publishedAt": 1797557828000,
-      "likes": 131,
-      "reposts": 0,
-      "replies": 1,
-      "views": "3.5万",
-      "viewsRaw": 35462,
-      "url": "https://x.com/turingou/status/2133738301668647318",
       "source": "x-actions",
       "isRetweet": false,
       "isQuote": false
@@ -2796,9 +3242,9 @@
       "publishedAt": 1797512277000,
       "likes": 84,
       "reposts": 2,
-      "replies": 29,
+      "replies": 30,
       "views": "1.7万",
-      "viewsRaw": 17331,
+      "viewsRaw": 17462,
       "url": "https://x.com/waylybaye/status/2133547246360855018",
       "source": "x-actions",
       "isRetweet": false,
@@ -2839,42 +3285,6 @@
       "source": "x-actions",
       "isRetweet": false,
       "isQuote": true
-    },
-    {
-      "id": "x-2133537116537655638",
-      "tweetId": "2133537116537655638",
-      "bloggerId": "gefei",
-      "handle": "gefei55",
-      "content": "回顾我一年的帖子，给出今年的一字汉字，一个两字词语，一个成语。\n@grok",
-      "images": [],
-      "publishedAt": 1797509862000,
-      "likes": 15,
-      "reposts": 0,
-      "replies": 14,
-      "views": "1.8万",
-      "viewsRaw": 17671,
-      "url": "https://x.com/gefei55/status/2133537116537655638",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
-    },
-    {
-      "id": "x-2133535581749825731",
-      "tweetId": "2133535581749825731",
-      "bloggerId": "gefei",
-      "handle": "gefei55",
-      "content": "今天「浩承yang」的龙门客栈的直播已经开始Push到Youtube进行直播；\n\n「创业没有进度条：从零流量到月如万刀的完整复盘」\n\nhttps://www.youtube.com/watch?v=isG9XzIbAgc",
-      "images": [],
-      "publishedAt": 1797509496000,
-      "likes": 10,
-      "reposts": 2,
-      "replies": 1,
-      "views": "6千",
-      "viewsRaw": 6028,
-      "url": "https://x.com/gefei55/status/2133535581749825731",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
     },
     {
       "id": "x-2133519198563291430",
@@ -2941,29 +3351,6 @@
       "isQuote": false
     },
     {
-      "id": "x-2133506408205504902",
-      "tweetId": "2133506408205504902",
-      "bloggerId": "guoyu",
-      "handle": "turingou",
-      "content": "整个备菜然后放到烤箱的过程真的太好了。我以后就让 Grok bot 来管烤箱，让 robot 来做备菜！\n\n「引用 @physical_int」And of course we can make dinner! This experiment ran in an entirely new apartment that was never seen in training, with new utensils, and a combination of ingredients that was not present in training. https://t.co/nTZwD…",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/amplify_video_thumb/2133217927054987265/img/mMfUG56KJCKfhDOY.jpg",
-          "caption": "视频预览（点击前往 X 原帖播放）"
-        }
-      ],
-      "publishedAt": 1797502541000,
-      "likes": 87,
-      "reposts": 11,
-      "replies": 2,
-      "views": "3.1万",
-      "viewsRaw": 30807,
-      "url": "https://x.com/turingou/status/2133506408205504902",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": true
-    },
-    {
       "id": "x-2133501772450926593",
       "tweetId": "2133501772450926593",
       "bloggerId": "wangshuyi",
@@ -2975,7 +3362,7 @@
       "reposts": 0,
       "replies": 1,
       "views": "1千",
-      "viewsRaw": 1023,
+      "viewsRaw": 1026,
       "url": "https://x.com/wshuyi/status/2133501772450926593",
       "source": "x-actions",
       "isRetweet": false,
@@ -3012,11 +3399,11 @@
         }
       ],
       "publishedAt": 1797499450000,
-      "likes": 296,
+      "likes": 298,
       "reposts": 11,
       "replies": 107,
       "views": "7.8万",
-      "viewsRaw": 77701,
+      "viewsRaw": 77921,
       "url": "https://x.com/waylybaye/status/2133493445092343820",
       "source": "x-actions",
       "isRetweet": false,
@@ -3041,24 +3428,6 @@
       "views": "6.4千",
       "viewsRaw": 6363,
       "url": "https://x.com/HiTw93/status/2133490298940731642",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": true
-    },
-    {
-      "id": "x-2133483349184270633",
-      "tweetId": "2133483349184270633",
-      "bloggerId": "gefei",
-      "handle": "gefei55",
-      "content": "丁律师的确出海成功了，她已经在美国开了律所了，为我们中国人的公司保驾护航。这次是友情帮忙，客串采访主持人。\n\n「引用 @Weng_x3」@gefei55 律师都跨行出海了吗，我印象中律师是很高薪的职业",
-      "images": [],
-      "publishedAt": 1797497043000,
-      "likes": 10,
-      "reposts": 0,
-      "replies": 2,
-      "views": "5千",
-      "viewsRaw": 4984,
-      "url": "https://x.com/gefei55/status/2133483349184270633",
       "source": "x-actions",
       "isRetweet": false,
       "isQuote": true
@@ -3121,33 +3490,6 @@
       "source": "x-actions",
       "isRetweet": false,
       "isQuote": false
-    },
-    {
-      "id": "x-2133474512260002146",
-      "tweetId": "2133474512260002146",
-      "bloggerId": "gefei",
-      "handle": "gefei55",
-      "content": "很牛👍\n\n「引用 @coodersio」复盘 https://t.co/H5XkaE3QTE：一个新词站，上线第三天在 Google 排到第一，前 4 天 1.5 万次点击；参加哥飞出海大会比赛，却只排第 82，没拿奖。\n\n两件事看起来矛盾，拆开看都有原因。这次只讲分析。\n\n【背景：早不是区别】\n这个比赛 201 个作品，约 40 个在做 headbop。我查了几个排名靠前和流量最高的同词站，包括我们，域名都是 12-13 同一个上午、前后 1.5 小时内注册的。\"早\"大家都…",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/media/HZucDvEbcAAmaMR.png",
-          "caption": ""
-        },
-        {
-          "src": "https://pbs.twimg.com/media/HZucEOQaUAA1oVZ.png",
-          "caption": ""
-        }
-      ],
-      "publishedAt": 1797494936000,
-      "likes": 17,
-      "reposts": 0,
-      "replies": 1,
-      "views": "3.3千",
-      "viewsRaw": 3293,
-      "url": "https://x.com/gefei55/status/2133474512260002146",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": true
     },
     {
       "id": "x-2133472497702236440",
@@ -3312,29 +3654,6 @@
       "isQuote": false
     },
     {
-      "id": "x-2133425562471505996",
-      "tweetId": "2133425562471505996",
-      "bloggerId": "huashu",
-      "handle": "AlchainHust",
-      "content": "我用GPT-6.3 Astra把《海底总动员2》剧组打算制作，但最后没做完的14分钟彩蛋完成了～",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/amplify_video_thumb/2133403733639987200/img/8VaHIkqXF2qrTyc5.jpg",
-          "caption": "视频预览（点击前往 X 原帖播放）"
-        }
-      ],
-      "publishedAt": 1797483265000,
-      "likes": 20,
-      "reposts": 1,
-      "replies": 5,
-      "views": "4千",
-      "viewsRaw": 3996,
-      "url": "https://x.com/AlchainHust/status/2133425562471505996",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
-    },
-    {
       "id": "x-2133413657392656410",
       "tweetId": "2133413657392656410",
       "bloggerId": "khazix",
@@ -3430,29 +3749,6 @@
       "isQuote": false
     },
     {
-      "id": "x-2133207790273638629",
-      "tweetId": "2133207790273638629",
-      "bloggerId": "tw93",
-      "handle": "HiTw93",
-      "content": "Meet Yado, Mole for your iPhone.\n\nClean up your iPhone from your Mac, Keep the best shots, move big videos, and search for \"sunset\" with local AI. No photos uploaded.\n\nEarly brid: 20%. Pay $15.20 once, get free updates forever.\n\nhttps://yado.house/",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/amplify_video_thumb/2133207552968245248/img/qd9U5EGht-urxRcH.jpg",
-          "caption": "视频预览（点击前往 X 原帖播放）"
-        }
-      ],
-      "publishedAt": 1797431344000,
-      "likes": 139,
-      "reposts": 4,
-      "replies": 15,
-      "views": "3.9万",
-      "viewsRaw": 39258,
-      "url": "https://x.com/HiTw93/status/2133207790273638629",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
-    },
-    {
       "id": "x-2133168289098731957",
       "tweetId": "2133168289098731957",
       "bloggerId": "huangyun",
@@ -3471,52 +3767,6 @@
       "views": "3.8千",
       "viewsRaw": 3812,
       "url": "https://x.com/huangyun_122/status/2133168289098731957",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
-    },
-    {
-      "id": "x-2133163027453313304",
-      "tweetId": "2133163027453313304",
-      "bloggerId": "yetone",
-      "handle": "yetone",
-      "content": "你这车我不敢坐了。\n\n「引用 @yetone」难受 https://t.co/0QCeVSCol5",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/amplify_video_thumb/2133162726117765122/img/SVlNQIcBJArnn5Pv.jpg",
-          "caption": "视频预览（点击前往 X 原帖播放）"
-        }
-      ],
-      "publishedAt": 1797420672000,
-      "likes": 20,
-      "reposts": 0,
-      "replies": 9,
-      "views": "1.3万",
-      "viewsRaw": 12757,
-      "url": "https://x.com/yetone/status/2133163027453313304",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": true
-    },
-    {
-      "id": "x-2133161021078642837",
-      "tweetId": "2133161021078642837",
-      "bloggerId": "gefei",
-      "handle": "gefei55",
-      "content": "感谢丁律师客串采访主持人，辛苦采访了很多参加活动的嘉宾和优秀的群友。\n这个视频是对我的采访，也许对大家了解我到底是一个什么样的人，会有一些启发。",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/amplify_video_thumb/2133160472832798721/img/Gq5AExUysdOrCin2.jpg",
-          "caption": "视频预览（点击前往 X 原帖播放）"
-        }
-      ],
-      "publishedAt": 1797420194000,
-      "likes": 45,
-      "reposts": 2,
-      "replies": 4,
-      "views": "1.3万",
-      "viewsRaw": 13027,
-      "url": "https://x.com/gefei55/status/2133161021078642837",
       "source": "x-actions",
       "isRetweet": false,
       "isQuote": false
@@ -3591,29 +3841,6 @@
       "isQuote": false
     },
     {
-      "id": "x-2133096436120387976",
-      "tweetId": "2133096436120387976",
-      "bloggerId": "yetone",
-      "handle": "yetone",
-      "content": "难受\n\n「引用 @yetone」这个游戏已经越发抽象。 https://t.co/oI6jLiBEtk",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/amplify_video_thumb/2133096283141443584/img/x1Hc_yPMX_Qssc1F.jpg",
-          "caption": "视频预览（点击前往 X 原帖播放）"
-        }
-      ],
-      "publishedAt": 1797404796000,
-      "likes": 27,
-      "reposts": 2,
-      "replies": 18,
-      "views": "2.3万",
-      "viewsRaw": 23344,
-      "url": "https://x.com/yetone/status/2133096436120387976",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": true
-    },
-    {
       "id": "x-2133062191884738879",
       "tweetId": "2133062191884738879",
       "bloggerId": "baye",
@@ -3637,24 +3864,6 @@
       "isQuote": false
     },
     {
-      "id": "x-2133025222009946452",
-      "tweetId": "2133025222009946452",
-      "bloggerId": "yubo",
-      "handle": "lifesinger",
-      "content": "橘子在听完小珺采访齐俊元的采访后，感慨：感受到了一种经济上行的美。\n\n昨天我发了一条关于 Skydive 在卷效率的推文，看了下评论，感慨：感受到了一种技术创新的美。\n\nSkydive 的技术确实很牛，把自然交互，推进了一大步。这一步，极有可能是机器人历史上的关键一步。\n\n然而，然后呢。\n\n有钱人，效率极大提升，越来越有钱，也越来越有闲了。\n\n我们普通老百姓呢。本来就闲得发慌。去看更多红果短剧吗。\n\n我欣赏俊元的自信，也特别认可技术上的加速创新。可内心里总觉得，不对劲。\n\n老百姓需要的，真正的创新，压根可能还没开始。",
-      "images": [],
-      "publishedAt": 1797387817000,
-      "likes": 174,
-      "reposts": 6,
-      "replies": 54,
-      "views": "3.6万",
-      "viewsRaw": 35854,
-      "url": "https://x.com/lifesinger/status/2133025222009946452",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
-    },
-    {
       "id": "x-2132999229400572065",
       "tweetId": "2132999229400572065",
       "bloggerId": "khazix",
@@ -3662,76 +3871,12 @@
       "content": "https://x.com/i/article/2132994820260159488",
       "images": [],
       "publishedAt": 1797381620000,
-      "likes": 693,
-      "reposts": 65,
+      "likes": 698,
+      "reposts": 66,
       "replies": 95,
-      "views": "13.7万",
-      "viewsRaw": 137200,
+      "views": "13.9万",
+      "viewsRaw": 139245,
       "url": "https://x.com/Khazix0918/status/2132999229400572065",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
-    },
-    {
-      "id": "x-2132969810040598705",
-      "tweetId": "2132969810040598705",
-      "bloggerId": "yetone",
-      "handle": "yetone",
-      "content": "好烦呀，感觉 GPT 6.3 写的游戏的 UI 都一模一样，不管是配色还是样式，而且都是我最不喜欢的 web-y 类型的 UI\n\n「引用 @yangyue992125」太恐怖了！！！ 贾维斯真的来了！！！\n\nAstra最新的语音助手已经开始颠覆世界了。 https://t.co/vIK3jR19IF",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/amplify_video_thumb/2132749699623079936/img/9dUGsad4jv3o93G_.jpg",
-          "caption": "视频预览（点击前往 X 原帖播放）"
-        }
-      ],
-      "publishedAt": 1797374606000,
-      "likes": 163,
-      "reposts": 3,
-      "replies": 44,
-      "views": "3.6万",
-      "viewsRaw": 36481,
-      "url": "https://x.com/yetone/status/2132969810040598705",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": true
-    },
-    {
-      "id": "x-2132929291218481177",
-      "tweetId": "2132929291218481177",
-      "bloggerId": "yetone",
-      "handle": "yetone",
-      "content": "这个游戏已经越发抽象。\n\n「引用 @yetone」难受了，不是说震惊瘫坐吗？为什么我的 GPT-6.3 Astra Ultra做出来的 GTA-like 还是这种 slop？ https://t.co/ggotyZKmKC",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/amplify_video_thumb/2132929155323052032/img/DN7Tvtn-Mzh-pejc.jpg",
-          "caption": "视频预览（点击前往 X 原帖播放）"
-        }
-      ],
-      "publishedAt": 1797364945000,
-      "likes": 45,
-      "reposts": 0,
-      "replies": 8,
-      "views": "2.2万",
-      "viewsRaw": 22378,
-      "url": "https://x.com/yetone/status/2132929291218481177",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": true
-    },
-    {
-      "id": "x-2132861107626983523",
-      "tweetId": "2132861107626983523",
-      "bloggerId": "yubo",
-      "handle": "lifesinger",
-      "content": "有大把的时间，却不知道做什么。于是注意力被手机视频、游戏吸引了。\n\n一天下来，挺累。深夜，想着刷一季红果短剧再睡。\n\n第二天醒来，感觉没睡好，头有点疼。胡乱吃点东西。又是漫长又短暂的一天。\n\n看着支付宝余额越来越少，有点慌。心里有些愧疚。琢磨了下银行存款，吃饭不成问题。于是继续刷手机。\n\n偶尔一天，听朋友说有个 AI 培训班，只需 999 元，可以上一周课。需要自己带电脑，学完就能找到不错的工作。于是一狠心，支付了这笔钱。余额骤降，心有点疼。\n\n培训课是教怎么做短剧的。这个自己熟。红果排行榜前五十的都看过，全是套路。培训结束，自己居然做出了两集，很开心。\n\n后来，我上面这个朋友，开始找我借钱。我没借给他。就再也不知道他的近况了。\n\n我本想着，今天给他推荐下 Skydive，这样他就不用对着电脑一直点点点了。\n\n窗外阴凉。夜太冷。",
-      "images": [],
-      "publishedAt": 1797348689000,
-      "likes": 59,
-      "reposts": 2,
-      "replies": 20,
-      "views": "1.8万",
-      "viewsRaw": 17948,
-      "url": "https://x.com/lifesinger/status/2132861107626983523",
       "source": "x-actions",
       "isRetweet": false,
       "isQuote": false
@@ -3839,8 +3984,8 @@
       "likes": 26,
       "reposts": 2,
       "replies": 0,
-      "views": "6.4千",
-      "viewsRaw": 6351,
+      "views": "6.5千",
+      "viewsRaw": 6471,
       "url": "https://x.com/lijigang/status/2132696177779060946",
       "source": "x-actions",
       "isRetweet": false,
@@ -3860,29 +4005,6 @@
       "views": "10.8万",
       "viewsRaw": 107679,
       "url": "https://x.com/Khazix0918/status/2132687416939204944",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
-    },
-    {
-      "id": "x-2132684437251121302",
-      "tweetId": "2132684437251121302",
-      "bloggerId": "baye",
-      "handle": "waylybaye",
-      "content": "给 「DAMA 图片隐私智能打码」新增了一个「条形码」画笔，可以用随机生成的条形码对敏感信息进行打码，背景会自动消融。 https://getdama.app/",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/media/HZjQwkLbgAAKJri.jpg",
-          "caption": ""
-        }
-      ],
-      "publishedAt": 1797306567000,
-      "likes": 111,
-      "reposts": 6,
-      "replies": 20,
-      "views": "1.7万",
-      "viewsRaw": 16682,
-      "url": "https://x.com/waylybaye/status/2132684437251121302",
       "source": "x-actions",
       "isRetweet": false,
       "isQuote": false
@@ -3953,8 +4075,8 @@
       "likes": 2697,
       "reposts": 119,
       "replies": 129,
-      "views": "14.9万",
-      "viewsRaw": 149398,
+      "views": "15万",
+      "viewsRaw": 149681,
       "url": "https://x.com/tianyi/status/2132456729032134807",
       "source": "x-actions",
       "isRetweet": false,
@@ -3984,24 +4106,6 @@
       "isQuote": true
     },
     {
-      "id": "x-2132291944424558742",
-      "tweetId": "2132291944424558742",
-      "bloggerId": "khazix",
-      "handle": "Khazix0918",
-      "content": "https://x.com/i/article/2132290992267268096",
-      "images": [],
-      "publishedAt": 1797212990000,
-      "likes": 340,
-      "reposts": 28,
-      "replies": 57,
-      "views": "7.1万",
-      "viewsRaw": 70979,
-      "url": "https://x.com/Khazix0918/status/2132291944424558742",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
-    },
-    {
       "id": "x-2131596588997038581",
       "tweetId": "2131596588997038581",
       "bloggerId": "lijigang",
@@ -4013,7 +4117,7 @@
       "reposts": 6,
       "replies": 0,
       "views": "1.1万",
-      "viewsRaw": 10850,
+      "viewsRaw": 10960,
       "url": "https://x.com/lijigang/status/2131596588997038581",
       "source": "x-actions",
       "isRetweet": false,
@@ -4030,8 +4134,8 @@
       "likes": 56,
       "reposts": 1,
       "replies": 6,
-      "views": "5.4千",
-      "viewsRaw": 5446,
+      "views": "5.5千",
+      "viewsRaw": 5469,
       "url": "https://x.com/howie_serious/status/2131580346705789058",
       "source": "x-actions",
       "isRetweet": false,
@@ -4090,7 +4194,7 @@
       "reposts": 4,
       "replies": 0,
       "views": "1.1万",
-      "viewsRaw": 10589,
+      "viewsRaw": 10696,
       "url": "https://x.com/lijigang/status/2131248037720928624",
       "source": "x-actions",
       "isRetweet": false,
@@ -4233,29 +4337,6 @@
       "isQuote": false
     },
     {
-      "id": "x-2129836127125463457",
-      "tweetId": "2129836127125463457",
-      "bloggerId": "luolei",
-      "handle": "luoleiorg",
-      "content": "刚刚去贴膜店，给老婆取车，回想过去老婆过去几年优秀的安全交通记录，以及过去一周两血的效率，还是给她上了一套爱国者隐形车衣，搭配中国银配色，最后效果还不错 💪希望她好自为之，好好珍惜她的华为汽车 ❤️",
-      "images": [
-        {
-          "src": "https://pbs.twimg.com/media/HY6ugmcaAAAYp9X.jpg",
-          "caption": ""
-        }
-      ],
-      "publishedAt": 1796627477000,
-      "likes": 34,
-      "reposts": 0,
-      "replies": 27,
-      "views": "1.8万",
-      "viewsRaw": 17949,
-      "url": "https://x.com/luoleiorg/status/2129836127125463457",
-      "source": "x-actions",
-      "isRetweet": false,
-      "isQuote": false
-    },
-    {
       "id": "x-2125420999458132293",
       "tweetId": "2125420999458132293",
       "bloggerId": "tianyi",
@@ -4272,7 +4353,7 @@
       "reposts": 31,
       "replies": 101,
       "views": "10.1万",
-      "viewsRaw": 101277,
+      "viewsRaw": 101385,
       "url": "https://x.com/tianyi/status/2125420999458132293",
       "source": "x-actions",
       "isRetweet": false,
